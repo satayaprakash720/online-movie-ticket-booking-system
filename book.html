@@ -1,0 +1,1552 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Book Ticket</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <style>
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    .back-btn {
+      border: none;
+      border-radius: 999px;
+      min-width: 88px;
+      width: fit-content;
+      height: 44px;
+      padding: 0 1.1rem;
+      background-color: rgb(9, 226, 9);
+      color: #111;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-decoration: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 1rem 0 0 1.5rem;
+      position: relative;
+      z-index: 1;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .back-btn:hover {
+      background-color: rgb(14, 133, 14);
+      transform: scale(1.05);
+    }
+
+    .back-btn:focus-visible {
+      outline: 2px solid #fff;
+      outline-offset: 3px;
+    }
+
+    /* Top Navigation Bar */
+    header {
+      background-color: #0f1624;
+      border-bottom: 1px solid #1e2739;
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+      height: 60px;
+      user-select: none;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      font-weight: 700;
+      font-size: 1.5rem;
+      letter-spacing: 1.1px;
+      color: #ffda00;
+      font-family: "Arial Black", Arial, sans-serif;
+      user-select: text;
+    }
+
+    .logo span {
+      color: #02e296;
+      font-weight: 900;
+      margin-left: 0.15rem;
+      letter-spacing: 0;
+      font-family: "Arial Black", Arial, sans-serif;
+      font-size: 1.55rem;
+    }
+
+    nav {
+      gap: 2rem;
+    }
+
+    nav ul {
+      list-style: none;
+      width: fit-content;
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav ul li {
+      font-weight: 600;
+      font-size: 1rem;
+      color: #dde4ee;
+      transition: color 0.25s ease;
+    }
+
+    nav ul li a {
+      color: inherit;
+      display: inline-block;
+      padding: 0.3rem 0.1rem;
+      user-select: text;
+      text-decoration: none;
+    }
+
+    nav ul li a.active,
+    nav ul li a:hover {
+      color: #ffda00;
+    }
+
+    /* Hamburger for small screen */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      width: 44px;
+      height: 44px;
+      margin-right: -10px;
+      cursor: pointer;
+      border-radius: 8px;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .hamburger:active {
+      background-color: rgba(255, 255, 255, 0.08);
+    }
+
+    .hamburger div {
+      width: 22px;
+      height: 3px;
+      background-color: #dde4ee;
+      border-radius: 2px;
+      transition: all 0.3s ease;
+    }
+
+    .hamburger.active div:nth-child(1) {
+      transform: translateY(6px) rotate(45deg);
+    }
+
+    .hamburger.active div:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger.active div:nth-child(3) {
+      transform: translateY(-6px) rotate(-45deg);
+    }
+
+    @media (max-width: 900px) {
+      header {
+        padding: 0 1rem;
+      }
+
+      nav ul {
+        display: none;
+        position: fixed;
+        background-color: #0f1624;
+        top: 60px;
+        right: 0;
+        width: min(240px, 82vw);
+        height: calc(100vh - 60px);
+        height: calc(100dvh - 60px);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding-top: 0.5rem;
+        overflow-y: auto;
+        box-shadow: -4px 0 10px rgb(0 0 0 / 0.8);
+        border-left: 1px solid #1e2739;
+        z-index: 998;
+      }
+
+      nav ul.show {
+        display: flex;
+      }
+
+      nav ul li {
+        padding: 0 1rem;
+      }
+
+      nav ul li a {
+        display: block;
+        padding: 0.7rem 0.5rem;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+    }
+
+    body {
+      margin: 0;
+      background-color: #0d111e;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-size: cover;
+      color: #f7f9fc;
+      font-family: "Arial Black", Arial, sans-serif;
+      /* padding: 2rem; */
+      transition: background-image 0.7s ease-in-out;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    h1 {
+      color: #00f0c0;
+      margin-bottom: 1rem;
+      text-align: center;
+      text-shadow: 0 0 5px #02e296;
+    }
+
+    .top-container {
+      display: flex;
+      gap: 2rem;
+      justify-content: center;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      background-color: rgba(13, 17, 30, 0.8);
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 0 20px #02e296aa;
+      max-width: 1100px;
+      width: calc(100% - 2rem);
+      margin: 0 auto 2rem auto;
+    }
+
+    .poster-column {
+      min-width: 220px;
+    }
+
+    .info-column {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      flex-grow: 1;
+      min-width: 260px;
+    }
+
+    .movie-section img {
+      width: 200px;
+      height: 300px;
+      object-fit: cover;
+      border-radius: 8px;
+      box-shadow: 0 0 10px #1de9b6bb;
+      margin-bottom: 0.5rem;
+    }
+
+    .movie-title {
+      font-size: 1.6rem;
+      color: #f8cd00;
+      margin-bottom: 0.75rem;
+      text-shadow: 0 0 5px #f8cd00bb;
+      text-align: center;
+      line-height: 1.25;
+      overflow-wrap: anywhere;
+    }
+
+    .date-time-buttons h3 {
+      color: #f8cd00;
+      margin-bottom: 0.5rem;
+      text-align: center;
+      text-shadow: 0 0 3px #f8cd00bb;
+    }
+
+    .selection-row {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .selection-row button {
+      padding: 0.75rem 1.25rem;
+      font-size: 1rem;
+      background-color: #142233;
+      border: 2px solid #02e296;
+      border-radius: 6px;
+      color: #02e296;
+      cursor: pointer;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      user-select: none;
+      min-width: 110px;
+      text-align: center;
+      box-shadow: 0 0 3px #02e296aa;
+    }
+
+    .selection-row button.selected {
+      background-color: #02e296;
+      color: #0d111e;
+      box-shadow: 0 0 8px #02e296ee;
+    }
+
+    .seating-section {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 1.5rem;
+      padding: 1rem 0;
+      flex-wrap: wrap;
+      flex-direction: row-reverse;
+      /* ← THIS MOVES LEGEND TO LEFT SIDE */
+      max-width: 100%;
+    }
+
+    .seats-container {
+      flex-grow: 0.5;
+      max-width: 100%;
+      padding: 0 0.75rem;
+    }
+
+    .legend {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.75rem;
+      font-size: 0.9rem;
+      color: #f7f9fc;
+      min-width: 180px;
+      padding: 1rem;
+      border-right: 2px solid #02e29644;
+      background-color: rgba(20, 34, 51, 0.65);
+      border-radius: 8px;
+    }
+
+    .legend-color.couple {
+      background-color: #ff1493;
+      border-color: #ff1493;
+    }
+
+    .seat.couple {
+      width: 75px;
+      text-align: center;
+      background-color: #ff1493;
+      border-color: #ff1493;
+      color: #0d111e;
+      font-weight: bold;
+    }
+
+    .screen {
+      width: 100%;
+      background: linear-gradient(90deg, #02e296 0%, #00f0c0 100%);
+      color: #0d111e;
+      font-weight: bold;
+      text-align: center;
+      padding: 0.4rem 0;
+      border-radius: 6px;
+      margin-bottom: 1rem;
+      font-size: 1.1rem;
+      box-shadow: 0 0 6px #02e296aa;
+    }
+
+    .seats-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      align-items: center;
+    }
+
+    .seat-row {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 5px;
+      justify-content: center;
+    }
+
+    .seat {
+      width: 35px;
+      height: 35px;
+      box-sizing: border-box;
+      border-radius: 6px;
+      background-color: #142233;
+      border: 2px solid #02e296;
+      cursor: pointer;
+      transition: background-color 0.3s ease, border-color 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      color: #02e296;
+      box-shadow: 0 0 3px #02e296bb inset;
+    }
+
+    .seat.normal {
+      background-color: #3d5a7d;
+      border-color: #eef7f4;
+    }
+
+    .seat.premium {
+      background-color: #f8cd00;
+      border-color: #f8cd00;
+      color: #111;
+      box-shadow: 0 0 3px #f8cd00bb inset;
+    }
+
+    .seat.selected {
+      background-color: #02e296;
+      border-color: #02e296;
+      color: #0d111e;
+      box-shadow: 0 0 10px #02e296;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      white-space: nowrap;
+    }
+
+    .legend-color {
+      width: 20px;
+      height: 20px;
+      border-radius: 4px;
+      border: 2px solid;
+      box-shadow: 0 0 3px inset;
+    }
+
+    .legend-color.normal {
+      background-color: #3d5a7d;
+      border-color: #eef7f4;
+    }
+
+
+    .legend-color.standard {
+      background-color: #142233;
+      border-color: #02e296;
+    }
+
+    .legend-color.premium {
+      background-color: #f8cd00;
+      border-color: #f8cd00;
+    }
+
+    .legend-color.selected {
+      background-color: #02e296;
+      border-color: #02e296;
+    }
+
+    .btn-confirm {
+      background-color: #02e296;
+      color: #111;
+      padding: 0.8rem 3rem;
+      font-size: 1.1rem;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      display: block;
+      margin: 0 auto;
+      margin-top: 1rem;
+      min-width: 180px;
+      box-shadow: 0 0 12px #02e296aa;
+    }
+
+    .btn-confirm:hover {
+      background-color: #029e7a;
+    }
+
+    @media (max-width: 900px) {
+      .top-container {
+        flex-direction: column;
+        align-items: center;
+        gap: 1.25rem;
+      }
+
+      .info-column {
+        width: 100%;
+      }
+
+      .seating-section {
+        max-width: 100%;
+      }
+    }
+
+    @media (max-width: 520px) {
+      body > h1 {
+        font-size: clamp(1.35rem, 6vw, 1.75rem);
+        margin: 0.75rem 1rem 1rem;
+      }
+
+      .back-btn {
+        margin: 0.75rem 0 0 1rem;
+      }
+
+      .top-container {
+        padding: 1rem;
+        width: calc(100% - 1.5rem);
+        gap: 1rem;
+        border-radius: 10px;
+      }
+
+      .poster-column {
+        min-width: 0;
+      }
+
+      .movie-section img {
+        width: 150px;
+        height: 225px;
+      }
+
+      .info-column {
+        min-width: 0;
+        width: 100%;
+      }
+
+      .movie-title {
+        font-size: 1.3rem;
+      }
+
+      .date-time-buttons h3 {
+        font-size: 1rem;
+      }
+
+      .selection-row {
+        gap: 0.5rem;
+        margin-bottom: 0.75rem;
+      }
+
+      .selection-row button {
+        padding: 0.6rem 0.9rem;
+        font-size: 0.9rem;
+        min-width: 96px;
+      }
+
+      .seating-section {
+        flex-direction: column;
+        align-items: center;
+        padding: 0.5rem 0.25rem;
+      }
+
+      .seats-container {
+        flex: 0 0 auto;
+        max-width: 100%;
+        padding: 0;
+      }
+
+      .seat {
+        width: 27px;
+        height: 27px;
+        font-size: 0.6rem;
+      }
+
+      .seat.couple {
+        width: 55px;
+      }
+
+      .seat-row {
+        gap: 3px;
+      }
+
+      .legend {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 0.75rem 1rem;
+        min-width: 0;
+        margin: 1rem 0;
+        padding: 0.5rem;
+        border-right: none;
+      }
+
+      .btn-confirm {
+        width: min(100%, 260px);
+        min-width: 0;
+        padding: 0.8rem 1.25rem;
+        font-size: 1rem;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .top-container {
+        width: calc(100% - 1rem);
+      }
+
+      .seating-section {
+        padding: 0.5rem 0;
+      }
+
+      .seat {
+        width: 24px;
+        height: 24px;
+        font-size: 0.55rem;
+      }
+
+      .seat.couple {
+        width: 50px;
+      }
+
+      .seat-row {
+        gap: 2px;
+      }
+
+      .legend-item {
+        font-size: 0.8rem;
+      }
+    }
+
+    @media (hover: none) {
+      .back-btn:hover {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="logo" aria-label="Cinema logo, brand name">Cinema</div>
+    <nav aria-label="Primary navigation">
+      <ul id="nav-list">
+        <li>
+          <a href="index.html" aria-current="page">Home</a>
+        </li>
+        <li><a href="Movies.html">Movies</a></li>
+        <!-- <li><a href="#">Promotions</a></li> -->
+        <li><a href="About.html">About Us</a></li>
+        <li><a href="Contact.html">Contact</a></li>
+        <li><a href="register.html">Sign up</a></li>
+      </ul>
+    </nav>
+    <div class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false" role="button" tabindex="0">
+      <div></div>
+      <div></div>
+      <div></div>
+    </div>
+  </header>
+  <a href="Movies.html" class="back-btn"><i style="padding-right: 8px;"
+        class="fa-solid fa-arrow-left"></i>Back</a>
+
+  <h1>Book Your Ticket</h1>
+
+  <div class="top-container">
+    <div class="poster-column">
+      <div class="movie-section">
+        <img id="movie-poster" src="" alt="Movie Poster" />
+      </div>
+    </div>
+
+    <div class="info-column">
+      <div class="movie-title" id="movie-title">Loading...</div>
+
+      <div class="date-time-buttons">
+        <h3>Select Date</h3>
+        <div class="selection-row" id="date-buttons"></div>
+
+        <h3>Select Time</h3>
+        <div class="selection-row" id="time-buttons"></div>
+
+        <h3>Select Theater</h3>
+        <div class="selection-row" id="theater-buttons"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="seating-section">
+    <div class="seats-container">
+      <div class="screen">SCREEN</div>
+      <div class="seats-grid" id="seats-grid"></div>
+
+      <div id="total-price" style="
+            text-align: center;
+            margin-top: 1rem;
+            font-size: 1.2rem;
+            color: #02e296;
+          ">
+        Total Price: Ks 0
+      </div>
+
+      <button class="btn-confirm" id="confirm-btn">Confirm</button>
+    </div>
+
+    <div class="legend">
+
+      <div class="legend-item">
+        <div class="legend-color normal"></div>
+        Normal-3000MMK
+      </div>
+
+      <div class="legend-item">
+        <div class="legend-color standard"></div>
+        Standard-4000MMK
+      </div>
+
+
+
+      <div class="legend-item">
+        <div class="legend-color premium"></div>
+        Premium-5000MMK
+      </div>
+      <div class="legend-item">
+        <div class="legend-color couple"></div>
+        Couple-15000MMK
+      </div>
+      <div class="legend-item">
+        <div class="legend-color selected"></div>
+        Selected
+      </div>
+    </div>
+  </div>
+
+  <!-- <script>
+
+    const params = new URLSearchParams(window.location.search);
+    const movieTitle = params.get("movie");
+    const posterPath = params.get("poster");
+
+    const movieBackgrounds = {
+      "Movie One":
+        "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1280&q=80",
+      "Movie Two":
+        "https://images.unsplash.com/photo-1508253578933-6f7d88f3d11c?auto=format&fit=crop&w=1280&q=80",
+      "Movie Three":
+        "https://images.unsplash.com/photo-1518674660708-1842b5bbdc6b?auto=format&fit=crop&w=1280&q=80",
+      "Movie Four":
+        "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1280&q=80",
+    };
+
+    if (movieTitle && posterPath) {
+      const decodedTitle = decodeURIComponent(movieTitle);
+      const decodedPoster = decodeURIComponent(posterPath);
+
+      document.getElementById("movie-title").textContent = decodedTitle;
+      document.getElementById("movie-poster").src = decodedPoster;
+
+      if (movieBackgrounds[decodedTitle]) {
+        document.body.style.backgroundImage = `url('${movieBackgrounds[decodedTitle]}')`;
+      }
+    } else {
+      document.getElementById("movie-title").textContent =
+        "Movie not specified";
+    }
+
+    const dates = [
+      { label: "Sept 5, 2025", value: "2025-09-05" },
+      { label: "Sept 6, 2025", value: "2025-09-06" },
+      { label: "Sept 7, 2025", value: "2025-09-07" },
+      { label: "Sept 8, 2025", value: "2025-09-08" },
+    ];
+
+    const times = [
+      { label: "10:00 AM", value: "10:00 AM" },
+      { label: "1:00 PM", value: "1:00 PM" },
+      { label: "4:00 PM", value: "4:00 PM" },
+      { label: "7:00 PM", value: "7:00 PM" },
+    ];
+
+    const theaters = [
+      { label: "Cinema (KANTHAYAR)", value: "Cinema (KANTHAYAR)" },
+      { label: "Cinema (TIMES CITY)", value: "Cinema (TIMES CITY)" },
+      { label: "Cinema (SUPERONE)", value: "Cinema (SUPERONE)" },
+    ];
+
+    const dateButtonsContainer = document.getElementById("date-buttons");
+    const timeButtonsContainer = document.getElementById("time-buttons");
+    const theaterButtonsContainer =
+      document.getElementById("theater-buttons");
+
+    let selectedDate = null;
+    let selectedTime = null;
+    let selectedTheater = null;
+
+    function createButton(text, value, container, onClickHandler) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.textContent = text;
+      btn.dataset.value = value;
+      btn.addEventListener("click", () => {
+        onClickHandler(value, btn);
+      });
+      container.appendChild(btn);
+    }
+
+    function updateSelection(container, selectedBtn) {
+      Array.from(container.children).forEach((btn) => {
+        btn.classList.remove("selected");
+      });
+      selectedBtn.classList.add("selected");
+    }
+
+    dates.forEach(({ label, value }) => {
+      createButton(label, value, dateButtonsContainer, (val, btn) => {
+        selectedDate = val;
+        updateSelection(dateButtonsContainer, btn);
+      });
+    });
+
+    times.forEach(({ label, value }) => {
+      createButton(label, value, timeButtonsContainer, (val, btn) => {
+        selectedTime = val;
+        updateSelection(timeButtonsContainer, btn);
+      });
+    });
+
+    theaters.forEach(({ label, value }) => {
+      createButton(label, value, theaterButtonsContainer, (val, btn) => {
+        selectedTheater = val;
+        updateSelection(theaterButtonsContainer, btn);
+      });
+    });
+
+    const rows = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K"];
+    const seatCounts = {
+      A: 10,
+      B: 10,
+      C: 10,
+      D: 10,
+      E: 10,
+      F: 10,
+      G: 10,
+      H: 10,
+      I: 10,
+      J: 5,
+      K: 5,
+    };
+
+    const seatPrices = {
+      normal: 3000,
+      standard: 4000,
+      premium: 5000,
+      couple: 15000,
+    };
+
+    //   function getSeatType(seatId) {
+    //     const row = seatId[0];
+    //     if (["A", "B", "C"].includes(row)) return "normal";
+    //     if (["D", "E", "F"].includes(row)) return "standard";
+    //     if (["G", "H", "I"].includes(row)) return "premium";
+    //     if (["J", "K"].includes(row)) return "couple";
+    //     return "normal";
+    //   }
+
+    const seatsGrid = document.getElementById("seats-grid");
+    const totalPriceElem = document.getElementById("total-price");
+    let selectedSeats = new Set();
+
+    function updateTotalPrice() {
+      let total = 0;
+      selectedSeats.forEach((seatId) => {
+        const type = getSeatType(seatId);
+        total += seatPrices[type];
+      });
+      totalPriceElem.textContent = `Total Price: Ks ${total.toLocaleString()}`;
+    }
+
+    function createSeat(seatId, type) {
+      const seat = document.createElement("div");
+      seat.classList.add("seat", type);
+      seat.textContent = seatId;
+      seat.dataset.seatId = seatId;
+
+      seat.addEventListener("click", () => {
+        if (selectedSeats.has(seatId)) {
+          selectedSeats.delete(seatId);
+          seat.classList.remove("selected");
+        } else {
+          selectedSeats.add(seatId);
+          seat.classList.add("selected");
+        }
+        updateTotalPrice();
+      });
+
+      return seat;
+    }
+
+    const confirmBtn = document.getElementById("confirm-btn");
+    confirmBtn.addEventListener("click", () => {
+      if (!selectedDate || !selectedTime || !selectedTheater) {
+        alert("Please select date, time, and theater before confirming.");
+        return;
+      }
+
+      if (selectedSeats.size === 0) {
+        alert("Please select at least one seat.");
+        return;
+      }
+
+      const seatsList = Array.from(selectedSeats);
+      let total = 0;
+      seatsList.forEach((seatId) => {
+        const type = getSeatType(seatId);
+        total += seatPrices[type];
+      });
+
+      const queryParams = new URLSearchParams({
+        movie: movieTitle || "",
+        date: selectedDate,
+        time: selectedTime,
+        theater: selectedTheater,
+        seats: seatsList.join(","),
+        price: total,
+      });
+
+      window.location.href = `payment.html?${queryParams.toString()}`;
+    });
+
+    rows.forEach((row) => {
+      const count = seatCounts[row] || 10;
+      const rowDiv = document.createElement("div");
+      rowDiv.classList.add("seat-row");
+
+      if (["J", "K"].includes(row)) {
+        for (let i = 1; i <= count; i += 1) {
+          const seatId = row + i + "-" + (i + 1); // E.g., J1-2
+          const seatElem = createSeat(seatId, "couple", true);
+          rowDiv.appendChild(seatElem);
+        }
+      } else {
+        for (let i = 1; i <= count; i++) {
+          const seatId = row + i;
+          const type = getSeatType(seatId);
+          const seatElem = createSeat(seatId, type);
+          rowDiv.appendChild(seatElem);
+        }
+      }
+
+      seatsGrid.appendChild(rowDiv);
+    });
+
+    function createSeat(seatId, type, isCouple = false) {
+      const seat = document.createElement("div");
+      seat.classList.add("seat", type);
+      if (isCouple) seat.classList.add("couple");
+      seat.textContent = seatId;
+      seat.dataset.seatId = seatId;
+
+      seat.addEventListener("click", () => {
+        if (selectedSeats.has(seatId)) {
+          selectedSeats.delete(seatId);
+          seat.classList.remove("selected");
+        } else {
+          selectedSeats.add(seatId);
+          seat.classList.add("selected");
+        }
+        updateTotalPrice();
+      });
+
+      return seat;
+    }
+
+    function getSeatType(seatId) {
+      const row = seatId[0];
+      if (["A", "B", "C"].includes(row)) return "normal";
+      if (["D", "E", "F"].includes(row)) return "standard";
+      if (["G", "H", "I"].includes(row)) return "premium";
+      if (["J", "K"].includes(row)) return "couple";
+      return "normal";
+    }
+  </script> -->
+  <!-- <script>
+  const params = new URLSearchParams(window.location.search);
+  const movieTitle = params.get("movie");
+  const posterPath = params.get("poster");
+
+  const movieBackgrounds = {
+    "Movie One":
+      "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1280&q=80",
+    "Movie Two":
+      "https://images.unsplash.com/photo-1508253578933-6f7d88f3d11c?auto=format&fit=crop&w=1280&q=80",
+    "Movie Three":
+      "https://images.unsplash.com/photo-1518674660708-1842b5bbdc6b?auto=format&fit=crop&w=1280&q=80",
+    "Movie Four":
+      "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1280&q=80",
+  };
+
+  if (movieTitle && posterPath) {
+    const decodedTitle = decodeURIComponent(movieTitle);
+    const decodedPoster = decodeURIComponent(posterPath);
+
+    document.getElementById("movie-title").textContent = decodedTitle;
+    document.getElementById("movie-poster").src = decodedPoster;
+
+    if (movieBackgrounds[decodedTitle]) {
+      document.body.style.backgroundImage = `url('${movieBackgrounds[decodedTitle]}')`;
+    }
+  } else {
+    document.getElementById("movie-title").textContent =
+      "Movie not specified";
+  }
+
+  const dates = [
+    { label: "Sept 5, 2025", value: "2025-09-05" },
+    { label: "Sept 6, 2025", value: "2025-09-06" },
+    { label: "Sept 7, 2025", value: "2025-09-07" },
+    { label: "Sept 8, 2025", value: "2025-09-08" },
+  ];
+
+  const times = [
+    { label: "10:00 AM", value: "10:00 AM" },
+    { label: "1:00 PM", value: "1:00 PM" },
+    { label: "4:00 PM", value: "4:00 PM" },
+    { label: "7:00 PM", value: "7:00 PM" },
+  ];
+
+  const theaters = [
+    { label: "Cinema (KANTHAYAR)", value: "Cinema (KANTHAYAR)" },
+    { label: "Cinema (TIMES CITY)", value: "Cinema (TIMES CITY)" },
+    { label: "Cinema (SUPERONE)", value: "Cinema (SUPERONE)" },
+  ];
+
+  const dateButtonsContainer = document.getElementById("date-buttons");
+  const timeButtonsContainer = document.getElementById("time-buttons");
+  const theaterButtonsContainer =
+    document.getElementById("theater-buttons");
+
+  let selectedDate = null;
+  let selectedTime = null;
+  let selectedTheater = null;
+
+  function createButton(text, value, container, onClickHandler) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.textContent = text;
+    btn.dataset.value = value;
+    btn.addEventListener("click", () => {
+      onClickHandler(value, btn);
+    });
+    container.appendChild(btn);
+  }
+
+  function updateSelection(container, selectedBtn) {
+    Array.from(container.children).forEach((btn) => {
+      btn.classList.remove("selected");
+    });
+    selectedBtn.classList.add("selected");
+  }
+
+  dates.forEach(({ label, value }) => {
+    createButton(label, value, dateButtonsContainer, (val, btn) => {
+      selectedDate = val;
+      updateSelection(dateButtonsContainer, btn);
+    });
+  });
+
+  times.forEach(({ label, value }) => {
+    createButton(label, value, timeButtonsContainer, (val, btn) => {
+      selectedTime = val;
+      updateSelection(timeButtonsContainer, btn);
+    });
+  });
+
+  theaters.forEach(({ label, value }) => {
+    createButton(label, value, theaterButtonsContainer, (val, btn) => {
+      selectedTheater = val;
+      updateSelection(theaterButtonsContainer, btn);
+    });
+  });
+
+  const rows = ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J", "K"];
+  const seatCounts = {
+    A: 10,
+    B: 10,
+    C: 10,
+    D: 10,
+    E: 10,
+    F: 10,
+    G: 10,
+    H: 10,
+    I: 10,
+    J: 5,
+    K: 5,
+  };
+
+  const seatPrices = {
+    normal: 3000,
+    standard: 4000,
+    premium: 5000,
+    couple: 15000,
+  };
+
+  const seatsGrid = document.getElementById("seats-grid");
+  const totalPriceElem = document.getElementById("total-price");
+  let selectedSeats = new Set();
+
+  // Load booked seats from localStorage
+  let bookedSeats = JSON.parse(localStorage.getItem("bookedSeats")) || [];
+
+  function updateTotalPrice() {
+    let total = 0;
+    selectedSeats.forEach((seatId) => {
+      const type = getSeatType(seatId);
+      total += seatPrices[type];
+    });
+    totalPriceElem.textContent = `Total Price: Ks ${total.toLocaleString()}`;
+  }
+
+  function createSeat(seatId, type, isCouple = false) {
+    const seat = document.createElement("div");
+    seat.classList.add("seat", type);
+    if (isCouple) seat.classList.add("couple");
+    seat.textContent = seatId;
+    seat.dataset.seatId = seatId;
+
+    // If already booked, disable it
+    if (bookedSeats.includes(seatId)) {
+      seat.classList.add("booked");
+      seat.style.backgroundColor = "gray";
+      seat.style.borderColor = "gray";
+      seat.style.color = "#111";
+      seat.style.cursor = "not-allowed";
+    } else {
+      seat.addEventListener("click", () => {
+        if (selectedSeats.has(seatId)) {
+          selectedSeats.delete(seatId);
+          seat.classList.remove("selected");
+        } else {
+          selectedSeats.add(seatId);
+          seat.classList.add("selected");
+        }
+        updateTotalPrice();
+      });
+    }
+
+    return seat;
+  }
+
+  const confirmBtn = document.getElementById("confirm-btn");
+  confirmBtn.addEventListener("click", () => {
+    if (!selectedDate || !selectedTime || !selectedTheater) {
+      alert("Please select date, time, and theater before confirming.");
+      return;
+    }
+
+    if (selectedSeats.size === 0) {
+      alert("Please select at least one seat.");
+      return;
+    }
+
+    const seatsList = Array.from(selectedSeats);
+    let total = 0;
+    seatsList.forEach((seatId) => {
+      const type = getSeatType(seatId);
+      total += seatPrices[type];
+    });
+
+    // Save booked seats to localStorage
+    bookedSeats = [...bookedSeats, ...seatsList];
+    localStorage.setItem("bookedSeats", JSON.stringify(bookedSeats));
+
+    const queryParams = new URLSearchParams({
+      movie: movieTitle || "",
+      date: selectedDate,
+      time: selectedTime,
+      theater: selectedTheater,
+      seats: seatsList.join(","),
+      price: total,
+    });
+
+    window.location.href = `payment.html?${queryParams.toString()}`;
+  });
+
+  rows.forEach((row) => {
+    const count = seatCounts[row] || 10;
+    const rowDiv = document.createElement("div");
+    rowDiv.classList.add("seat-row");
+
+    if (["J", "K"].includes(row)) {
+      for (let i = 1; i <= count; i += 1) {
+        const seatId = row + i + "-" + (i + 1); // E.g., J1-2
+        const seatElem = createSeat(seatId, "couple", true);
+        rowDiv.appendChild(seatElem);
+      }
+    } else {
+      for (let i = 1; i <= count; i++) {
+        const seatId = row + i;
+        const type = getSeatType(seatId);
+        const seatElem = createSeat(seatId, type);
+        rowDiv.appendChild(seatElem);
+      }
+    }
+
+    seatsGrid.appendChild(rowDiv);
+  });
+
+  function getSeatType(seatId) {
+    const row = seatId[0];
+    if (["A", "B", "C"].includes(row)) return "normal";
+    if (["D", "E", "F"].includes(row)) return "standard";
+    if (["G", "H", "I"].includes(row)) return "premium";
+    if (["J", "K"].includes(row)) return "couple";
+    return "normal";
+  }
+</script> -->
+
+<script>
+/* ---------- Mobile navigation ---------- */
+const hamburger = document.getElementById("hamburger");
+const navList = document.getElementById("nav-list");
+hamburger?.addEventListener("click", () => {
+  const expanded = hamburger.getAttribute("aria-expanded") === "true";
+  hamburger.setAttribute("aria-expanded", String(!expanded));
+  hamburger.classList.toggle("active");
+  navList.classList.toggle("show");
+});
+hamburger?.addEventListener("keydown", (e) => {
+  if (e.key === "Enter" || e.key === " ") {
+    e.preventDefault();
+    hamburger.click();
+  }
+});
+
+/* ---------- Helpers ---------- */
+function safeEncode(s) { return encodeURIComponent(String(s || "")); }
+function safeDecode(s) { return s || ""; }
+
+// show-key: encode movie/time/theater so the key is safe for localStorage
+function getShowKey(movie, date, time, theater) {
+  return `${safeEncode(movie)}|${date}|${safeEncode(time)}|${safeEncode(theater)}`;
+}
+
+/* ---------- Read URL params & show movie/poster ---------- */
+const params = new URLSearchParams(window.location.search);
+const rawMovie = params.get("movie");
+const rawPoster = params.get("poster");
+const movieTitle = rawMovie ? safeDecode(rawMovie) : ""; // decoded title
+const posterPath = rawPoster ? safeDecode(rawPoster) : ""; // decoded poster URL
+
+const titleElem = document.getElementById("movie-title");
+const posterElem = document.getElementById("movie-poster");
+
+if (titleElem) titleElem.textContent = movieTitle || "Movie not specified";
+if (posterElem) {
+  if (posterPath) {
+    posterElem.src = posterPath;
+    posterElem.alt = `${movieTitle} Poster`;
+  } else {
+    posterElem.removeAttribute("src"); // or set a placeholder if you want
+    posterElem.alt = "No poster provided";
+  }
+}
+
+/* Optional: change page bg by movie name (keeps your earlier approach) */
+const movieBackgrounds = {
+  "Movie One": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1280&q=80",
+  "Movie Two": "https://images.unsplash.com/photo-1508253578933-6f7d88f3d11c?auto=format&fit=crop&w=1280&q=80",
+  "Movie Three": "https://images.unsplash.com/photo-1518674660708-1842b5bbdc6b?auto=format&fit=crop&w=1280&q=80",
+  "Movie Four": "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1280&q=80",
+};
+if (movieBackgrounds[movieTitle]) {
+  document.body.style.backgroundImage = `url('${movieBackgrounds[movieTitle]}')`;
+}
+
+/* ---------- Data: dates, times, theaters, seats, prices ---------- */
+const dates = Array.from({ length: 7 }, (_, offset) => {
+  const date = new Date();
+  date.setHours(12, 0, 0, 0);
+  date.setDate(date.getDate() + offset);
+  return { label: date.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" }), value: [date.getFullYear(), String(date.getMonth() + 1).padStart(2, "0"), String(date.getDate()).padStart(2, "0")].join("-") };
+});
+
+const times = [
+  { label: "10:00 AM", value: "10:00 AM" },
+  { label: "1:00 PM", value: "1:00 PM" },
+  { label: "4:00 PM", value: "4:00 PM" },
+  { label: "7:00 PM", value: "7:00 PM" },
+];
+
+const theaters = [
+  { label: "Cinema (KANTHAYAR)", value: "Cinema (KANTHAYAR)" },
+  { label: "Cinema (TIMES CITY)", value: "Cinema (TIMES CITY)" },
+  { label: "Cinema (SUPERONE)", value: "Cinema (SUPERONE)" },
+];
+
+const rows = ["A","B","C","D","E","F","G","H","I","J","K"];
+const seatCounts = { A:10,B:10,C:10,D:10,E:10,F:10,G:10,H:10,I:10,J:5,K:5 };
+const seatPrices = { normal:3000, standard:4000, premium:5000, couple:15000 };
+
+/* ---------- Storage (booked seats per show, persisted in localStorage) ---------- */
+function loadBookedData() {
+  let raw = {};
+  try { raw = JSON.parse(localStorage.getItem("bookedData") || "{}"); } catch { raw = {}; }
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) raw = {};
+
+  // Keep only clean, deduplicated seat lists so corrupted data cannot break the booking page.
+  const clean = {};
+  Object.keys(raw).forEach((key) => {
+    const list = raw[key];
+    if (!Array.isArray(list)) return;
+    const seats = [...new Set(list.filter((seatId) => typeof seatId === "string" && seatId.trim()))];
+    if (seats.length) clean[key] = seats;
+  });
+  return clean;
+}
+
+function getBookedSeats(showKey) {
+  const seats = bookedData[showKey];
+  return Array.isArray(seats) ? seats : [];
+}
+
+let bookedData = loadBookedData();
+// A seat selection left over from an earlier visit is no longer pending once we are back on this page.
+sessionStorage.removeItem("pendingTicket");
+
+/* ---------- UI containers ---------- */
+const dateButtonsContainer = document.getElementById("date-buttons");
+const timeButtonsContainer = document.getElementById("time-buttons");
+const theaterButtonsContainer = document.getElementById("theater-buttons");
+const seatsGrid = document.getElementById("seats-grid");
+const totalPriceElem = document.getElementById("total-price");
+const confirmBtn = document.getElementById("confirm-btn");
+
+/* ---------- Current selection (defaults: try URL params first) ---------- */
+const pickOption = (list, value) =>
+  list.some((item) => item.value === value) ? value : list[0].value;
+
+let selectedDate = pickOption(dates, params.get("date"));
+let selectedTime = pickOption(times, params.get("time"));
+let selectedTheater = pickOption(theaters, params.get("theater"));
+let selectedSeats = new Set();
+
+/* ---------- Utility: seat type by row ---------- */
+function getSeatType(seatId) {
+  const row = seatId[0];
+  if (["A","B","C"].includes(row)) return "normal";
+  if (["D","E","F"].includes(row)) return "standard";
+  if (["G","H","I"].includes(row)) return "premium";
+  if (["J","K"].includes(row)) return "couple";
+  return "normal";
+}
+
+/* ---------- Render date/time/theater buttons and wire events ---------- */
+function createOptionButtons(list, container, currentValue, onSelect) {
+  if (!container) return;
+  container.innerHTML = "";
+  list.forEach(({label, value}) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.textContent = label;
+    btn.dataset.value = value;
+    if (value === currentValue) btn.classList.add("selected");
+    btn.addEventListener("click", () => {
+      // update styling
+      Array.from(container.children).forEach(b => b.classList.remove("selected"));
+      btn.classList.add("selected");
+      onSelect(value);
+    });
+    container.appendChild(btn);
+  });
+}
+
+createOptionButtons(dates, dateButtonsContainer, selectedDate, (val) => {
+  selectedDate = val;
+  refreshSeats();
+});
+createOptionButtons(times, timeButtonsContainer, selectedTime, (val) => {
+  selectedTime = val;
+  refreshSeats();
+});
+createOptionButtons(theaters, theaterButtonsContainer, selectedTheater, (val) => {
+  selectedTheater = val;
+  refreshSeats();
+});
+
+/* ---------- Seats rendering ---------- */
+function updateTotalPriceDisplay() {
+  let total = 0;
+  selectedSeats.forEach(seatId => {
+    const type = getSeatType(seatId);
+    total += seatPrices[type] || 0;
+  });
+  if (totalPriceElem) totalPriceElem.textContent = `Total Price: Ks ${total.toLocaleString()}`;
+}
+
+function createSeatElement(seatId, type, isCouple = false, isBooked = false, isSelected = false) {
+  const seat = document.createElement("div");
+  seat.classList.add("seat", type);
+  if (isCouple) seat.classList.add("couple");
+  seat.textContent = seatId;
+  seat.dataset.seatId = seatId;
+
+  if (isBooked) {
+    seat.classList.add("booked");
+    seat.style.backgroundColor = "gray";
+    seat.style.borderColor = "gray";
+    seat.style.color = "#111";
+    seat.style.cursor = "not-allowed";
+  } else {
+    if (isSelected) {
+      seat.classList.add("selected");
+      selectedSeats.add(seatId);
+    }
+    seat.addEventListener("click", () => {
+      if (seat.classList.contains("selected")) {
+        seat.classList.remove("selected");
+        selectedSeats.delete(seatId);
+      } else {
+        seat.classList.add("selected");
+        selectedSeats.add(seatId);
+      }
+      updateTotalPriceDisplay();
+    });
+  }
+  return seat;
+}
+
+function createSeatsGrid(movie, date, time, theater, keepSelection = false) {
+  if (!seatsGrid) return;
+  const previousSelection = keepSelection ? new Set(selectedSeats) : new Set();
+  seatsGrid.innerHTML = "";
+  selectedSeats.clear();
+
+  const showKey = getShowKey(movie, date, time, theater);
+  const bookedSeats = getBookedSeats(showKey);
+
+  rows.forEach(row => {
+    const rowDiv = document.createElement("div");
+    rowDiv.classList.add("seat-row");
+
+    const count = seatCounts[row] || 10;
+    if (["J","K"].includes(row)) {
+      // couple seats (pair label like J1-2)
+      for (let i = 1; i <= count; i++) {
+        const firstSeat = (i * 2) - 1;
+        const seatId = `${row}${firstSeat}-${firstSeat + 1}`;
+        const seatElem = createSeatElement(seatId, "couple", true, bookedSeats.includes(seatId), previousSelection.has(seatId));
+        rowDiv.appendChild(seatElem);
+      }
+    } else {
+      for (let i = 1; i <= count; i++) {
+        const seatId = `${row}${i}`;
+        const type = getSeatType(seatId);
+        const seatElem = createSeatElement(seatId, type, false, bookedSeats.includes(seatId), previousSelection.has(seatId));
+        rowDiv.appendChild(seatElem);
+      }
+    }
+
+    seatsGrid.appendChild(rowDiv);
+  });
+
+  updateTotalPriceDisplay();
+}
+
+/* ---------- Refresh seats when show selection changes ---------- */
+function refreshSeats(options = {}) {
+  // if movieTitle empty use a fallback (so you always have a showKey)
+  const movie = movieTitle || "UnknownMovie";
+  createSeatsGrid(movie, selectedDate, selectedTime, selectedTheater, Boolean(options.keepSelection));
+}
+
+/* ---------- Keep seat map in sync with localStorage changes from other tabs ---------- */
+window.addEventListener("storage", (event) => {
+  if (event.key === "bookedData" || event.key === null) {
+    bookedData = loadBookedData();
+    refreshSeats({ keepSelection: true });
+  }
+});
+
+// Coming back through browser history (bfcache) can show a stale seat map — refresh it.
+window.addEventListener("pageshow", (event) => {
+  if (event.persisted) {
+    bookedData = loadBookedData();
+    refreshSeats({ keepSelection: true });
+  }
+});
+
+/* ---------- Confirm booking (save to localStorage per show) ---------- */
+function confirmBooking() {
+  if (!selectedDate || !selectedTime || !selectedTheater) {
+    alert("Please select date, time, and theater before confirming.");
+    return;
+  }
+
+  if (selectedSeats.size === 0) {
+    alert("Please select at least one seat.");
+    return;
+  }
+
+  if (!movieTitle) {
+    alert("Choose a movie before selecting seats.");
+    window.location.href = "Movies.html";
+    return;
+  }
+  if (sessionStorage.getItem("isLoggedIn") !== "true") {
+    sessionStorage.setItem("pendingBooking", JSON.stringify({ movie: movieTitle, poster: posterPath }));
+    window.location.href = "login.html";
+    return;
+  }
+  const movie = movieTitle;
+  const showKey = getShowKey(movie, selectedDate, selectedTime, selectedTheater);
+
+  // Re-read localStorage so seats booked in another tab/tab-session are caught before payment too.
+  bookedData = loadBookedData();
+  const alreadyBooked = getBookedSeats(showKey);
+
+  // Prepare the selection. Seats are committed only after payment succeeds.
+  const seatsList = Array.from(selectedSeats);
+  let total = 0;
+  seatsList.forEach(seatId => {
+    const type = getSeatType(seatId);
+    total += seatPrices[type] || 0;
+  });
+
+  if (seatsList.some((seatId) => alreadyBooked.includes(seatId))) {
+    alert("One or more selected seats are already booked. Please choose again.");
+    refreshSeats();
+    return;
+  }
+  const pending = { movie, poster: posterPath, date: selectedDate, time: selectedTime, theater: selectedTheater, seats: seatsList, price: total };
+  sessionStorage.setItem("pendingTicket", JSON.stringify(pending));
+
+  // redirect to payment with query params (include movie & poster)
+  const q = new URLSearchParams({
+    movie,
+    poster: posterPath,
+    date: selectedDate,
+    time: selectedTime,
+    theater: selectedTheater,
+    seats: seatsList.join(","),
+    price: total.toString()
+  });
+
+  // small delay so UI updates before navigation (optional)
+  setTimeout(() => {
+    window.location.href = `payment.html?${q.toString()}`;
+  }, 200);
+}
+
+/* ---------- Wire confirm button ---------- */
+if (confirmBtn) {
+  confirmBtn.addEventListener("click", confirmBooking);
+}
+
+/* ---------- Back button: return to the page the visitor came from when it is part of the site ---------- */
+(() => {
+  const backLink = document.querySelector(".back-btn");
+  if (!backLink) return;
+  try {
+    const ref = new URL(document.referrer);
+    if (ref.origin !== window.location.origin) return;
+    // Only movie detail pages and the home page can send visitors here; anything else (e.g. payment.html after a seat conflict) keeps the default Movies.html link.
+    if (/^\/(?:index\.html)?$/i.test(ref.pathname) || /\/movie\d+\.html$/i.test(ref.pathname)) {
+      backLink.href = ref.pathname + ref.search + ref.hash;
+    }
+  } catch { /* no referrer (opened directly) - keep the default Movies.html link */ }
+})();
+
+/* ---------- Initialize on load ---------- */
+// Initial date/time/theater buttons were rendered above; now render seats for the selected show.
+refreshSeats();
+</script>
+
+
+</body>
+
+</html>

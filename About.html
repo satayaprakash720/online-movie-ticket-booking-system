@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cinema - About Us</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background-color: rgb(104, 119, 97);
+      color: #e2e8f0;
+      font-family: "Inter", sans-serif;
+    }
+
+    /* Top Navigation Bar */
+    header {
+      background-color: #0f1624;
+      border-bottom: 1px solid #1e2739;
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+      height: 60px;
+      user-select: none;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      font-weight: 700;
+      font-size: 1.5rem;
+      letter-spacing: 1.1px;
+      color: #ffda00;
+      font-family: "Arial Black", Arial, sans-serif;
+      user-select: text;
+    }
+
+    .logo span {
+      color: #02e296;
+      font-weight: 900;
+      margin-left: 0.15rem;
+      letter-spacing: 0;
+      font-family: "Segoe UI Black", Arial, sans-serif;
+      font-size: 1.55rem;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav ul li {
+      font-weight: 600;
+      font-size: 1rem;
+      color: #dde4ee;
+      transition: color 0.25s ease;
+    }
+
+    nav ul li a {
+      color: inherit;
+      display: inline-block;
+      padding: 0.3rem 0.1rem;
+      user-select: text;
+      text-decoration: none;
+    }
+
+    nav ul li a.active,
+    nav ul li a:hover {
+      color: #ffda00;
+    }
+
+    /* Hamburger for small screen */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      width: 44px;
+      height: 44px;
+      margin-right: -10px;
+      cursor: pointer;
+      border-radius: 8px;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .hamburger:active {
+      background-color: rgba(255, 255, 255, 0.08);
+    }
+
+    .hamburger div {
+      width: 22px;
+      height: 3px;
+      background-color: #dde4ee;
+      border-radius: 2px;
+      transition: all 0.3s ease;
+    }
+
+    /* Responsive menu open animation */
+    .hamburger.active div:nth-child(1) {
+      transform: translateY(6px) rotate(45deg);
+    }
+
+    .hamburger.active div:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger.active div:nth-child(3) {
+      transform: translateY(-6px) rotate(-45deg);
+    }
+
+    @media (max-width: 768px) {
+      header {
+        padding: 0 1rem;
+      }
+
+      nav ul {
+        display: none;
+        position: fixed;
+        background-color: #0f1624;
+        top: 60px;
+        right: 0;
+        width: min(240px, 82vw);
+        height: calc(100vh - 60px);
+        height: calc(100dvh - 60px);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding-top: 0.5rem;
+        overflow-y: auto;
+        box-shadow: -4px 0 10px rgb(0 0 0 / 0.8);
+        border-left: 1px solid #1e2739;
+        z-index: 998;
+      }
+
+      nav ul.show {
+        display: flex;
+      }
+
+      nav ul li {
+        padding: 0 1rem;
+      }
+
+      nav ul li a {
+        display: block;
+        padding: 0.7rem 0.5rem;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+    }
+
+    @media (max-width: 480px) {
+      main.flex-grow {
+        padding: 1.5rem 1rem 2.5rem;
+      }
+
+      .carousel-scroll>img {
+        min-width: 78vw !important;
+        max-width: 78vw !important;
+      }
+
+      footer {
+        text-align: center;
+      }
+
+      #find-out-more-title {
+        font-size: 1rem;
+      }
+    }
+
+    /* Custom colors override for teal highlights */
+    .text-teal-custom {
+      color: yellow;
+    }
+
+    .border-teal-custom {
+      border-color: #2dd4bf;
+    }
+
+    .bg-teal-custom {
+      background-color: #2dd4bf;
+    }
+
+    /* Custom scrollbar for carousel */
+    .carousel-scroll::-webkit-scrollbar {
+      height: 8px;
+    }
+
+    .carousel-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .carousel-scroll::-webkit-scrollbar-thumb {
+      background-color: #2dd4bf;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+
+<body class="min-h-screen flex flex-col">
+  <header>
+    <div class="logo" aria-label="Cinema logo, brand name">Cinema</div>
+    <nav aria-label="Primary navigation">
+      <ul id="nav-list">
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="Movies.html">Movies</a></li>
+        <!-- <li><a href="#">Promotions</a></li> -->
+        <li><a href="About.html" class="active">About Us</a></li>
+        <li><a href="Contact.html">Contact</a></li>
+        <li><a href="register.html">Sign up</a></li>
+      </ul>
+    </nav>
+    <div class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false" role="button" tabindex="0">
+      <div></div>
+      <div></div>
+      <div></div>
+    </div>
+  </header>
+
+  <main class="flex-grow w-full max-w-7xl mx-auto px-6 py-10">
+    <section aria-labelledby="find-out-more-title" class="mb-16">
+      <h2 id="find-out-more-title" class="text-white font-semibold text-lg flex items-center mb-6">
+        <span class="border-l-4 border-teal-custom inline-block mr-3 h-5"></span>
+        FIND OUT MORE ABOUT US
+      </h2>
+
+      <ul class="space-y-3 text-slate-300 text-sm max-w-4xl">
+        <li class="flex items-start gap-3">
+          <span>🔈</span>
+          <p class="font-semibold">
+            Provide quality entertainment to the local community.
+          </p>
+        </li>
+        <li class="flex items-start gap-3">
+          <span>🧑‍🔬</span>
+          <p class="font-semibold">
+            Upgraded to the latest projection and sound technologies.
+          </p>
+        </li>
+        <li class="flex items-start gap-3">
+          <span>🎟️</span>
+          <p class="font-semibold">Introduced online ticket booking.</p>
+        </li>
+        <li class="flex items-start gap-3">
+          <span>🎃</span>
+          <p class="font-semibold">
+            Included special screenings, private events, and community film
+            festivals.
+          </p>
+        </li>
+        <li class="flex items-start gap-3">
+          <span>🏅</span>
+          <p class="font-semibold">Focused on excellent customer service.</p>
+        </li>
+        <li class="flex items-start gap-3">
+          <span>🛋️</span>
+          <p class="font-semibold">
+            Committed to providing a superior viewing experience.
+          </p>
+        </li>
+        <li class="flex items-start gap-3">
+          <span>❤️</span>
+          <p class="font-semibold">
+            Became a beloved entertainment destination.
+          </p>
+        </li>
+        <li class="flex items-start gap-3">
+          <span>📝</span>
+          <p class="font-semibold">Continue to innovate and grow.</p>
+        </li>
+      </ul>
+
+      <!-- Carousel section -->
+      <div class="mt-10 max-w-4xl mx-auto relative">
+        <div class="carousel-scroll flex space-x-6 overflow-x-auto scrollbar-hide snap-x snap-mandatory" tabindex="0"
+          aria-label="Image carousel showing cinema related promotional images">
+          <img class="min-w-[320px] max-w-[320px] rounded-lg snap-center"
+            src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/74de9f0a-b7ec-4a93-bbb8-d0dd624d13c1.png"
+            alt="Red cinema ticket graphic with the text Cinema Ticket Theatre 3 Seat C17 Admit One"
+            onerror="this.onerror=null;this.src='https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/643a4809-8803-49ce-9d22-61e38b649604.png'" />
+          <img class="min-w-[320px] max-w-[320px] rounded-lg snap-center"
+            src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/f47701d7-4504-4ce2-8a0d-26a4de8c4aab.png"
+            alt="Blue promotional banner showing event and booking with images of cinema theatre seats in four quadrants"
+            onerror="this.onerror=null;this.src='https://placehold.co/320x180?text=Image+Unavailable'" />
+          <img class="min-w-[320px] max-w-[320px] rounded-lg snap-center"
+            src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/23e4d38e-928b-4745-a31c-21e7d1bc2e72.png"
+            alt="Placeholder image for upcoming movie poster showing bright colors and title"
+            onerror="this.onerror=null;this.src='https://placehold.co/320x180?text=Image+Unavailable'" />
+        </div>
+        <!-- Carousel indicators -->
+        <div class="absolute bottom-2 left-1/2 transform -translate-x-1/2 flex space-x-2">
+          <button class="w-2 h-2 rounded-full bg-teal-custom" aria-label="Slide 1"></button>
+          <button class="w-2 h-2 rounded-full bg-slate-700" aria-label="Slide 2"></button>
+          <button class="w-2 h-2 rounded-full bg-slate-700" aria-label="Slide 3"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- <section aria-labelledby="why-choose-title" class="mb-16 max-w-4xl mx-auto">
+      <h2 id="why-choose-title" class="text-white font-semibold text-lg flex items-center mb-6">
+        <span class="border-l-4 border-teal-custom inline-block mr-3 h-5"></span>
+        WHY CHOOSE US
+      </h2> -->
+
+    <!-- <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+        <div class="bg-slate-800 rounded-lg p-6 flex flex-col items-center justify-center space-y-2">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-teal-custom" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M9 17v-2a2 2 0 00-2-2H5v6h2a2 2 0 002-2v-2M15 11V9a2 2 0 00-2-2H9v10h2a2 2 0 002-2v-2M21 7h-2v10h2a2 2 0 002-2V9a2 2 0 00-2-2z" />
+          </svg>
+          <p class="text-sm font-semibold text-center">
+            User-Friendly Interface
+          </p>
+        </div>
+        <div class="bg-slate-800 rounded-lg p-6 flex flex-col items-center justify-center space-y-2">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-teal-custom" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9l-3 3m0 0l-3-3m3 3V4m1 6v6" />
+          </svg>
+          <p class="text-sm font-semibold text-center">
+            Your Trusted Partner
+          </p>
+        </div>
+        <div class="bg-slate-800 rounded-lg p-6 flex flex-col items-center justify-center space-y-2">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-teal-custom" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M18 13v6a2 2 0 01-2 2H8a2 2 0 01-2-2v-6" />
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M12 11c1.657 0 3-1.567 3-3.5S13.657 4 12 4 9 5.567 9 7.5 10.343 11 12 11z" />
+          </svg>
+          <p class="text-sm font-semibold text-center">Customer Care</p>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="best-team-members-title" class="mb-16 max-w-5xl mx-auto">
+      <h2 id="best-team-members-title" class="text-white font-semibold text-lg flex items-center mb-6">
+        <span class="border-l-4 border-teal-custom inline-block mr-3 h-5"></span>
+        BEST TEAM MEMBERS
+      </h2>
+      <div class="relative">
+        <div class="flex space-x-6 overflow-x-auto scrollbar-hide snap-x snap-mandatory" tabindex="0"
+          aria-label="Team members carousel"> -->
+    <!-- Team member cards -->
+    <!-- <article class="min-w-[180px] bg-slate-800 rounded-md p-4 snap-center flex flex-col items-center space-y-3">
+            <div
+              class="w-24 h-24 rounded-lg bg-slate-700 border border-slate-600 flex justify-center items-center text-slate-400"> -->
+    <!-- placeholder silhouette -->
+    <!-- <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12" fill="currentColor" viewBox="0 0 24 24"
+                stroke="none">
+                <path
+                  d="M12 12c2.67 0 4-1.33 4-4s-1.33-4-4-4-4 1.33-4 4 1.33 4 4 4zM12 14c-4 0-6 2-6 4v2h12v-2c0-2-2-4-6-4z" />
+              </svg>
+            </div>
+            <h3 class="text-white font-bold text-center">kty_ticket</h3>
+            <p class="text-teal-custom text-sm lowercase">ticket-seller</p>
+          </article> -->
+
+    <!-- <article class="min-w-[180px] bg-slate-800 rounded-md p-4 snap-center flex flex-col items-center space-y-3">
+            <div
+              class="w-24 h-24 rounded-lg bg-slate-700 border border-slate-600 flex justify-center items-center text-slate-400"> -->
+    <!-- placeholder silhouette -->
+    <!-- <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12" fill="currentColor" viewBox="0 0 24 24"
+                stroke="none">
+                <path
+                  d="M12 12c2.67 0 4-1.33 4-4s-1.33-4-4-4-4 1.33-4 4 1.33 4 4 4zM12 14c-4 0-6 2-6 4v2h12v-2c0-2-2-4-6-4z" />
+              </svg>
+            </div>
+            <h3 class="text-white font-bold text-center">kty_Manager</h3>
+            <p class="text-teal-custom text-sm lowercase">manager</p>
+          </article> -->
+
+    <!-- <article class="min-w-[180px] bg-slate-800 rounded-md p-4 snap-center flex flex-col items-center space-y-3">
+            <div
+              class="w-24 h-24 rounded-lg bg-slate-700 border border-slate-600 flex justify-center items-center text-slate-400"> -->
+    <!-- placeholder silhouette -->
+    <!-- <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12" fill="currentColor" viewBox="0 0 24 24"
+                stroke="none">
+                <path
+                  d="M12 12c2.67 0 4-1.33 4-4s-1.33-4-4-4-4 1.33-4 4 1.33 4 4 4zM12 14c-4 0-6 2-6 4v2h12v-2c0-2-2-4-6-4z" />
+              </svg>
+            </div>
+            <h3 class="text-white font-bold text-center">spo_ticket</h3>
+            <p class="text-teal-custom text-sm lowercase">ticket-seller</p>
+          </article>
+
+          <article class="min-w-[180px] bg-slate-800 rounded-md p-4 snap-center flex flex-col items-center space-y-3">
+            <div
+              class="w-24 h-24 rounded-lg bg-slate-700 border border-slate-600 flex justify-center items-center text-slate-400"> -->
+    <!-- placeholder silhouette -->
+    <!-- <svg xmlns="http://www.w3.org/2000/svg" class="h-12 w-12" fill="currentColor" viewBox="0 0 24 24"
+                stroke="none">
+                <path
+                  d="M12 12c2.67 0 4-1.33 4-4s-1.33-4-4-4-4 1.33-4 4 1.33 4 4 4zM12 14c-4 0-6 2-6 4v2h12v-2c0-2-2-4-6-4z" />
+              </svg>
+            </div>
+            <h3 class="text-white font-bold text-center">spo_manager</h3>
+            <p class="text-teal-custom text-sm lowercase">manager</p>
+          </article>
+        </div> -->
+    <!-- Carousel navigation -->
+    <!-- <button aria-label="Previous team member"
+          class="absolute top-1/2 -translate-y-1/2 left-0 bg-slate-700 p-1 rounded-full shadow-md text-white hover:bg-teal-custom transition focus:outline-none hidden md:block"
+          id="team-prev-btn">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+        <button aria-label="Next team member"
+          class="absolute top-1/2 -translate-y-1/2 right-0 bg-slate-700 p-1 rounded-full shadow-md text-white hover:bg-teal-custom transition focus:outline-none hidden md:block"
+          id="team-next-btn">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+      </div>
+    </section> -->
+  </main>
+
+  <footer
+    class="bg-slate-900 border-t border-slate-700 py-6 px-6 flex flex-col md:flex-row justify-between text-slate-500 text-xs">
+    <p>© 2025 Cinema. All rights reserved.</p>
+    <p class="mt-2 md:mt-0">Developed By : Cinema Team</p>
+  </footer>
+
+  <script>
+    // Mobile navigation toggle
+    const hamburger = document.getElementById("hamburger");
+    const navList = document.getElementById("nav-list");
+    hamburger?.addEventListener("click", () => {
+      const expanded = hamburger.getAttribute("aria-expanded") === "true";
+      hamburger.setAttribute("aria-expanded", String(!expanded));
+      hamburger.classList.toggle("active");
+      navList.classList.toggle("show");
+    });
+    hamburger?.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        hamburger.click();
+      }
+    });
+
+    // Image carousel: keep indicator dots in sync with the visible image
+    const carousel = document.querySelector(".carousel-scroll");
+    const indicators = document.querySelectorAll(".carousel-scroll ~ div button");
+    const slides = carousel ? Array.from(carousel.children) : [];
+
+    function setActiveIndicator(index) {
+      indicators.forEach((btn, i) => {
+        btn.classList.toggle("bg-teal-custom", i === index);
+        btn.classList.toggle("bg-slate-700", i !== index);
+      });
+    }
+
+    if (carousel && slides.length) {
+      function updateIndicator() {
+        const maxScroll = carousel.scrollWidth - carousel.clientWidth;
+        const progress = maxScroll > 0 ? carousel.scrollLeft / maxScroll : 0;
+        const index = Math.round(progress * (slides.length - 1));
+        setActiveIndicator(Math.min(slides.length - 1, Math.max(0, index)));
+      }
+
+      carousel.addEventListener("scroll", updateIndicator, { passive: true });
+
+      indicators.forEach((btn, idx) => {
+        btn.addEventListener("click", () => {
+          const maxScroll = carousel.scrollWidth - carousel.clientWidth;
+          const targetLeft = slides.length > 1 ? (maxScroll * idx) / (slides.length - 1) : 0;
+          carousel.scrollTo({ left: targetLeft, behavior: "smooth" });
+        });
+      });
+    }
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Login - Cinema Myanmar</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    /* Reset */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: "Montserrat", sans-serif;
+      /* background: linear-gradient(135deg, #0a1f2f, #00111f); */
+      background-image: url('poster/main.jpg');
+      background-size: cover;
+      background-position: center;
+      color: #e0e6f0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 2rem;
+      box-sizing: border-box;
+    }
+
+    .login-container {
+      background: #112233;
+      border-radius: 16px;
+      max-width: 400px;
+      width: 100%;
+      box-shadow: 0 0 30px #02e296aa;
+      padding: 2.5rem 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    h1 {
+      font-weight: 700;
+      font-size: 2rem;
+      color: #02e296;
+      text-align: center;
+      text-shadow: 0 0 8px #02e296aa;
+      margin: 0 0 1rem 0;
+      user-select: none;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 0.4rem;
+      font-weight: 600;
+      color: #02e296;
+    }
+
+    input[type="email"],
+    input[type="password"] {
+      width: 100%;
+      padding: 0.6rem 1rem;
+      font-size: 1rem;
+      border-radius: 8px;
+      border: 2px solid #02e296;
+      background: #142233;
+      color: #e0e6f0;
+      box-shadow: inset 0 0 6px #02e296bb;
+      outline: none;
+      transition: border-color 0.3s ease;
+    }
+
+    input[type="email"]:focus,
+    input[type="password"]:focus {
+      border-color: #00f0c0;
+      box-shadow: 0 0 10px #00f0c0;
+    }
+
+    .error {
+      color: #ff4c4c;
+      font-weight: 700;
+      margin-top: 0.5rem;
+      text-align: center;
+      text-shadow: 0 0 3px #ff4c4cbb;
+    
+    }
+
+    button.login-btn {
+      margin-top: 1rem;
+      width: 100%;
+      background: linear-gradient(90deg, #02e296, #00f0c0);
+      border: none;
+      border-radius: 12px;
+      padding: 1rem;
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: #0d111e;
+      cursor: pointer;
+      box-shadow: 0 0 20px #02e296cc;
+      transition: background 0.3s ease, transform 0.2s ease;
+      user-select: none;
+    }
+
+    button.login-btn:hover {
+      background: linear-gradient(90deg, #00f0c0, #02e296);
+      transform: scale(1.05);
+    }
+
+    button.login-btn:disabled {
+      background: #0a3a2f;
+      cursor: not-allowed;
+      box-shadow: none;
+      color: #555;
+    }
+
+    .signup-link {
+      text-align: center;
+      margin-top: 1rem;
+      font-size: 0.9rem;
+      color: #a0d9c8;
+    }
+
+    .signup-link a {
+      color: #02e296;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .signup-link a:hover {
+      text-decoration: underline;
+      color: #00f0c0;
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 1rem;
+      }
+
+      h1 {
+        font-size: 1.55rem;
+      }
+
+      .login-container {
+        padding: 1.75rem 1.25rem;
+        gap: 1rem;
+      }
+
+      button.login-btn {
+        font-size: 1rem;
+        padding: 0.9rem;
+      }
+    }
+
+    @media (max-width: 360px) {
+      body {
+        padding: 0.75rem;
+      }
+
+      h1 {
+        font-size: 1.35rem;
+      }
+
+      .login-container {
+        padding: 1.4rem 1rem;
+      }
+    }
+
+    @media (max-height: 620px) {
+      body {
+        align-items: flex-start;
+      }
+    }
+
+    @media (hover: none) {
+      button.login-btn:hover {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="login-container" role="main" aria-label="Login form">
+    <h1>Login to Cinema Myanmar</h1>
+    <form id="login-form" novalidate>
+      <label for="email">Email Address</label>
+      <input type="email" id="email" name="email" placeholder="you@example.com" required aria-describedby="email-error"
+        autocomplete="email" />
+      <div class="error" id="email-error" aria-live="assertive"></div>
+
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" placeholder="Enter your password" required minlength="6"
+        aria-describedby="password-error" autocomplete="current-password" />
+      <div class="error" id="password-error" aria-live="assertive"></div>
+
+      <button type="submit" class="login-btn" aria-label="Log in">
+        Log In
+      </button>
+    </form>
+    <div class="signup-link">
+      Don't have an account?
+      <a href="register.html">Sign up here</a>
+    </div>
+  </main>
+
+  <script>
+  const form = document.getElementById("login-form");
+  const emailInput = document.getElementById("email");
+  const passwordInput = document.getElementById("password");
+  const emailError = document.getElementById("email-error");
+  const passwordError = document.getElementById("password-error");
+
+  function validateEmail(email) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  }
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    let valid = true;
+    emailError.textContent = "";
+    passwordError.textContent = "";
+
+    const emailValue = emailInput.value.trim().toLowerCase();
+    const passwordValue = passwordInput.value;
+
+    if (!emailValue) {
+      emailError.textContent = "Email is required.";
+      valid = false;
+    } else if (!validateEmail(emailValue)) {
+      emailError.textContent = "Please enter a valid email address.";
+      valid = false;
+    }
+
+    if (!passwordValue) {
+      passwordError.textContent = "Password is required.";
+      valid = false;
+    } else if (passwordValue.length < 6) {
+      passwordError.textContent = "Password must be at least 6 characters.";
+      valid = false;
+    }
+
+    if (!valid) return;
+
+    // Retrieve stored users (multiple accounts supported)
+    const storedUsers = localStorage.getItem("users");
+    if (!storedUsers) {
+      emailError.textContent = "No registered users found. Please register first.";
+      return;
+    }
+
+    let users;
+    try { users = JSON.parse(storedUsers); } catch { users = []; }
+    if (!Array.isArray(users)) users = [];
+
+    // Find user by normalized email
+    const matchedUser = users.find(user => user.email?.toLowerCase() === emailValue);
+
+    if (!matchedUser) {
+      emailError.textContent = "Email not found. Please register first.";
+      return;
+    }
+
+    // Check password
+    if (passwordValue !== matchedUser.password) {
+      passwordError.textContent = "Incorrect password.";
+      return;
+    }
+
+    // After successful login
+    sessionStorage.setItem("isLoggedIn", "true");
+    sessionStorage.setItem("currentUser", JSON.stringify({ name: matchedUser.name, email: matchedUser.email }));
+
+    // If the user was sent to login from the payment page, return there first
+    const pendingRedirect = sessionStorage.getItem("pendingRedirect");
+    if (pendingRedirect && /^payment\.html(\?|$)/.test(pendingRedirect)) {
+      sessionStorage.removeItem("pendingRedirect");
+      window.location.href = pendingRedirect;
+      return;
+    }
+    sessionStorage.removeItem("pendingRedirect");
+
+    // Redirect based on pending booking
+    const pendingBooking = sessionStorage.getItem("pendingBooking");
+    if (pendingBooking) {
+      sessionStorage.removeItem("pendingBooking");
+      try {
+        window.location.href = `book.html?${new URLSearchParams(JSON.parse(pendingBooking))}`;
+        return;
+      } catch { /* Ignore invalid saved booking and fall through to home page */ }
+    }
+    window.location.href = "index.html";
+  });
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cinema</title>
+  <script src="https://kit.fontawesome.com/1f4c1d77b5.js" crossorigin="anonymous"></script>
+  <style>
+    /* Top Navigation Bar */
+    header {
+      background-color: #0f1624;
+      border-bottom: 1px solid #1e2739;
+      position: sticky;
+      top: 0;
+      z-index: 999; 
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+      height: 60px;
+      user-select: none;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      font-weight: 700;
+      font-size: 1.5rem;
+      letter-spacing: 1.1px;
+      color: #ffda00;
+      font-family: "Arial Black", Arial, sans-serif;
+      user-select: text;
+    }
+
+    .logo span {
+      color: #02e296;
+      font-weight: 900;
+      margin-left: 0.15rem;
+      letter-spacing: 0;
+      font-family: "Arial Black", Arial, sans-serif;
+      font-size: 1.55rem;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav ul li {
+      font-weight: 600;
+      font-size: 1rem;
+      color: #dde4ee;
+      transition: color 0.25s ease;
+    }
+
+    nav ul li a {
+      color: inherit;
+      display: inline-block;
+      padding: 0.3rem 0.1rem;
+      user-select: text;
+      text-decoration: none;
+    }
+
+    nav ul li a.active,
+    nav ul li a:hover {
+      color: #ffda00;
+    }
+
+    /* Hamburger for small screen */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      width: 44px;
+      height: 44px;
+      margin-right: -10px;
+      cursor: pointer;
+      border-radius: 8px;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .hamburger:active {
+      background-color: rgba(255, 255, 255, 0.08);
+    }
+
+    .hamburger div {
+      width: 22px;
+      height: 3px;
+      background-color: #dde4ee;
+      border-radius: 2px;
+      transition: all 0.3s ease;
+    }
+
+    /* Responsive menu open animation */
+    .hamburger.active div:nth-child(1) {
+      transform: translateY(6px) rotate(45deg);
+    }
+
+    .hamburger.active div:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger.active div:nth-child(3) {
+      transform: translateY(-6px) rotate(-45deg);
+    }
+
+    @media (max-width: 768px) {
+      nav ul {
+        display: none;
+        position: fixed;
+        background-color: #0f1624;
+        top: 60px;
+        right: 0;
+        width: 200px;
+        height: calc(100vh - 60px);
+        flex-direction: column;
+        padding-top: 1rem;
+        box-shadow: -4px 0 10px rgb(0 0 0 / 0.8);
+        border-left: 1px solid #1e2739;
+        z-index: 998;
+      }
+
+      nav ul.show {
+        display: flex;
+      }
+
+      nav ul li {
+        padding: 0.75rem 1.5rem;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+    }
+
+    /* Reset and base */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Arial Black", Arial, sans-serif;
+      /* background-color: #0d1426; */
+      background-color: rgb(104, 119, 97);
+
+      /* dark navy */
+      color: #fff;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    button,
+    input,
+    textarea {
+      font-family: "Arial Black", Arial, sans-serif;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1200px;
+      margin-left: auto;
+      margin-right: auto;
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+
+    .menu-icon {
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 18px;
+      width: 24px;
+      cursor: pointer;
+    }
+
+    .menu-icon span {
+      display: block;
+      height: 3px;
+      background: #fff;
+      border-radius: 2px;
+      transition: all 0.3s;
+    }
+
+    /* Main content spacing */
+    main {
+      padding-top: 40px;
+      padding-bottom: 80px;
+      /* background-color: #0d1426; */
+      min-height: 100vh;
+    }
+
+    /* Section Title */
+    .section-title {
+      display: flex;
+      align-items: center;
+      font-weight: 700;
+      font-size: 1.3rem;
+      margin-bottom: 25px;
+      color: #fff;
+      user-select: none;
+    }
+
+    .section-title::before {
+      content: "";
+      flex-shrink: 0;
+      width: 40px;
+      height: 3px;
+      background: #49f8de;
+      /* turquoise */
+      border-radius: 2px;
+      margin-right: 12px;
+    }
+
+    /* Cinema Cards Container */
+    .cinemas-wrapper {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      margin-bottom: 60px;
+    }
+
+    /* Cinema Card */
+    .cinema-card {
+      background-color: #19243f;
+      border-radius: 8px;
+      box-shadow: 0 2px 16px rgb(0 0 0 / 0.7);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: box-shadow 0.3s ease;
+    }
+
+    .cinema-card:hover {
+      box-shadow: 0 4px 24px rgb(255 199 0 / 0.8);
+    }
+
+    .cinema-card .poster {
+      border: 2px solid #0d1426;
+      border-radius: 6px;
+      overflow: hidden;
+      margin-bottom: 15px;
+      position: relative;
+      aspect-ratio: 5 / 3;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .cinema-card .poster img {
+      /* max-height: 60px; */
+      object-fit: contain;
+    }
+
+    .cinema-title {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: #fff;
+      margin-bottom: 14px;
+      user-select: none;
+    }
+
+    .cinema-contact {
+      font-size: 0.9rem;
+      color: #ddd;
+      margin-bottom: 12px;
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      user-select: none;
+    }
+
+    .contact-item svg,
+    .contact-item i {
+      font-size: 1rem;
+      color: #ffc700;
+      flex-shrink: 0;
+    }
+
+    .contact-text {
+      color: #ddd;
+    }
+
+    .write-review-btn {
+      align-self: flex-start;
+      padding: 7px 14px;
+      background-color: #ffc700;
+      border: none;
+      border-radius: 4px;
+      color: #0d1426;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      user-select: none;
+      transition: background-color 0.3s ease;
+      box-shadow: 0 2px 6px rgb(255 199 0 / 0.7);
+      outline-offset: 2px;
+    }
+
+    .write-review-btn:hover {
+      background-color: #e6b700;
+      box-shadow: 0 4px 10px rgb(255 199 0 / 0.95);
+    }
+
+    /* Contact Section Layout */
+    .contact-section {
+      display: flex;
+      gap: 30px;
+      flex-wrap: wrap;
+      margin-top: 45px;
+    }
+
+    .contact-info {
+      flex: 1 1 300px;
+      color: #9ad7d7;
+      font-weight: 700;
+      user-select: none;
+    }
+
+    .contact-info p {
+      font-weight: 400;
+      color: #c1dcdc;
+      margin-top: 10px;
+      margin-bottom: 20px;
+      user-select: text;
+      line-height: 1.5;
+    }
+
+    .contact-info strong {
+      display: block;
+      color: #fff;
+      margin-bottom: 6px;
+      font-weight: 600;
+      user-select: none;
+    }
+
+    .contact-info .hotline {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      color: #c2c2c2;
+      margin-bottom: 12px;
+      user-select: text;
+    }
+
+    .contact-info .hotline i {
+      color: #49f8de;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .contact-info .social {
+      font-weight: 600;
+      color: #c1c1c1;
+      font-style: italic;
+      user-select: none;
+    }
+
+    /* Contact Form */
+    form.contact-form {
+      flex: 2 1 450px;
+      background-color: #19243f;
+      border-radius: 8px;
+      padding: 20px 24px 28px;
+      box-shadow: 0 0 15px rgb(0 0 0 / 0.3);
+      user-select: none;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    form .row {
+      display: flex;
+      gap: 16px;
+    }
+
+    form .row>* {
+      flex: 1;
+    }
+
+    label {
+      color: #7e7e8a;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      display: block;
+      user-select: none;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    textarea {
+      background-color: #0d1426;
+      border: 1px solid #19243f;
+      border-radius: 5px;
+      color: #ccc;
+      font-size: 0.95rem;
+      padding: 10px 12px;
+      resize: vertical;
+      transition: border-color 0.3s ease;
+      font-family: "Arial Black", Arial, sans-serif;
+      user-select: text;
+    }
+
+    input[type="text"]:focus,
+    input[type="email"]:focus,
+    textarea:focus {
+      border-color: #49f8de;
+      outline: none;
+    }
+
+    textarea {
+      width: 100%;
+      height: 100px;
+    }
+
+    .btn-submit {
+      background-color: #ffc700;
+      border: none;
+      color: #0d1426;
+      font-weight: 700;
+      padding: 10px 18px;
+      font-size: 1rem;
+      border-radius: 5px;
+      cursor: pointer;
+      align-self: flex-end;
+      user-select: none;
+      box-shadow: 0 3px 10px rgb(255 199 0 / 0.7);
+      transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .btn-submit:hover {
+      background-color: #e6b700;
+      box-shadow: 0 6px 16px rgb(255 199 0 / 1);
+    }
+
+    /* Footer */
+    footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 20px;
+      font-size: 0.85rem;
+      background-color: #12192c;
+      color: #8b8b8b;
+      border-top: 1px solid #19243f;
+      user-select: none;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    footer .left,
+    footer .right {
+      flex: 1 1 300px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    footer .right {
+      justify-content: flex-end;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 900px) {
+      .contact-section {
+        flex-direction: column;
+      }
+
+      footer {
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      footer .right {
+        justify-content: center;
+      }
+
+      header {
+        padding: 0 1rem;
+      }
+
+      nav ul {
+        display: none;
+        position: fixed;
+        background-color: #0f1624;
+        top: 60px;
+        right: 0;
+        width: min(240px, 82vw);
+        height: calc(100vh - 60px);
+        height: calc(100dvh - 60px);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding-top: 0.5rem;
+        overflow-y: auto;
+        box-shadow: -4px 0 10px rgb(0 0 0 / 0.8);
+        border-left: 1px solid #1e2739;
+        z-index: 998;
+      }
+
+      nav ul.show {
+        display: flex;
+      }
+
+      nav ul li {
+        padding: 0 1rem;
+      }
+
+      nav ul li a {
+        display: block;
+        padding: 0.7rem 0.5rem;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .cinemas-wrapper {
+        grid-template-columns: 1fr;
+      }
+
+      main {
+        padding-top: 24px;
+        padding-bottom: 48px;
+      }
+
+      .container {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+
+      .section-title {
+        font-size: 1.1rem;
+        margin-bottom: 18px;
+      }
+
+      .section-title::before {
+        width: 26px;
+      }
+
+      .cinema-card {
+        padding: 16px;
+      }
+
+      .contact-info {
+        flex: 1 1 100%;
+        min-width: 0;
+      }
+
+      .contact-info p {
+        margin-bottom: 14px;
+      }
+
+      form.contact-form {
+        flex: 1 1 100%;
+        padding: 16px;
+      }
+
+      form .row {
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      input[type="text"],
+      input[type="email"],
+      textarea {
+        width: 100%;
+        min-width: 0;
+        font-size: 16px;
+      }
+
+      .btn-submit {
+        width: 100%;
+        align-self: stretch;
+        padding: 12px 18px;
+      }
+
+      footer .left,
+      footer .right {
+        flex-basis: 100%;
+      }
+    }
+
+    /* Carousel Controls - placeholders for future extension */
+    .carousel-controls {
+      text-align: right;
+      margin-bottom: 20px;
+    }
+
+    .carousel-controls button {
+      border: none;
+      background-color: #19243f;
+      color: #fff;
+      padding: 6px 14px;
+      margin-left: 5px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      border-radius: 4px;
+      user-select: none;
+      transition: background-color 0.3s ease;
+    }
+
+    .carousel-controls button:hover {
+      background-color: #49f8de;
+      color: #0d1426;
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="logo" aria-label="Cinema logo, brand name">Cinema</div>
+    <nav aria-label="Primary navigation">
+      <ul id="nav-list">
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="Movies.html">Movies</a></li>
+        <!-- <li><a href="#">Promotions</a></li> -->
+        <li><a href="About.html">About Us</a></li>
+        <li><a href="Contact.html" class="active">Contact</a></li>
+        <li><a href="register.html">Sign up</a></li>
+      </ul>
+    </nav>
+    <div class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false" role="button" tabindex="0">
+      <div></div>
+      <div></div>
+      <div></div>
+    </div>
+  </header>
+
+  <main class="container" role="main">
+    <section aria-labelledby="participating-cinemas-heading">
+      <h2 class="section-title" id="participating-cinemas-heading">
+        Participating Cinemas
+      </h2>
+
+      <div class="cinemas-wrapper" id="cinemas">
+        <article class="cinema-card" tabindex="0">
+          <div class="poster" aria-label="Cinema logo with blue globe and orange text, reading Mega Ace Cineplex">
+            <img src="poster/hall1.webp"
+              alt="Blue globe with orange text reading Mega Ace Cineplex logo on white background" loading="lazy"
+              onerror="this.onerror=null; this.src='https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/c7caa262-9af4-47d0-9426-64b8b0921f44.png'" />
+          </div>
+          <h3 class="cinema-title">Cinema (KANTHAYAR)</h3>
+          <div class="cinema-contact">
+            <div class="contact-item" aria-label="Phone number 09-777207601">
+              <i class="fas fa-mobile-alt" aria-hidden="true"></i>
+              <span class="contact-text">09-777207601</span>
+            </div>
+            <div class="contact-item" aria-label="Address Kanthayar, Sein Gay Har, North Okkalapa, Yangon">
+              <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+              <span class="contact-text">Kanthayar, Sein Gay Har, North Okkalapa, Yangon</span>
+            </div>
+          </div>
+          <!-- <button type="button" class="write-review-btn" aria-label="Write review for Kanthayar Cinema">
+            Write Review
+          </button> -->
+        </article>
+
+        <article class="cinema-card" tabindex="0">
+          <div class="poster" aria-label="Cinema logo with blue globe and orange text, reading Mega Ace Cineplex">
+            <img src="poster/hall2.webp"
+              alt="Blue globe with orange text reading Mega Ace Cineplex logo on white background" loading="lazy"
+              onerror="this.onerror=null; this.src='https://placehold.co/320x192?text=Image+Unavailable'" />
+          </div>
+          <h3 class="cinema-title">Cinema (TIMES CITY)</h3>
+          <div class="cinema-contact">
+            <div class="contact-item" aria-label="Phone number 01-8601020">
+              <i class="fas fa-mobile-alt" aria-hidden="true"></i>
+              <span class="contact-text">01-8601020</span>
+            </div>
+            <div class="contact-item" aria-label="Address TimesCity 7th floor, Kamayut, Yangon">
+              <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+              <span class="contact-text">TimesCity 7th floor, Kamayut, Yangon</span>
+            </div>
+          </div>
+          <!-- <button type="button" class="write-review-btn" aria-label="Write review for Times City Cinema">
+            Write Review
+          </button> -->
+        </article>
+
+        <article class="cinema-card" tabindex="0">
+          <div class="poster" aria-label="Cinema logo with blue globe and orange text, reading Mega Ace Cineplex">
+            <img src="poster/hall3.jpg"
+              alt="Blue globe with orange text reading Mega Ace Cineplex logo on white background" loading="lazy"
+              onerror="this.onerror=null; this.src='https://placehold.co/320x192?text=Image+Unavailable'" />
+          </div>
+          <h3 class="cinema-title">Cinema (SUPERONE)</h3>
+          <div class="cinema-contact">
+            <div class="contact-item" aria-label="Phone number 09-760188775">
+              <i class="fas fa-mobile-alt" aria-hidden="true"></i>
+              <span class="contact-text">09-760188775</span>
+            </div>
+            <div class="contact-item" aria-label="Address Nawaday SuperOne, Hlaingtharyar, Yangon">
+              <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+              <span class="contact-text">Nawaday SuperOne, Hlaingtharyar, Yangon</span>
+            </div>
+          </div>
+          <!-- <button type="button" class="write-review-btn" aria-label="Write review for Superone Cinema">
+            Write Review
+          </button> -->
+        </article>
+      </div>
+    </section>
+
+    <section class="contact-section" aria-labelledby="contact-us-heading">
+      <div class="contact-info">
+        <h2 id="contact-us-heading" style="color: #49f8de">GET IN TOUCH</h2>
+        <p>
+          Whether you&rsquo;re curious about our cinemas, in love with our
+          service, or have feedback for us, we&rsquo;d love to hear from you.
+        </p>
+        <strong>Customer Relations Hotline</strong>
+        <div class="hotline" aria-label="Customer relations hotline phone number 09-786335921">
+          <i class="fas fa-phone-alt" aria-hidden="true"></i>
+          09-786335921
+        </div>
+        <strong>Our Social Page</strong>
+        <div class="social">No social pages available yet.</div>
+      </div>
+
+      <form action="#" method="POST" class="contact-form" aria-describedby="contactFormHelp" novalidate>
+        <div class="row">
+          <div>
+            <label for="name">Name *</label>
+            <input id="name" name="name" type="text" placeholder="Enter Your Name" required aria-required="true" />
+          </div>
+          <div>
+            <label for="email">Email *</label>
+            <input id="email" name="email" type="email" placeholder="Enter Your Email" required aria-required="true" />
+          </div>
+        </div>
+        <div>
+          <label for="subject">Subject *</label>
+          <input id="subject" name="subject" type="text" placeholder="Enter Your Subject" required
+            aria-required="true" />
+        </div>
+        <div>
+          <label for="message">Message *</label>
+          <textarea id="message" name="message" placeholder="Enter Your Message" required
+            aria-required="true"></textarea>
+        </div>
+        <button type="submit" class="btn-submit" aria-label="Send your message">
+          Send Your Message
+        </button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <div class="left" aria-label="Copyright notice">
+      © 2025 Cinema. All rights reserved.
+    </div>
+    <div class="right" aria-label="Developed by">
+      Developed By : Cinema Team
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    const hamburger = document.getElementById("hamburger");
+    const navList = document.getElementById("nav-list");
+
+    hamburger?.addEventListener("click", () => {
+      const isExpanded = hamburger.getAttribute("aria-expanded") === "true";
+      hamburger.setAttribute("aria-expanded", String(!isExpanded));
+      hamburger.classList.toggle("active");
+      navList.classList.toggle("show");
+    });
+
+    hamburger?.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        hamburger.click();
+      }
+    });
+
+    // Form validation and submission simulation
+    const form = document.querySelector(".contact-form");
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      // Simple validation
+      if (!form.checkValidity()) {
+        alert("Please complete all required fields correctly.");
+        return;
+      }
+
+      // Simulate form submission success
+      alert("Your message has been sent successfully!");
+      form.reset();
+    });
+  </script>
+</body>
+
+</html>

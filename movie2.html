@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cinema - Movie Details</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="css/movides.css" />
+</head>
+
+<body>
+  <header>
+    <div class="logo" aria-label="Cinema logo, brand name">Cinema</div>
+    <nav aria-label="Primary navigation">
+      <ul id="nav-list">
+        <li>
+          <a href="index.html" aria-current="page">Home</a>
+        </li>
+        <li><a href="Movies.html">Movies</a></li>
+        <!-- <li><a href="#">Promotions</a></li> -->
+        <li><a href="About.html">About Us</a></li>
+        <li><a href="Contact.html">Contact</a></li>
+        <li><a href="register.html">Sign up</a></li>
+      </ul>
+    </nav>
+    <div class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false" role="button" tabindex="0">
+      <div></div>
+      <div></div>
+      <div></div>
+    </div>
+  </header>
+  <a href="Movies.html" class="back-btn"><i style="padding-right: 8px;" class="fa-solid fa-arrow-left"></i>Back</a>
+
+
+  <main class="movie-details-container">
+    <section class="movie-header">
+      <div class="movie-poster">
+        <img src="poster/2.jpg" />
+      </div>
+
+      <div class="movie-info">
+        <h2 class="movie-title">
+          Demon Slayer: Kimetsu no Yaiba Infinity Castle
+        </h2>
+        <div class="movie-meta">
+          <div>
+            <i class="fas fa-calendar-alt"></i> Friday, August 29, 2025
+          </div>
+          <div><i class="fas fa-clock"></i> 2h 35min</div>
+          <!-- <div><i class="fas fa-star"></i> 9/10</div> -->
+        </div>
+        <div class="movie-extra">
+          <p><strong>Genre :</strong> Anime , Action</p>
+          <p><strong>Spoken Language :</strong> Japanese</p>
+          <p><strong>Subtitles :</strong> English</p>
+        </div>
+        <p><strong>Directed By:</strong>Haruo SotozakiHikaru Kondô</p>
+        <p class="movie-description">
+          The Demon Slayer Corps are drawn into the Infinity Castle, where
+          Tanjiro, Nezuko, and the Hashira face terrifying Upper Rank demons
+          in a desperate fight as the final battle against Muzan Kibutsuji
+          begins.
+        </p>
+        <div class="movie-actions">
+          <a class="btn btn-book" href="book.html?movie=Demon%20Slayer%3A%20Kimetsu%20no%20Yaiba%20Infinity%20Castle&amp;poster=poster/2.jpg"><i class="fa-solid fa-ticket"></i> Book Ticket</a>
+          <button class="btn btn-trailer" id="watch-trailer"
+            data-trailer-url="https://www.youtube.com/embed/pD4ysb6BTqE?si=9gD4ukl2gbOPZZJe">
+            <i class="fa-solid fa-play"></i> Watch Trailer
+          </button>
+
+
+          <!-- Modal HTML -->
+          <div id="trailer-modal" class="modal" aria-hidden="true" role="dialog" aria-labelledby="trailer-title"
+            tabindex="-1">
+            <div class="modal-content">
+              <button id="close-modal" aria-label="Close trailer">&times;</button>
+              <h2 id="trailer-title">Trailer</h2>
+              <div class="video-container">
+                <iframe id="trailer-video" width="560" height="315" src="" title="YouTube video player" frameborder="0"
+                  allowfullscreen></iframe>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="photos-section">
+      <h3>PHOTOS</h3>
+      <div class="photos-gallery">
+        <img src="poster/p2.jpeg" />
+      </div>
+    </section>
+
+    <section class="movie-cast-section">
+      <h3>MOVIE CAST</h3>
+      <div class="cast-list">
+        <div class="cast-member">
+          <img src="poster/p2_c1.jpg" />
+          <p>Zach Aguilar</p>
+        </div>
+        <div class="cast-member">
+          <img src="poster/p2_c2.jpg" />
+          <p>Johnny Yong Bosch</p>
+        </div>
+        <div class="cast-member">
+          <img src="poster/p2_c3.jpg" />
+          <p>Griffin Burns</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <small>© 2025 Cinema. All rights reserved.</small>
+    <small class="credits">Developed By : Cinema Team</small>
+  </footer>
+  <!-- Your Watch Trailer button -->
+  <!-- <button class="btn btn-trailer" id="watch-trailer" data-trailer-url="https://www.youtube.com/embed/dlhaCRYkmmw">
+    <i class="fa-solid fa-play"></i> Watch Trailer
+  </button> -->
+
+
+  <script>
+    // Mobile navigation toggle
+    const hamburger = document.getElementById("hamburger");
+    const navList = document.getElementById("nav-list");
+    hamburger?.addEventListener("click", () => {
+      const expanded = hamburger.getAttribute("aria-expanded") === "true";
+      hamburger.setAttribute("aria-expanded", String(!expanded));
+      hamburger.classList.toggle("active");
+      navList.classList.toggle("show");
+    });
+    hamburger?.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        hamburger.click();
+      }
+    });
+
+    // Trailer modal
+    const trailerBtn = document.getElementById("watch-trailer");
+    const modal = document.getElementById("trailer-modal");
+    const closeModalBtn = document.getElementById("close-modal");
+    const trailerVideo = document.getElementById("trailer-video");
+
+    function buildTrailerUrl(rawUrl) {
+      const url = new URL(rawUrl, window.location.href);
+      url.searchParams.set("autoplay", "1");
+      url.searchParams.set("rel", "0");
+      return url.toString();
+    }
+
+    function openTrailer() {
+      const rawUrl = trailerBtn.getAttribute("data-trailer-url");
+      if (!rawUrl) return;
+      trailerVideo.src = buildTrailerUrl(rawUrl);
+      modal.setAttribute("aria-hidden", "false");
+      modal.focus();
+    }
+
+    function closeTrailer() {
+      trailerVideo.src = "about:blank";
+      modal.setAttribute("aria-hidden", "true");
+    }
+
+    trailerBtn?.addEventListener("click", openTrailer);
+    closeModalBtn?.addEventListener("click", closeTrailer);
+    modal?.addEventListener("click", (e) => {
+      if (e.target === modal) closeTrailer();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && modal?.getAttribute("aria-hidden") === "false") {
+        closeTrailer();
+      }
+    });
+
+    // Ask logged-out users to sign in before booking from a movie page
+    document.querySelectorAll("a.btn-book").forEach((link) => {
+      link.addEventListener("click", (e) => {
+        if (sessionStorage.getItem("isLoggedIn") === "true") return;
+        e.preventDefault();
+        try {
+          const target = new URL(link.getAttribute("href"), window.location.href);
+          sessionStorage.setItem("pendingBooking", JSON.stringify({
+            movie: target.searchParams.get("movie") || "",
+            poster: target.searchParams.get("poster") || "",
+          }));
+        } catch { /* Fall back to the plain link if the href cannot be parsed. */ }
+        window.location.href = "login.html";
+      });
+    });
+  </script>
+</body>
+
+</html>

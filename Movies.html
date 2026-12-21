@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cinema - All Movies</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    /* Top Navigation Bar */
+    header {
+      background-color: #0f1624;
+      border-bottom: 1px solid #1e2739;
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+      height: 60px;
+      user-select: none;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      font-weight: 700;
+      font-size: 1.5rem;
+      letter-spacing: 1.1px;
+      color: #ffda00;
+      font-family: "Arial Black", Arial, sans-serif;
+      user-select: text;
+    }
+
+    .logo span {
+      color: #02e296;
+      font-weight: 900;
+      margin-left: 0.15rem;
+      letter-spacing: 0;
+      font-family: "Arial Black", Arial, sans-serif;
+      font-size: 1.55rem;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      align-items: center;
+      margin: 0;
+      padding: 0;
+    }
+
+    nav ul li {
+      font-weight: 600;
+      font-size: 1rem;
+      color: #dde4ee;
+      transition: color 0.25s ease;
+    }
+
+    nav ul li a {
+      color: inherit;
+      display: inline-block;
+      padding: 0.3rem 0.1rem;
+      user-select: text;
+      text-decoration: none;
+    }
+
+    nav ul li a.active,
+    nav ul li a:hover {
+      color: #ffda00;
+    }
+
+    /* Hamburger for small screen */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      width: 44px;
+      height: 44px;
+      margin-right: -10px;
+      cursor: pointer;
+      border-radius: 8px;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .hamburger:active {
+      background-color: rgba(255, 255, 255, 0.08);
+    }
+
+    .hamburger div {
+      width: 22px;
+      height: 3px;
+      background-color: #dde4ee;
+      border-radius: 2px;
+      transition: all 0.3s ease;
+    }
+
+    /* Responsive menu open animation */
+    .hamburger.active div:nth-child(1) {
+      transform: translateY(6px) rotate(45deg);
+    }
+
+    .hamburger.active div:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger.active div:nth-child(3) {
+      transform: translateY(-6px) rotate(-45deg);
+    }
+
+    @media (max-width: 900px) {
+      nav ul {
+        display: none;
+        position: fixed;
+        background-color: #0f1624;
+        top: 60px;
+        right: 0;
+        width: min(240px, 82vw);
+        height: calc(100vh - 60px);
+        height: calc(100dvh - 60px);
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+        padding-top: 0.5rem;
+        overflow-y: auto;
+        box-shadow: -4px 0 10px rgb(0 0 0 / 0.8);
+        border-left: 1px solid #1e2739;
+        z-index: 998;
+      }
+
+      nav ul.show {
+        display: flex;
+      }
+
+      nav ul li {
+        padding: 0.15rem 1rem;
+        width: 100%;
+      }
+
+      nav ul li a {
+        display: block;
+        padding: 0.65rem 0.5rem;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+    }
+
+    /* Style the search input inside the nav */
+    #nav-list li input#search-input {
+      width: 100%;
+      max-width: 400px;
+      padding: 0.5rem 1rem;
+      font-size: 1rem;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      outline: none;
+      background-color: #1a2537;
+      color: #f0f0f0;
+      box-sizing: border-box;
+      user-select: text;
+      margin-bottom: 1rem;
+    }
+
+    /* On desktop, place the search input inline, not full width */
+    @media (min-width: 901px) {
+      #nav-list {
+        align-items: center;
+      }
+
+      #nav-list li:first-child {
+        margin-right: 2rem;
+        margin-bottom: 0;
+        width: auto;
+      }
+
+      #nav-list li input#search-input {
+        width: 250px;
+        margin-bottom: 0;
+      }
+    }
+
+    body {
+      font-family: "Arial Black", Arial, sans-serif;
+      /* background-color: #0d111e; */
+      background-color: rgb(104, 119, 97);
+
+      color: #f7f9fc;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background-color: #0d111e;
+      /* padding: 0.75rem 2rem; */
+      border-bottom: 1px solid #21262d;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo-text {
+      font-weight: 700;
+      font-size: 1.7rem;
+      color: #00f0c0;
+    }
+
+    main {
+      padding: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* Search container above the movie grid */
+    #search-container {
+      max-width: 400px;
+      margin-bottom: 2rem;
+    }
+
+    #search-input {
+      width: 100%;
+      padding: 0.7rem 1rem;
+      font-size: 1rem;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      outline: none;
+      background-color: #1a2537;
+      color: #f0f0f0;
+    }
+
+    .movies-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+    }
+
+    .movie-card {
+      background-color: #142233;
+      border-radius: 8px;
+      overflow: hidden;
+      min-width: 0;
+      box-shadow: 0 0 10px #1de9b6bb;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .movie-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 0 15px #42e9b8;
+    }
+
+    .movie-card img {
+      width: 100%;
+      height: 350px;
+      object-fit: cover;
+    }
+
+    .movie-info {
+      padding: 1rem;
+      min-width: 0;
+    }
+
+    .movie-title {
+      font-size: 1.2rem;
+      color: #52f0cd;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+      line-height: 1.25;
+      overflow-wrap: anywhere;
+    }
+
+    .movie-meta {
+      font-size: 0.9rem;
+      color: #cbd5e1cc;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.25rem 0.75rem;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+      overflow-wrap: anywhere;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.4rem 1rem;
+      border: none;
+      border-radius: 4px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.3s ease;
+    }
+
+    .btn-book {
+      background-color: #f8cd00;
+      color: #111;
+    }
+
+    .btn-book:hover {
+      background-color: #dbc200;
+    }
+
+    .btn-details {
+      background-color: transparent;
+      color: #f8cd00;
+      border: 1.5px solid #f8cd00;
+      margin-left: 0.5rem;
+      text-decoration: none;
+    }
+
+    .btn-details:hover {
+      background-color: #f8cd00;
+      color: #111;
+    }
+
+    footer {
+      background-color: #091218;
+      padding: 1rem 2rem;
+      font-size: 0.85rem;
+      color: #6a7880;
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid #23303f;
+      margin-top: 3rem;
+    }
+
+    /* ---- Responsive polish ---- */
+    .btn {
+      box-sizing: border-box;
+    }
+
+    @media (min-width: 901px) and (max-width: 1200px) {
+      header {
+        padding: 0 1rem;
+      }
+
+      nav ul {
+        gap: 0.9rem;
+      }
+
+      #nav-list li {
+        white-space: nowrap;
+        font-size: 0.9rem;
+      }
+
+      #nav-list li:first-child {
+        margin-right: 0.4rem;
+      }
+
+      #nav-list li input#search-input {
+        width: 170px;
+      }
+    }
+
+    @media (max-width: 900px) {
+      header {
+        padding: 0 1rem;
+      }
+
+      #nav-list li {
+        box-sizing: border-box;
+        padding: 0.2rem 1rem;
+        max-width: 100%;
+      }
+
+      #nav-list li:first-child {
+        padding-top: 0.4rem;
+        width: 100%;
+      }
+
+      #nav-list li input#search-input {
+        font-size: 16px;
+        width: 100%;
+        max-width: 100%;
+        padding: 0.6rem 0.65rem;
+        margin-bottom: 0.5rem;
+      }
+    }
+
+    @media (max-width: 600px) {
+      main {
+        padding: 1.25rem 1rem;
+      }
+
+      main>h1 {
+        font-size: 1.5rem;
+        margin: 0 0 1.1rem;
+      }
+
+      .movies-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.8rem;
+      }
+
+      .movie-card img {
+        height: clamp(180px, 52vw, 250px);
+      }
+
+      .movie-info {
+        padding: 0.7rem 0.6rem 0.8rem;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .movie-title {
+        font-size: 0.95rem;
+        margin-bottom: 0.3rem;
+      }
+
+      .movie-meta {
+        font-size: 0.78rem;
+        margin-bottom: 0.7rem;
+      }
+
+      .movie-info .btn {
+        width: 100%;
+        padding: 0.5rem 0.6rem;
+        font-size: 0.85rem;
+      }
+
+      .btn-details {
+        margin-left: 0;
+        margin-top: 0.5rem;
+      }
+
+      footer {
+        flex-direction: column;
+        align-items: center;
+        gap: 0.3rem;
+        text-align: center;
+        padding: 1rem;
+        margin-top: 2rem;
+      }
+    }
+
+    @media (max-width: 360px) {
+      .movies-grid {
+        gap: 0.6rem;
+      }
+
+      .movie-info {
+        padding: 0.55rem 0.5rem 0.65rem;
+      }
+
+      .movie-title {
+        font-size: 0.85rem;
+      }
+
+      .movie-meta {
+        font-size: 0.72rem;
+      }
+
+      .movie-info .btn {
+        font-size: 0.78rem;
+        padding: 0.45rem 0.4rem;
+      }
+    }
+
+    @media (hover: none) {
+      .movie-card:hover {
+        transform: none;
+        box-shadow: 0 0 10px #1de9b6bb;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="logo" aria-label="Cinema logo, brand name">Cinema</div>
+    <nav aria-label="Primary navigation">
+      <ul id="nav-list">
+        <li>
+          <input type="text" id="search-input" placeholder="Search by title or genre..."
+            aria-label="Search movies by title or genre" />
+        </li>
+        <li><a href="index.html" aria-current="page">Home</a></li>
+        <li><a href="Movies.html" class="active">Movies</a></li>
+
+        <li><a href="About.html">About Us</a></li>
+        <li><a href="Contact.html">Contact</a></li>
+        <li><a href="register.html">Sign up</a></li>
+      </ul>
+    </nav>
+
+    <div class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false" role="button" tabindex="0">
+      <div></div>
+      <div></div>
+      <div></div>
+    </div>
+  </header>
+  <main>
+    <h1>Now Showing</h1>
+
+    <!-- Moved search bar here -->
+    <!-- <div id="search-container">
+        <input
+          type="text"
+          id="search-input"
+          placeholder="Search by title or genre..."
+          aria-label="Search movies by title or genre"
+        />
+      </div> -->
+
+    <div class="movies-grid" id="movies-grid">
+      <!-- Movie cards here -->
+      <div class="movie-card">
+        <img src="poster/1.png" alt="Ancestral Home" />
+        <div class="movie-info">
+          <div class="movie-title">Ancestral Home</div>
+          <div class="movie-meta">
+            <span>Horror, Comedy</span>
+            <!-- <span>7/10</span> -->
+          </div>
+          <button class="btn btn-book" data-movie="Ancestral Home" data-poster="poster/1.png">
+            Book
+          </button>
+          <a href="movie1.html" class="btn btn-details">Details</a>
+        </div>
+      </div>
+
+      <div class="movie-card">
+        <img src="poster/2.jpg" alt="Demon Slayer" />
+        <div class="movie-info">
+          <div class="movie-title">Demon Slayer</div>
+          <div class="movie-meta">
+            <span>Anime, Action</span>
+            <!-- <span>9/10</span> -->
+          </div>
+          <button class="btn btn-book" data-movie="Demon Slayer" data-poster="poster/2.jpg">
+            Book
+          </button>
+          <a href="movie2.html" class="btn btn-details">Details</a>
+        </div>
+      </div>
+
+      <div class="movie-card">
+        <img src="poster/3.jpeg" alt="ပွဲ" />
+        <div class="movie-info">
+          <div class="movie-title">ပွဲ</div>
+          <div class="movie-meta">
+            <span>Comedy</span>
+            <!-- <span>6/10</span> -->
+          </div>
+          <button class="btn btn-book" data-movie="ပွဲ" data-poster="poster/3.jpeg">
+            Book
+          </button>
+          <a href="movie3.html" class="btn btn-details">Details</a>
+        </div>
+      </div>
+
+      <div class="movie-card">
+        <img src="poster/4.webp" alt="Coolie" />
+        <div class="movie-info">
+          <div class="movie-title">Coolie</div>
+          <div class="movie-meta">
+            <span>Action</span>
+            <!-- <span>6/10</span> -->
+          </div>
+          <button class="btn btn-book" data-movie="Coolie" data-poster="poster/4.webp">
+            Book
+          </button>
+          <a href="movie4.html" class="btn btn-details">Details</a>
+        </div>
+      </div>
+
+      <div class="movie-card">
+        <img src="poster/5.webp" alt="Haunted Mountains" />
+        <div class="movie-info">
+          <div class="movie-title">Haunted Mountains</div>
+          <div class="movie-meta">
+            <span>Horror</span>
+            <!-- <span>6/10</span> -->
+          </div>
+          <button class="btn btn-book" data-movie="Haunted Mountains" data-poster="poster/5.webp">
+            Book
+          </button>
+          <a href="movie5.html" class="btn btn-details">Details</a>
+        </div>
+      </div>
+
+      <div class="movie-card">
+        <img src="poster/6.jpeg" alt="ညမင်္ဂလာ" />
+        <div class="movie-info">
+          <div class="movie-title">ညမင်္ဂလာ</div>
+          <div class="movie-meta">
+            <span>Horror, Drama</span>
+            <!-- <span>7/10</span> -->
+          </div>
+          <button class="btn btn-book" data-movie="ညမင်္ဂလာ" data-poster="poster/6.jpeg">
+            Book
+          </button>
+          <a href="movie6.html" class="btn btn-details">Details</a>
+        </div>
+      </div>
+
+      <div class="movie-card">
+        <img src="poster/7.jpg" alt="Weapons" />
+        <div class="movie-info">
+          <div class="movie-title">Weapons</div>
+          <div class="movie-meta">
+            <span>Psychological Horror</span>
+            <!-- <span>6/10</span> -->
+          </div>
+          <button class="btn btn-book" data-movie="Weapons" data-poster="poster/7.jpg">
+            Book
+          </button>
+          <a href="movie7.html" class="btn btn-details">Details</a>
+        </div>
+      </div>
+
+      <div class="movie-card">
+        <img src="poster/8.jpg" alt="အထာတော့ထား" />
+        <div class="movie-info">
+          <div class="movie-title">အထာတော့ထား</div>
+          <div class="movie-meta">
+            <span>Comedy</span>
+            <!-- <span>6/10</span> -->
+          </div>
+          <button class="btn btn-book" data-movie="အထာတော့ထား" data-poster="poster/8.jpg">
+            Book
+          </button>
+          <a href="movie8.html" class="btn btn-details">Details</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <small>© 2025 Cinema. All rights reserved.</small>
+    <small class="credits">Developed By : Cinema Team</small>
+  </footer>
+
+  <script>
+    // Hamburger menu toggle
+    const hamburger = document.getElementById("hamburger");
+    const navList = document.getElementById("nav-list");
+
+    hamburger.addEventListener("click", () => {
+      navList.classList.toggle("show");
+      hamburger.classList.toggle("active");
+      const expanded = hamburger.getAttribute("aria-expanded") === "true";
+      hamburger.setAttribute("aria-expanded", !expanded);
+    });
+
+    hamburger.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        hamburger.click();
+      }
+    });
+
+    // Keep booking intent through sign-in, then continue to seat selection.
+    const searchInput = document.getElementById("search-input");
+    const movieCards = document.querySelectorAll(".movie-card");
+    searchInput?.addEventListener("input", () => {
+      const query = searchInput.value.trim().toLocaleLowerCase();
+      movieCards.forEach((card) => {
+        const title = card.querySelector(".movie-title")?.textContent.toLocaleLowerCase() || "";
+        const genre = card.querySelector(".movie-meta")?.textContent.toLocaleLowerCase() || "";
+        card.hidden = !title.includes(query) && !genre.includes(query);
+      });
+    });
+
+    document.querySelectorAll(".btn-book").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const booking = { movie: btn.dataset.movie || "", poster: btn.dataset.poster || "" };
+        if (!booking.movie) return;
+        if (sessionStorage.getItem("isLoggedIn") !== "true") {
+          sessionStorage.setItem("pendingBooking", JSON.stringify(booking));
+          window.location.href = "login.html";
+          return;
+        }
+        window.location.href = `book.html?${new URLSearchParams(booking)}`;
+      });
+    });
+  </script>
+</body>
+
+</html>
