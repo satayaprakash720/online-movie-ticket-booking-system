@@ -5,8 +5,8 @@ Users can register/login, browse movies, pick a show (date, time, theater), sele
 
 Everything is stored in the browser using `localStorage` and `sessionStorage` — **no backend or database is required**.
 
-**Live Demo:** _add your GitHub Pages URL here after deploying_  
-`https://<your-username>.github.io/<repo-name>/`
+**Live Demo:** https://satayaprakash720.github.io/online-movie-ticket-booking-system/  
+**Repository:** https://github.com/satayaprakash720/online-movie-ticket-booking-system
 
 ---
 
@@ -65,7 +65,7 @@ No installation or build step is needed.
 - Double-click `index.html` to open it in your browser.
 
 **Option 2 — Local server (recommended)**
-- With VS Code **Live Server**: right-click `index.html` → *Open with Live Server* (port `5501` is configured in `.vscode/settings.json`).
+- With VS Code **Live Server**: right-click `index.html` → *Open with Live Server* (default port `5500`, e.g. `http://127.0.0.1:5500`).
 - Or use Python:
 
 ```bash
@@ -90,7 +90,7 @@ Then visit: `http://localhost:8000`
 6. Your site will be live at:
 
 ```text
-https://<your-username>.github.io/<repo-name>/
+https://satayaprakash720.github.io/online-movie-ticket-booking-system/
 ```
 
 ### Or deploy with Git
@@ -100,7 +100,7 @@ git init
 git add .
 git commit -m "Initial commit"
 git branch -M main
-git remote add origin https://github.com/<your-username>/<repo-name>.git
+git remote add origin https://github.com/satayaprakash720/online-movie-ticket-booking-system.git
 git push -u origin main
 ```
 
