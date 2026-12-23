@@ -1,678 +1,343 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Cinema - All Movies</title>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-  <style>
-    /* Top Navigation Bar */
-    header {
-      background-color: #0f1624;
-      border-bottom: 1px solid #1e2739;
-      position: sticky;
-      top: 0;
-      z-index: 999;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 2rem;
-      height: 60px;
-      user-select: none;
-    }
-
-    .logo {
-      display: flex;
-      align-items: center;
-      font-weight: 700;
-      font-size: 1.5rem;
-      letter-spacing: 1.1px;
-      color: #ffda00;
-      font-family: "Arial Black", Arial, sans-serif;
-      user-select: text;
-    }
-
-    .logo span {
-      color: #02e296;
-      font-weight: 900;
-      margin-left: 0.15rem;
-      letter-spacing: 0;
-      font-family: "Arial Black", Arial, sans-serif;
-      font-size: 1.55rem;
-    }
-
-    nav ul {
-      list-style: none;
-      display: flex;
-      justify-content: center;
-      gap: 2rem;
-      align-items: center;
-      margin: 0;
-      padding: 0;
-    }
-
-    nav ul li {
-      font-weight: 600;
-      font-size: 1rem;
-      color: #dde4ee;
-      transition: color 0.25s ease;
-    }
-
-    nav ul li a {
-      color: inherit;
-      display: inline-block;
-      padding: 0.3rem 0.1rem;
-      user-select: text;
-      text-decoration: none;
-    }
-
-    nav ul li a.active,
-    nav ul li a:hover {
-      color: #ffda00;
-    }
-
-    /* Hamburger for small screen */
-    .hamburger {
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      width: 44px;
-      height: 44px;
-      margin-right: -10px;
-      cursor: pointer;
-      border-radius: 8px;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    .hamburger:active {
-      background-color: rgba(255, 255, 255, 0.08);
-    }
-
-    .hamburger div {
-      width: 22px;
-      height: 3px;
-      background-color: #dde4ee;
-      border-radius: 2px;
-      transition: all 0.3s ease;
-    }
-
-    /* Responsive menu open animation */
-    .hamburger.active div:nth-child(1) {
-      transform: translateY(6px) rotate(45deg);
-    }
-
-    .hamburger.active div:nth-child(2) {
-      opacity: 0;
-    }
-
-    .hamburger.active div:nth-child(3) {
-      transform: translateY(-6px) rotate(-45deg);
-    }
-
-    @media (max-width: 900px) {
-      nav ul {
-        display: none;
-        position: fixed;
-        background-color: #0f1624;
-        top: 60px;
-        right: 0;
-        width: min(240px, 82vw);
-        height: calc(100vh - 60px);
-        height: calc(100dvh - 60px);
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 0;
-        padding-top: 0.5rem;
-        overflow-y: auto;
-        box-shadow: -4px 0 10px rgb(0 0 0 / 0.8);
-        border-left: 1px solid #1e2739;
-        z-index: 998;
-      }
-
-      nav ul.show {
-        display: flex;
-      }
-
-      nav ul li {
-        padding: 0.15rem 1rem;
-        width: 100%;
-      }
-
-      nav ul li a {
-        display: block;
-        padding: 0.65rem 0.5rem;
-      }
-
-      .hamburger {
-        display: flex;
-      }
-    }
-
-    /* Style the search input inside the nav */
-    #nav-list li input#search-input {
-      width: 100%;
-      max-width: 400px;
-      padding: 0.5rem 1rem;
-      font-size: 1rem;
-      border-radius: 6px;
-      border: 1px solid #ccc;
-      outline: none;
-      background-color: #1a2537;
-      color: #f0f0f0;
-      box-sizing: border-box;
-      user-select: text;
-      margin-bottom: 1rem;
-    }
-
-    /* On desktop, place the search input inline, not full width */
-    @media (min-width: 901px) {
-      #nav-list {
-        align-items: center;
-      }
-
-      #nav-list li:first-child {
-        margin-right: 2rem;
-        margin-bottom: 0;
-        width: auto;
-      }
-
-      #nav-list li input#search-input {
-        width: 250px;
-        margin-bottom: 0;
-      }
-    }
-
-    body {
-      font-family: "Arial Black", Arial, sans-serif;
-      /* background-color: #0d111e; */
-      background-color: rgb(104, 119, 97);
-
-      color: #f7f9fc;
-      margin: 0;
-      padding: 0;
-    }
-
-    header {
-      background-color: #0d111e;
-      /* padding: 0.75rem 2rem; */
-      border-bottom: 1px solid #21262d;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .logo-text {
-      font-weight: 700;
-      font-size: 1.7rem;
-      color: #00f0c0;
-    }
-
-    main {
-      padding: 2rem;
-      max-width: 1200px;
-      margin: 0 auto;
-    }
-
-    /* Search container above the movie grid */
-    #search-container {
-      max-width: 400px;
-      margin-bottom: 2rem;
-    }
-
-    #search-input {
-      width: 100%;
-      padding: 0.7rem 1rem;
-      font-size: 1rem;
-      border-radius: 6px;
-      border: 1px solid #ccc;
-      outline: none;
-      background-color: #1a2537;
-      color: #f0f0f0;
-    }
-
-    .movies-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 2rem;
-    }
-
-    .movie-card {
-      background-color: #142233;
-      border-radius: 8px;
-      overflow: hidden;
-      min-width: 0;
-      box-shadow: 0 0 10px #1de9b6bb;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-    }
-
-    .movie-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 0 15px #42e9b8;
-    }
-
-    .movie-card img {
-      width: 100%;
-      height: 350px;
-      object-fit: cover;
-    }
-
-    .movie-info {
-      padding: 1rem;
-      min-width: 0;
-    }
-
-    .movie-title {
-      font-size: 1.2rem;
-      color: #52f0cd;
-      font-weight: 700;
-      margin-bottom: 0.5rem;
-      line-height: 1.25;
-      overflow-wrap: anywhere;
-    }
-
-    .movie-meta {
-      font-size: 0.9rem;
-      color: #cbd5e1cc;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.25rem 0.75rem;
-      justify-content: space-between;
-      margin-bottom: 1rem;
-      overflow-wrap: anywhere;
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0.4rem 1rem;
-      border: none;
-      border-radius: 4px;
-      font-weight: 600;
-      font-size: 0.9rem;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: background-color 0.3s ease;
-    }
-
-    .btn-book {
-      background-color: #f8cd00;
-      color: #111;
-    }
-
-    .btn-book:hover {
-      background-color: #dbc200;
-    }
-
-    .btn-details {
-      background-color: transparent;
-      color: #f8cd00;
-      border: 1.5px solid #f8cd00;
-      margin-left: 0.5rem;
-      text-decoration: none;
-    }
-
-    .btn-details:hover {
-      background-color: #f8cd00;
-      color: #111;
-    }
-
-    footer {
-      background-color: #091218;
-      padding: 1rem 2rem;
-      font-size: 0.85rem;
-      color: #6a7880;
-      display: flex;
-      justify-content: space-between;
-      border-top: 1px solid #23303f;
-      margin-top: 3rem;
-    }
-
-    /* ---- Responsive polish ---- */
-    .btn {
-      box-sizing: border-box;
-    }
-
-    @media (min-width: 901px) and (max-width: 1200px) {
-      header {
-        padding: 0 1rem;
-      }
-
-      nav ul {
-        gap: 0.9rem;
-      }
-
-      #nav-list li {
-        white-space: nowrap;
-        font-size: 0.9rem;
-      }
-
-      #nav-list li:first-child {
-        margin-right: 0.4rem;
-      }
-
-      #nav-list li input#search-input {
-        width: 170px;
-      }
-    }
-
-    @media (max-width: 900px) {
-      header {
-        padding: 0 1rem;
-      }
-
-      #nav-list li {
-        box-sizing: border-box;
-        padding: 0.2rem 1rem;
-        max-width: 100%;
-      }
-
-      #nav-list li:first-child {
-        padding-top: 0.4rem;
-        width: 100%;
-      }
-
-      #nav-list li input#search-input {
-        font-size: 16px;
-        width: 100%;
-        max-width: 100%;
-        padding: 0.6rem 0.65rem;
-        margin-bottom: 0.5rem;
-      }
-    }
-
-    @media (max-width: 600px) {
-      main {
-        padding: 1.25rem 1rem;
-      }
-
-      main>h1 {
-        font-size: 1.5rem;
-        margin: 0 0 1.1rem;
-      }
-
-      .movies-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 0.8rem;
-      }
-
-      .movie-card img {
-        height: clamp(180px, 52vw, 250px);
-      }
-
-      .movie-info {
-        padding: 0.7rem 0.6rem 0.8rem;
-        display: flex;
-        flex-direction: column;
-      }
-
-      .movie-title {
-        font-size: 0.95rem;
-        margin-bottom: 0.3rem;
-      }
-
-      .movie-meta {
-        font-size: 0.78rem;
-        margin-bottom: 0.7rem;
-      }
-
-      .movie-info .btn {
-        width: 100%;
-        padding: 0.5rem 0.6rem;
-        font-size: 0.85rem;
-      }
-
-      .btn-details {
-        margin-left: 0;
-        margin-top: 0.5rem;
-      }
-
-      footer {
-        flex-direction: column;
-        align-items: center;
-        gap: 0.3rem;
-        text-align: center;
-        padding: 1rem;
-        margin-top: 2rem;
-      }
-    }
-
-    @media (max-width: 360px) {
-      .movies-grid {
-        gap: 0.6rem;
-      }
-
-      .movie-info {
-        padding: 0.55rem 0.5rem 0.65rem;
-      }
-
-      .movie-title {
-        font-size: 0.85rem;
-      }
-
-      .movie-meta {
-        font-size: 0.72rem;
-      }
-
-      .movie-info .btn {
-        font-size: 0.78rem;
-        padding: 0.45rem 0.4rem;
-      }
-    }
-
-    @media (hover: none) {
-      .movie-card:hover {
-        transform: none;
-        box-shadow: 0 0 10px #1de9b6bb;
-      }
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#070912">
+    <title>All Movies — Cinema</title>
+    <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/pages.css">
+    <link rel="stylesheet" href="assets/css/booking.css">
+    <link rel="stylesheet" href="assets/css/site.css">
 </head>
-
 <body>
-  <header>
-    <div class="logo" aria-label="Cinema logo, brand name">Cinema</div>
-    <nav aria-label="Primary navigation">
-      <ul id="nav-list">
-        <li>
-          <input type="text" id="search-input" placeholder="Search by title or genre..."
-            aria-label="Search movies by title or genre" />
-        </li>
-        <li><a href="index.html" aria-current="page">Home</a></li>
-        <li><a href="Movies.html" class="active">Movies</a></li>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header" id="siteHeader">
+    <div class="header-inner">
+        <a class="brand" href="index.html" aria-label="Cinema home">
+            <span class="brand-mark" aria-hidden="true">C</span>
+            <span class="brand-text">CINEMA<span class="brand-dot">.</span></span>
+        </a>
 
-        <li><a href="About.html">About Us</a></li>
-        <li><a href="Contact.html">Contact</a></li>
-        <li><a href="register.html">Sign up</a></li>
-      </ul>
-    </nav>
+        <nav class="site-nav" id="siteNav" aria-label="Primary navigation">
+                <a href="index.html">Home</a>
+                <a href="Movies.html" class="active">Movies</a>
+                <a href="About.html">About us</a>
+                <a href="Contact.html">Contact</a>
+                <a href="my-bookings.html" data-auth="user" hidden>My bookings</a>
+        </nav>
 
-    <div class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false" role="button" tabindex="0">
-      <div></div>
-      <div></div>
-      <div></div>
+        <div class="header-actions">
+            <span class="auth-guest" data-auth="guest">
+                <a href="login.html" class="btn btn-ghost btn-sm">Log in</a>
+                <a href="register.html" class="btn btn-primary btn-sm">Sign up</a>
+            </span>
+
+            <div class="user-menu" id="userMenu" data-auth="user" hidden>
+                <button type="button" class="avatar-btn" id="userAvatarBtn" aria-haspopup="true" aria-expanded="false" aria-label="Account menu">
+                    <span class="avatar" id="userAvatar" aria-hidden="true">U</span>
+                    <span class="avatar-name" id="userName">User</span>
+                    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div class="user-dropdown" role="menu">
+                    <div class="user-dropdown-head">
+                        <strong id="userMenuName">User</strong>
+                        <span id="userMenuEmail"></span>
+                    </div>
+                    <a href="my-bookings.html" role="menuitem">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v1a2 2 0 0 0 0 4v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1a2 2 0 0 0 0-4z"/><path d="M13 7v10" stroke-dasharray="2 3"/></svg>
+                        My bookings
+                    </a>
+                    <div class="dropdown-form">
+                        <button type="button" id="logoutBtn" role="menuitem">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                            Log out
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="siteNav">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
     </div>
-  </header>
-  <main>
-    <h1>Now Showing</h1>
+</header>
 
-    <!-- Moved search bar here -->
-    <!-- <div id="search-container">
-        <input
-          type="text"
-          id="search-input"
-          placeholder="Search by title or genre..."
-          aria-label="Search movies by title or genre"
-        />
-      </div> -->
-
-    <div class="movies-grid" id="movies-grid">
-      <!-- Movie cards here -->
-      <div class="movie-card">
-        <img src="poster/1.png" alt="Ancestral Home" />
-        <div class="movie-info">
-          <div class="movie-title">Ancestral Home</div>
-          <div class="movie-meta">
-            <span>Horror, Comedy</span>
-            <!-- <span>7/10</span> -->
-          </div>
-          <button class="btn btn-book" data-movie="Ancestral Home" data-poster="poster/1.png">
-            Book
-          </button>
-          <a href="movie1.html" class="btn btn-details">Details</a>
+<main id="main">
+    <section class="page-hero">
+        <div class="container">
+            <span class="eyebrow">Now showing</span>
+            <h1>Find your next <span class="gradient-text">favourite film</span></h1>
+            <p>Search the full collection, filter by genre or rating, and book your seats in seconds.</p>
         </div>
-      </div>
+    </section>
 
-      <div class="movie-card">
-        <img src="poster/2.jpg" alt="Demon Slayer" />
-        <div class="movie-info">
-          <div class="movie-title">Demon Slayer</div>
-          <div class="movie-meta">
-            <span>Anime, Action</span>
-            <!-- <span>9/10</span> -->
-          </div>
-          <button class="btn btn-book" data-movie="Demon Slayer" data-poster="poster/2.jpg">
-            Book
-          </button>
-          <a href="movie2.html" class="btn btn-details">Details</a>
+    <section class="container" style="padding-bottom: 72px;">
+        <div class="toolbar" role="search">
+            <div class="search-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+                <input type="search" id="search-input" placeholder="Search movies by title or genre&hellip;" aria-label="Search movies by title or genre">
+            </div>
+            <div class="filter-options">
+                <select id="genre-filter" class="filter-select" aria-label="Filter by genre">
+                    <option value="">All genres</option>
+                    <option value="Action">Action</option>
+                    <option value="Anime">Anime</option>
+                    <option value="Comedy">Comedy</option>
+                    <option value="Drama">Drama</option>
+                    <option value="Horror">Horror</option>
+                    <option value="Psychological Horror">Psychological Horror</option>
+                </select>
+                <select id="rating-filter" class="filter-select" aria-label="Filter by rating">
+                    <option value="">All ratings</option>
+                    <option value="9">9+ / 10</option>
+                    <option value="8">8+ / 10</option>
+                    <option value="7">7+ / 10</option>
+                    <option value="6">6+ / 10</option>
+                </select>
+            </div>
+            <span class="filter-count" id="filterCount">8 movies</span>
         </div>
-      </div>
 
-      <div class="movie-card">
-        <img src="poster/3.jpeg" alt="ပွဲ" />
-        <div class="movie-info">
-          <div class="movie-title">ပွဲ</div>
-          <div class="movie-meta">
-            <span>Comedy</span>
-            <!-- <span>6/10</span> -->
-          </div>
-          <button class="btn btn-book" data-movie="ပွဲ" data-poster="poster/3.jpeg">
-            Book
-          </button>
-          <a href="movie3.html" class="btn btn-details">Details</a>
+        <div class="movie-grid" id="movie-grid">
+<article class="movie-card reveal" onclick="location.href='movie1.html'"
+         data-title="ancestral home"
+         data-genre="Horror, Comedy"
+         data-rating="7">
+    <a class="movie-poster" href="movie1.html" tabindex="-1" aria-hidden="true">
+        <img src="poster/1.png" alt="Ancestral Home" loading="lazy">
+        <span class="movie-rating-badge">&#9733; 7.0</span>
+    </a>
+    <div class="movie-card-body">
+        <h3 class="movie-title">Ancestral Home</h3>
+        <p class="movie-meta">Horror, Comedy &middot; 7.0/10</p>
+        <div class="movie-actions">
+            <button type="button" class="btn btn-primary btn-sm btn-book" data-movie="Ancestral Home" data-poster="poster/1.png" onclick="event.stopPropagation();">Book ticket</button>
+            <a href="movie1.html" class="link-details" onclick="event.stopPropagation();">Details</a>
         </div>
-      </div>
-
-      <div class="movie-card">
-        <img src="poster/4.webp" alt="Coolie" />
-        <div class="movie-info">
-          <div class="movie-title">Coolie</div>
-          <div class="movie-meta">
-            <span>Action</span>
-            <!-- <span>6/10</span> -->
-          </div>
-          <button class="btn btn-book" data-movie="Coolie" data-poster="poster/4.webp">
-            Book
-          </button>
-          <a href="movie4.html" class="btn btn-details">Details</a>
-        </div>
-      </div>
-
-      <div class="movie-card">
-        <img src="poster/5.webp" alt="Haunted Mountains" />
-        <div class="movie-info">
-          <div class="movie-title">Haunted Mountains</div>
-          <div class="movie-meta">
-            <span>Horror</span>
-            <!-- <span>6/10</span> -->
-          </div>
-          <button class="btn btn-book" data-movie="Haunted Mountains" data-poster="poster/5.webp">
-            Book
-          </button>
-          <a href="movie5.html" class="btn btn-details">Details</a>
-        </div>
-      </div>
-
-      <div class="movie-card">
-        <img src="poster/6.jpeg" alt="ညမင်္ဂလာ" />
-        <div class="movie-info">
-          <div class="movie-title">ညမင်္ဂလာ</div>
-          <div class="movie-meta">
-            <span>Horror, Drama</span>
-            <!-- <span>7/10</span> -->
-          </div>
-          <button class="btn btn-book" data-movie="ညမင်္ဂလာ" data-poster="poster/6.jpeg">
-            Book
-          </button>
-          <a href="movie6.html" class="btn btn-details">Details</a>
-        </div>
-      </div>
-
-      <div class="movie-card">
-        <img src="poster/7.jpg" alt="Weapons" />
-        <div class="movie-info">
-          <div class="movie-title">Weapons</div>
-          <div class="movie-meta">
-            <span>Psychological Horror</span>
-            <!-- <span>6/10</span> -->
-          </div>
-          <button class="btn btn-book" data-movie="Weapons" data-poster="poster/7.jpg">
-            Book
-          </button>
-          <a href="movie7.html" class="btn btn-details">Details</a>
-        </div>
-      </div>
-
-      <div class="movie-card">
-        <img src="poster/8.jpg" alt="အထာတော့ထား" />
-        <div class="movie-info">
-          <div class="movie-title">အထာတော့ထား</div>
-          <div class="movie-meta">
-            <span>Comedy</span>
-            <!-- <span>6/10</span> -->
-          </div>
-          <button class="btn btn-book" data-movie="အထာတော့ထား" data-poster="poster/8.jpg">
-            Book
-          </button>
-          <a href="movie8.html" class="btn btn-details">Details</a>
-        </div>
-      </div>
     </div>
-  </main>
+</article>
 
-  <footer>
-    <small>© 2025 Cinema. All rights reserved.</small>
-    <small class="credits">Developed By : Cinema Team</small>
-  </footer>
+<article class="movie-card reveal" onclick="location.href='movie2.html'"
+         data-title="demon slayer: kimetsu no yaiba infinity castle"
+         data-genre="Anime, Action"
+         data-rating="9">
+    <a class="movie-poster" href="movie2.html" tabindex="-1" aria-hidden="true">
+        <img src="poster/2.jpg" alt="Demon Slayer: Kimetsu no Yaiba Infinity Castle" loading="lazy">
+        <span class="movie-rating-badge">&#9733; 9.0</span>
+    </a>
+    <div class="movie-card-body">
+        <h3 class="movie-title">Demon Slayer: Kimetsu no Yaiba Infinity Castle</h3>
+        <p class="movie-meta">Anime, Action &middot; 9.0/10</p>
+        <div class="movie-actions">
+            <button type="button" class="btn btn-primary btn-sm btn-book" data-movie="Demon Slayer: Kimetsu no Yaiba Infinity Castle" data-poster="poster/2.jpg" onclick="event.stopPropagation();">Book ticket</button>
+            <a href="movie2.html" class="link-details" onclick="event.stopPropagation();">Details</a>
+        </div>
+    </div>
+</article>
 
-  <script>
-    // Hamburger menu toggle
-    const hamburger = document.getElementById("hamburger");
-    const navList = document.getElementById("nav-list");
+<article class="movie-card reveal" onclick="location.href='movie3.html'"
+         data-title="ပွဲ"
+         data-genre="Comedy"
+         data-rating="6">
+    <a class="movie-poster" href="movie3.html" tabindex="-1" aria-hidden="true">
+        <img src="poster/3.jpeg" alt="ပွဲ" loading="lazy">
+        <span class="movie-rating-badge">&#9733; 6.0</span>
+    </a>
+    <div class="movie-card-body">
+        <h3 class="movie-title">ပွဲ</h3>
+        <p class="movie-meta">Comedy &middot; 6.0/10</p>
+        <div class="movie-actions">
+            <button type="button" class="btn btn-primary btn-sm btn-book" data-movie="ပွဲ" data-poster="poster/3.jpeg" onclick="event.stopPropagation();">Book ticket</button>
+            <a href="movie3.html" class="link-details" onclick="event.stopPropagation();">Details</a>
+        </div>
+    </div>
+</article>
 
-    hamburger.addEventListener("click", () => {
-      navList.classList.toggle("show");
-      hamburger.classList.toggle("active");
-      const expanded = hamburger.getAttribute("aria-expanded") === "true";
-      hamburger.setAttribute("aria-expanded", !expanded);
-    });
+<article class="movie-card reveal" onclick="location.href='movie4.html'"
+         data-title="coolie"
+         data-genre="Action"
+         data-rating="6">
+    <a class="movie-poster" href="movie4.html" tabindex="-1" aria-hidden="true">
+        <img src="poster/4.webp" alt="Coolie" loading="lazy">
+        <span class="movie-rating-badge">&#9733; 6.0</span>
+    </a>
+    <div class="movie-card-body">
+        <h3 class="movie-title">Coolie</h3>
+        <p class="movie-meta">Action &middot; 6.0/10</p>
+        <div class="movie-actions">
+            <button type="button" class="btn btn-primary btn-sm btn-book" data-movie="Coolie" data-poster="poster/4.webp" onclick="event.stopPropagation();">Book ticket</button>
+            <a href="movie4.html" class="link-details" onclick="event.stopPropagation();">Details</a>
+        </div>
+    </div>
+</article>
 
-    hamburger.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        hamburger.click();
-      }
-    });
+<article class="movie-card reveal" onclick="location.href='movie5.html'"
+         data-title="haunted mountains: the yellow taboo"
+         data-genre="Horror"
+         data-rating="6">
+    <a class="movie-poster" href="movie5.html" tabindex="-1" aria-hidden="true">
+        <img src="poster/5.webp" alt="Haunted Mountains: The Yellow Taboo" loading="lazy">
+        <span class="movie-rating-badge">&#9733; 6.0</span>
+    </a>
+    <div class="movie-card-body">
+        <h3 class="movie-title">Haunted Mountains: The Yellow Taboo</h3>
+        <p class="movie-meta">Horror &middot; 6.0/10</p>
+        <div class="movie-actions">
+            <button type="button" class="btn btn-primary btn-sm btn-book" data-movie="Haunted Mountains: The Yellow Taboo" data-poster="poster/5.webp" onclick="event.stopPropagation();">Book ticket</button>
+            <a href="movie5.html" class="link-details" onclick="event.stopPropagation();">Details</a>
+        </div>
+    </div>
+</article>
+
+<article class="movie-card reveal" onclick="location.href='movie6.html'"
+         data-title="ညမင်္ဂလာ"
+         data-genre="Horror, Drama"
+         data-rating="7">
+    <a class="movie-poster" href="movie6.html" tabindex="-1" aria-hidden="true">
+        <img src="poster/6.jpeg" alt="ညမင်္ဂလာ" loading="lazy">
+        <span class="movie-rating-badge">&#9733; 7.0</span>
+    </a>
+    <div class="movie-card-body">
+        <h3 class="movie-title">ညမင်္ဂလာ</h3>
+        <p class="movie-meta">Horror, Drama &middot; 7.0/10</p>
+        <div class="movie-actions">
+            <button type="button" class="btn btn-primary btn-sm btn-book" data-movie="ညမင်္ဂလာ" data-poster="poster/6.jpeg" onclick="event.stopPropagation();">Book ticket</button>
+            <a href="movie6.html" class="link-details" onclick="event.stopPropagation();">Details</a>
+        </div>
+    </div>
+</article>
+
+<article class="movie-card reveal" onclick="location.href='movie7.html'"
+         data-title="weapons"
+         data-genre="Psychological Horror"
+         data-rating="6">
+    <a class="movie-poster" href="movie7.html" tabindex="-1" aria-hidden="true">
+        <img src="poster/7.jpg" alt="Weapons" loading="lazy">
+        <span class="movie-rating-badge">&#9733; 6.0</span>
+    </a>
+    <div class="movie-card-body">
+        <h3 class="movie-title">Weapons</h3>
+        <p class="movie-meta">Psychological Horror &middot; 6.0/10</p>
+        <div class="movie-actions">
+            <button type="button" class="btn btn-primary btn-sm btn-book" data-movie="Weapons" data-poster="poster/7.jpg" onclick="event.stopPropagation();">Book ticket</button>
+            <a href="movie7.html" class="link-details" onclick="event.stopPropagation();">Details</a>
+        </div>
+    </div>
+</article>
+
+<article class="movie-card reveal" onclick="location.href='movie8.html'"
+         data-title="အထာတော့ထား"
+         data-genre="Comedy"
+         data-rating="6">
+    <a class="movie-poster" href="movie8.html" tabindex="-1" aria-hidden="true">
+        <img src="poster/8.jpg" alt="အထာတော့ထား" loading="lazy">
+        <span class="movie-rating-badge">&#9733; 6.0</span>
+    </a>
+    <div class="movie-card-body">
+        <h3 class="movie-title">အထာတော့ထား</h3>
+        <p class="movie-meta">Comedy &middot; 6.0/10</p>
+        <div class="movie-actions">
+            <button type="button" class="btn btn-primary btn-sm btn-book" data-movie="အထာတော့ထား" data-poster="poster/8.jpg" onclick="event.stopPropagation();">Book ticket</button>
+            <a href="movie8.html" class="link-details" onclick="event.stopPropagation();">Details</a>
+        </div>
+    </div>
+</article>
+            <div class="no-movies" id="noResults" hidden>
+                <p>No movies match your search. Try a different title, genre or rating.</p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <div class="footer-inner">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a class="brand" href="index.html" aria-label="Cinema home">
+                    <span class="brand-mark" aria-hidden="true">C</span>
+                    <span class="brand-text">CINEMA<span class="brand-dot">.</span></span>
+                </a>
+                <p>Your ticket to great stories. Discover what's showing, pick your favourite seat and book in seconds &mdash; on any device.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Explore</h4>
+                <a href="index.html">Home</a>
+                <a href="Movies.html">Movies</a>
+                <a href="About.html">About us</a>
+                <a href="Contact.html">Contact</a>
+            </div>
+            <div class="footer-col">
+                <h4>Account</h4>
+                <span data-auth="guest">
+                    <a href="login.html">Log in</a>
+                    <a href="register.html">Create account</a>
+                </span>
+                <span data-auth="user" hidden>
+                    <a href="my-bookings.html">My bookings</a>
+                </span>
+                <a href="Movies.html">Book a ticket</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>&copy; 2026 Cinema. All rights reserved.</span>
+            <span>Developed by Satya Cinema Team</span>
+        </div>
+    </div>
+</footer>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/auth.js"></script>
+<script>
+    (function () {
+        var searchInput = document.getElementById("search-input");
+        var genreFilter = document.getElementById("genre-filter");
+        var ratingFilter = document.getElementById("rating-filter");
+        var cards = document.querySelectorAll("#movie-grid .movie-card");
+        var countEl = document.getElementById("filterCount");
+        var noResults = document.getElementById("noResults");
+
+        function applyFilters() {
+            var term = searchInput.value.trim().toLowerCase();
+            var genre = genreFilter.value.trim().toLowerCase();
+            var minRating = parseFloat(ratingFilter.value) || 0;
+            var visible = 0;
+
+            cards.forEach(function (card) {
+                var title = (card.getAttribute("data-title") || "").toLowerCase();
+                var cardGenre = (card.getAttribute("data-genre") || "").toLowerCase();
+                var rating = parseFloat(card.getAttribute("data-rating")) || 0;
+                var matches = (!term || title.indexOf(term) !== -1 || cardGenre.indexOf(term) !== -1)
+                    && (!genre || cardGenre.indexOf(genre) !== -1)
+                    && rating >= minRating;
+
+                card.hidden = !matches;
+                card.style.display = matches ? "flex" : "none";
+                if (matches) {
+                    visible++;
+                    card.classList.add("in");
+                }
+            });
+
+            if (countEl) {
+                countEl.textContent = visible + (visible === 1 ? " movie" : " movies");
+            }
+            if (noResults) {
+                noResults.hidden = visible !== 0 || cards.length === 0;
+            }
+        }
+
+        searchInput.addEventListener("input", applyFilters);
+        genreFilter.addEventListener("change", applyFilters);
+        ratingFilter.addEventListener("change", applyFilters);
+        applyFilters();
+    })();
 
     // Keep booking intent through sign-in, then continue to seat selection.
-    const searchInput = document.getElementById("search-input");
-    const movieCards = document.querySelectorAll(".movie-card");
-    searchInput?.addEventListener("input", () => {
-      const query = searchInput.value.trim().toLocaleLowerCase();
-      movieCards.forEach((card) => {
-        const title = card.querySelector(".movie-title")?.textContent.toLocaleLowerCase() || "";
-        const genre = card.querySelector(".movie-meta")?.textContent.toLocaleLowerCase() || "";
-        card.hidden = !title.includes(query) && !genre.includes(query);
-      });
-    });
-
     document.querySelectorAll(".btn-book").forEach((btn) => {
       btn.addEventListener("click", () => {
         const booking = { movie: btn.dataset.movie || "", poster: btn.dataset.poster || "" };
@@ -685,7 +350,6 @@
         window.location.href = `book.html?${new URLSearchParams(booking)}`;
       });
     });
-  </script>
+</script>
 </body>
-
 </html>

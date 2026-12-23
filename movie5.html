@@ -1,140 +1,206 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Cinema - Movie Details</title>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
-  <link rel="stylesheet" href="css/movides.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#070912">
+    <title>Haunted Mountains: The Yellow Taboo — Cinema</title>
+    <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/pages.css">
+    <link rel="stylesheet" href="assets/css/booking.css">
+    <link rel="stylesheet" href="assets/css/site.css">
 </head>
-
 <body>
-  <header>
-    <div class="logo" aria-label="Cinema logo, brand name">Cinema</div>
-    <nav aria-label="Primary navigation">
-      <ul id="nav-list">
-        <li>
-          <a href="index.html" aria-current="page">Home</a>
-        </li>
-        <li><a href="Movies.html">Movies</a></li>
-        <!-- <li><a href="#">Promotions</a></li> -->
-        <li><a href="About.html">About Us</a></li>
-        <li><a href="Contact.html">Contact</a></li>
-        <li><a href="register.html">Sign up</a></li>
-      </ul>
-    </nav>
-    <div class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false" role="button" tabindex="0">
-      <div></div>
-      <div></div>
-      <div></div>
-    </div>
-  </header>
-  <a href="Movies.html" class="back-btn"><i style="padding-right: 8px;" class="fa-solid fa-arrow-left"></i>Back</a>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header" id="siteHeader">
+    <div class="header-inner">
+        <a class="brand" href="index.html" aria-label="Cinema home">
+            <span class="brand-mark" aria-hidden="true">C</span>
+            <span class="brand-text">CINEMA<span class="brand-dot">.</span></span>
+        </a>
 
-  <main class="movie-details-container">
-    <section class="movie-header">
-      <div class="movie-poster">
-        <img src="poster/5.webp" />
-      </div>
+        <nav class="site-nav" id="siteNav" aria-label="Primary navigation">
+                <a href="index.html">Home</a>
+                <a href="Movies.html" class="active">Movies</a>
+                <a href="About.html">About us</a>
+                <a href="Contact.html">Contact</a>
+                <a href="my-bookings.html" data-auth="user" hidden>My bookings</a>
+        </nav>
 
-      <div class="movie-info">
-        <h2 class="movie-title">Haunted Mountains: The Yellow Taboo</h2>
-        <div class="movie-meta">
-          <div>
-            <i class="fas fa-calendar-alt"></i> Friday, August 22, 2025
-          </div>
-          <div><i class="fas fa-clock"></i> 1h 28min</div>
-          <!-- <div><i class="fas fa-star"></i> 6/10</div> -->
-        </div>
-        <div class="movie-extra">
-          <p><strong>Genre :</strong> Horror</p>
-          <p><strong>Spoken Language :</strong> Chinese</p>
-          <p><strong>Subtitles :</strong> None</p>
-        </div>
-        <p><strong>Directed By:</strong>Chia-Ying Tsai</p>
-        <p class="movie-description">
-          A legend in Taiwan's mountains says that when lost, hikers encounter
-          a figure in a yellow raincoat who points to a blurry path, leading
-          them to disappear.
-        </p>
-        <div class="movie-actions">
-          <!-- <button class="btn btn-book">
-              <i class="fa-solid fa-ticket"></i> Book Ticket
-            </button> -->
-          <!-- Your Watch Trailer button -->
-          <a class="btn btn-book" href="book.html?movie=Haunted%20Mountains%3A%20The%20Yellow%20Taboo&amp;poster=poster/5.webp"><i class="fa-solid fa-ticket"></i> Book Ticket</a>
-          <button class="btn btn-trailer" id="watch-trailer"
-            data-trailer-url="https://www.youtube.com/embed/l3pnYNe3P5M?si=Uo0Srh_3sEuQ_4-Y">
-            <i class="fa-solid fa-play"></i> Watch Trailer
-          </button>
+        <div class="header-actions">
+            <span class="auth-guest" data-auth="guest">
+                <a href="login.html" class="btn btn-ghost btn-sm">Log in</a>
+                <a href="register.html" class="btn btn-primary btn-sm">Sign up</a>
+            </span>
 
-          <!-- Modal HTML -->
-          <div id="trailer-modal" class="modal" aria-hidden="true" role="dialog" aria-labelledby="trailer-title"
-            tabindex="-1">
-            <div class="modal-content">
-              <button id="close-modal" aria-label="Close trailer">&times;</button>
-              <h2 id="trailer-title">Trailer</h2>
-              <div class="video-container">
-                <iframe id="trailer-video" width="560" height="315" src="" title="YouTube video player" frameborder="0"
-                  allowfullscreen></iframe>
-              </div>
+            <div class="user-menu" id="userMenu" data-auth="user" hidden>
+                <button type="button" class="avatar-btn" id="userAvatarBtn" aria-haspopup="true" aria-expanded="false" aria-label="Account menu">
+                    <span class="avatar" id="userAvatar" aria-hidden="true">U</span>
+                    <span class="avatar-name" id="userName">User</span>
+                    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div class="user-dropdown" role="menu">
+                    <div class="user-dropdown-head">
+                        <strong id="userMenuName">User</strong>
+                        <span id="userMenuEmail"></span>
+                    </div>
+                    <a href="my-bookings.html" role="menuitem">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v1a2 2 0 0 0 0 4v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1a2 2 0 0 0 0-4z"/><path d="M13 7v10" stroke-dasharray="2 3"/></svg>
+                        My bookings
+                    </a>
+                    <div class="dropdown-form">
+                        <button type="button" id="logoutBtn" role="menuitem">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                            Log out
+                        </button>
+                    </div>
+                </div>
             </div>
-          </div>
+
+            <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="siteNav">
+                <span></span><span></span><span></span>
+            </button>
         </div>
-      </div>
+    </div>
+</header>
+
+<main id="main" class="container page-pad">
+    <a href="Movies.html" class="back-link"><span aria-hidden="true">&larr;</span> Back to movies</a>
+
+    <div class="details-grid">
+        <aside class="details-poster">
+            <div class="poster-frame">
+                <img src="poster/5.webp" alt="Haunted Mountains: The Yellow Taboo poster">
+            </div>
+            <a href="book.html?movie=Haunted+Mountains%3A+The+Yellow+Taboo&amp;poster=poster%2F5.webp" class="btn btn-primary btn-lg btn-book">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v1a2 2 0 0 0 0 4v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1a2 2 0 0 0 0-4z"/><path d="M13 7v10" stroke-dasharray="2 3"/></svg>
+                Book ticket now
+            </a>
+            <button type="button" class="btn btn-secondary btn-lg" id="watch-trailer" data-trailer-url="https://www.youtube.com/embed/l3pnYNe3P5M?si=Uo0Srh_3sEuQ_4-Y">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                Watch trailer
+            </button>
+        </aside>
+
+        <div class="details-info">
+            <span class="eyebrow">Now showing</span>
+            <h1 class="details-title">Haunted Mountains: The Yellow Taboo</h1>
+
+            <div class="meta-chips">
+                <span class="chip">&#127917; Horror</span>
+                <span class="chip">&#9201; 1h 28min</span>
+                <span class="chip">&#127760; Chinese</span>
+                <span class="chip">&#128172; Subtitles: None</span>
+            </div>
+
+            <div class="rating-row">
+                <span class="rating-star" aria-hidden="true">&#9733;</span>
+                <span class="rating-big">6.0</span>
+                <span class="rating-outof">/ 10</span>
+                <span class="rating-caption">Friday, August 22, 2025</span>
+            </div>
+
+            <div class="info-card">
+                <h2>Storyline</h2>
+                <p class="synopsis-text">A legend in Taiwan&#x27;s mountains says that when lost, hikers encounter a figure in a yellow raincoat who points to a blurry path, leading them to disappear.</p>
+                <div class="credit-grid">
+                    <div><small>Director</small><span>Chia-Ying Tsai</span></div>
+                    <div><small>Cast</small><span>Jasper Liu, Angela Yuen, Yu-Ning Tsao</span></div>
+                    <div><small>Release date</small><span>Friday, August 22, 2025</span></div>
+                    <div><small>Format</small><span>2D &middot; Dolby Atmos</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section class="details-section" aria-labelledby="photos-title">
+        <div class="section-head">
+            <div>
+                <span class="eyebrow">Gallery</span>
+                <h2 class="section-title" id="photos-title">Photos</h2>
+            </div>
+        </div>
+        <div class="media-frame">
+            <img src="poster/p5.jpeg" alt="Haunted Mountains: The Yellow Taboo still" loading="lazy">
+        </div>
     </section>
 
-    <section class="photos-section">
-      <h3>PHOTOS</h3>
-      <div class="photos-gallery">
-        <img src="poster/p5.jpeg" />
-      </div>
+    <section class="details-section" aria-labelledby="cast-title">
+        <div class="section-head">
+            <div>
+                <span class="eyebrow">Cast</span>
+                <h2 class="section-title" id="cast-title">Movie cast</h2>
+            </div>
+        </div>
+        <div class="cast-grid">
+            <figure class="cast-card">
+                <img src="poster/p5_c1.webp" alt="Jasper Liu" loading="lazy">
+                <figcaption>Jasper Liu</figcaption>
+            </figure>
+            <figure class="cast-card">
+                <img src="poster/p5_c2.webp" alt="Angela Yuen" loading="lazy">
+                <figcaption>Angela Yuen</figcaption>
+            </figure>
+            <figure class="cast-card">
+                <img src="poster/p5_c3.webp" alt="Yu-Ning Tsao" loading="lazy">
+                <figcaption>Yu-Ning Tsao</figcaption>
+            </figure>
+        </div>
     </section>
+</main>
 
-    <section class="movie-cast-section">
-      <h3>MOVIE CAST</h3>
-      <div class="cast-list">
-        <div class="cast-member">
-          <img src="poster/p5_c1.webp" />
-          <p>Jasper Liu</p>
+<div id="trailer-modal" class="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="trailer-title" tabindex="-1">
+    <div class="modal-content">
+        <button type="button" id="close-modal" aria-label="Close trailer">&times;</button>
+        <h2 id="trailer-title">Haunted Mountains: The Yellow Taboo &mdash; Trailer</h2>
+        <div class="video-container">
+            <iframe id="trailer-video" src="" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
         </div>
-        <div class="cast-member">
-          <img src="poster/p5_c2.webp" />
-          <p>Angela Yuen</p>
+    </div>
+</div>
+
+<footer class="site-footer">
+    <div class="footer-inner">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a class="brand" href="index.html" aria-label="Cinema home">
+                    <span class="brand-mark" aria-hidden="true">C</span>
+                    <span class="brand-text">CINEMA<span class="brand-dot">.</span></span>
+                </a>
+                <p>Your ticket to great stories. Discover what's showing, pick your favourite seat and book in seconds &mdash; on any device.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Explore</h4>
+                <a href="index.html">Home</a>
+                <a href="Movies.html">Movies</a>
+                <a href="About.html">About us</a>
+                <a href="Contact.html">Contact</a>
+            </div>
+            <div class="footer-col">
+                <h4>Account</h4>
+                <span data-auth="guest">
+                    <a href="login.html">Log in</a>
+                    <a href="register.html">Create account</a>
+                </span>
+                <span data-auth="user" hidden>
+                    <a href="my-bookings.html">My bookings</a>
+                </span>
+                <a href="Movies.html">Book a ticket</a>
+            </div>
         </div>
-        <div class="cast-member">
-          <img src="poster/p5_c3.webp" />
-          <p>Yu-Ning Tsao</p>
+        <div class="footer-bottom">
+            <span>&copy; 2026 Cinema. All rights reserved.</span>
+            <span>Developed by Satya Cinema Team</span>
         </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <small>© 2025 Cinema. All rights reserved.</small>
-    <small class="credits">Developed By : Cinema Team</small>
-  </footer>
-
-
-  <script>
-    // Mobile navigation toggle
-    const hamburger = document.getElementById("hamburger");
-    const navList = document.getElementById("nav-list");
-    hamburger?.addEventListener("click", () => {
-      const expanded = hamburger.getAttribute("aria-expanded") === "true";
-      hamburger.setAttribute("aria-expanded", String(!expanded));
-      hamburger.classList.toggle("active");
-      navList.classList.toggle("show");
-    });
-    hamburger?.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        hamburger.click();
-      }
-    });
-
+    </div>
+</footer>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/auth.js"></script>
+<script>
     // Trailer modal
     const trailerBtn = document.getElementById("watch-trailer");
     const modal = document.getElementById("trailer-modal");
@@ -153,12 +219,14 @@
       if (!rawUrl) return;
       trailerVideo.src = buildTrailerUrl(rawUrl);
       modal.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
       modal.focus();
     }
 
     function closeTrailer() {
       trailerVideo.src = "about:blank";
       modal.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
     }
 
     trailerBtn?.addEventListener("click", openTrailer);
@@ -187,7 +255,6 @@
         window.location.href = "login.html";
       });
     });
-  </script>
+</script>
 </body>
-
 </html>

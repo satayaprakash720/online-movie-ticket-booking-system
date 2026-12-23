@@ -1,7 +1,7 @@
 # 🎬 Online Movie Ticket Booking System
 
-A front-end-only movie ticket booking website built with **HTML, CSS, and Vanilla JavaScript**.  
-Users can register/login, browse movies, pick a show (date, time, theater), select seats, and pay with a simulated KPay/Wave Pay form. After payment, a **Ticket ID** (booking reference) is shown in the confirmation dialog.
+A front-end-only movie ticket booking website built with **HTML, CSS, and Vanilla JavaScript**, redesigned with a shared dark-cinema UI (Sora + Inter typography, orange accents, consistent header/footer on every page).  
+Users can register/login, browse movies, pick a show (date, time, theater), select seats, and pay with a simulated KPay / Wave Pay / CB Pay form. After payment, a **Ticket ID** (booking reference) is shown in the confirmation dialog and saved to **My bookings**.
 
 Everything is stored in the browser using `localStorage` and `sessionStorage` — **no backend or database is required**.
 
@@ -22,9 +22,12 @@ Everything is stored in the browser using `localStorage` and `sessionStorage` �
   - Standard seats `D–F` — 4,000 MMK
   - Premium seats `G–I` — 5,000 MMK
   - Couple seats `J–K` — 15,000 MMK (sold as pairs, e.g. `J1-2`)
-- 💳 **Payment page** with KPay / Wave Pay tabs, transaction number validation, and payment proof upload — a **Ticket ID** (e.g. `OID-AB12CD`) is shown when payment succeeds
+- 💳 **Payment page** with KPay / Wave Pay / CB Pay tabs, QR codes, transaction number validation, and payment proof upload — a **Ticket ID** (e.g. `OID-AB12CD`) is shown when payment succeeds
+- 🎟️ **My bookings page** listing every confirmed booking (Ticket ID, show details, seats, amount and payment method) saved in this browser
 - 🔒 **Double-booking protection** — seats are re-checked when confirming and again when paying, with live cross-tab sync
-- 📱 **Responsive layout** with mobile hamburger navigation on every page
+- 🧭 **Auth-aware shared header/footer** — guest shows *Log in / Sign up*, signed-in users get an account dropdown with *My bookings* and *Log out*
+- 🎨 **Redesigned UI on every page** — hero slider, movie cards, details gallery with trailer modal, seat map, checkout, auth screens, About and Contact all use the same design system
+- 📱 **Responsive layout** with mobile navigation and animated reveal sections on every page
 - 🛡️ **Tamper resistance** — prices are recalculated from seats, and show details are validated
 
 ---
@@ -48,11 +51,23 @@ Online-Movie-Ticket-Booking-System/
 ├── login.html          # Login
 ├── register.html       # Create account
 ├── About.html          # About Us + image carousel
-├── Contact.html        # Contact info + form
+├── Contact.html        # Contact info, form + participating cinemas
+├── my-bookings.html    # Saved bookings / Ticket IDs for the signed-in user
+├── assets/
+│   ├── css/
+│   │   ├── base.css    # Design tokens, header/footer, buttons, forms, utilities
+│   │   ├── pages.css   # Home, Movies, movie details, auth, About, Contact
+│   │   ├── booking.css # Booking, payment and my-bookings pages
+│   │   └── site.css    # Static-site add-ons (auth blocks, modals, seat map extras)
+│   ├── js/
+│   │   ├── app.js      # Shared UI behaviour (nav, dropdown, slider, reveal, password toggle)
+│   │   └── auth.js     # Auth-aware header/footer + logout
+│   └── img/
+│       └── favicon.svg
 ├── css/
-│   ├── movides.css     # Movie detail page styles
-│   └── style.css       # Legacy stylesheet (not linked)
-└── poster/             # Movie posters, cast photos, payment logos, banners
+│   ├── movides.css     # Legacy movie detail styles (no longer linked)
+│   └── style.css       # Legacy stylesheet (no longer linked)
+└── poster/             # Movie posters, cast photos, payment QR codes, hall images, banners
 ```
 
 ---
@@ -161,8 +176,7 @@ sessionStorage.clear();
 - CSS3 (custom properties, Flexbox, Grid, media queries)
 - Vanilla JavaScript (ES6+)
 - Browser Web Storage API (`localStorage`, `sessionStorage`)
-- Font Awesome icons, Google Fonts
-- Tailwind CSS CDN (About page only)
+- Google Fonts (Sora + Inter), inline SVG icons
 - YouTube iframe embeds for trailers
 
 No frameworks, no bundler, no npm dependencies.
@@ -176,9 +190,9 @@ No frameworks, no bundler, no npm dependencies.
 - Payment is **simulated** — no real transaction occurs, and the uploaded payment screenshot is validated only on the client and is not stored.
 - Passwords are stored in plain text in `localStorage` for demonstration purposes only.
 - Logging in uses `sessionStorage`, so you will be logged out when the browser/tab is closed (registered accounts and bookings remain in `localStorage`).
-- An internet connection is needed for external resources (Font Awesome, Google Fonts, Tailwind CDN, YouTube trailers, and the About page carousel images).
+- An internet connection is needed for external resources (Google Fonts, YouTube trailers, and the About page carousel images). The site's own CSS, JS, icons, posters and QR images work offline.
 - Clearing browser storage removes all accounts, bookings, and orders.
-- There is **no online ticket lookup/tracking page** — the Ticket ID is displayed once in the confirmation dialog after payment, so save it if you need a record of the booking.
+- **My bookings** lists the `orders` saved in this browser for the signed-in email — it is a local record only, not a server-side ticket lookup, so clearing site data (or switching devices) removes it.
 
 ---
 

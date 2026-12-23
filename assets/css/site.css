@@ -1,0 +1,400 @@
+/* ==========================================================================
+   Cinema — static site add-ons (auth-aware header, trailer modal, seat map,
+   payment dialog and a few page sections that are unique to the JS version)
+   ========================================================================== */
+
+[hidden] { display: none !important; }
+
+/* ---------- Header / footer auth swap ---------- */
+.auth-guest {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* ---------- Inline form errors ---------- */
+.form-error {
+    margin-top: 6px;
+    color: #ffb3bf;
+    font-size: 0.84rem;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+.form-error:empty { display: none; }
+
+/* ---------- Booking: date / time / theater pills ---------- */
+.option-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.option-row button {
+    padding: 9px 15px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-soft);
+    font-size: 0.85rem;
+    font-weight: 600;
+    line-height: 1.3;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease,
+        transform 0.2s var(--ease), box-shadow 0.2s ease;
+}
+
+.option-row button:hover {
+    color: var(--text);
+    border-color: var(--border-strong);
+    transform: translateY(-1px);
+}
+
+.option-row button.selected {
+    background: var(--gradient-accent);
+    color: #15120b;
+    border-color: transparent;
+    box-shadow: var(--shadow-glow);
+}
+
+/* ---------- Booking: seat map rendered by the JS version ---------- */
+.seat-rows .seat {
+    display: inline-grid;
+    place-items: center;
+    padding: 0;
+    line-height: 1;
+    user-select: none;
+}
+
+.seat-rows .seat:not(.occupied):not(.booked) { cursor: pointer; }
+.seat-rows .seat.occupied,
+.seat-rows .seat.booked {
+    cursor: not-allowed;
+    background: rgba(251, 113, 133, 0.1);
+    border-color: rgba(251, 113, 133, 0.26);
+    color: #8b5a66;
+    text-decoration: line-through;
+}
+
+.seat-rows .seat.occupied:hover,
+.seat-rows .seat.booked:hover {
+    background: rgba(251, 113, 133, 0.1);
+    border-color: rgba(251, 113, 133, 0.26);
+    transform: none;
+    box-shadow: none;
+}
+
+/* ---------- Movie details: trailer modal ---------- */
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 250;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: rgba(3, 5, 12, 0.84);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease, visibility 0.25s;
+}
+
+.modal[aria-hidden="false"] {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-content {
+    position: relative;
+    width: min(900px, 100%);
+    padding: 22px;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-strong);
+    background: var(--bg-elevated);
+    box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.95);
+}
+
+.modal-content h2 {
+    font-size: 1.1rem;
+    margin: 0 48px 14px 0;
+}
+
+.modal-content #close-modal {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 2;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border-radius: 50%;
+    border: 1px solid var(--border-strong);
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 1.35rem;
+    line-height: 1;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.modal-content #close-modal:hover {
+    background: var(--gradient-accent);
+    color: #15120b;
+}
+
+.video-container {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #000;
+}
+
+.video-container iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/* ---------- Movie details: photo + cast ---------- */
+.details-section { padding-top: 44px; }
+
+.media-frame {
+    border-radius: var(--radius-xl);
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: #0a0e1c;
+    aspect-ratio: 16 / 8;
+    box-shadow: var(--shadow-card);
+}
+
+.media-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.cast-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 18px;
+}
+
+.cast-card {
+    margin: 0;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.02));
+    border: 1px solid var(--border);
+    text-align: center;
+    transition: transform 0.3s var(--ease), border-color 0.3s ease;
+}
+
+.cast-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--border-strong);
+}
+
+.cast-card img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: center 22%;
+    background: #0a0e1c;
+}
+
+.cast-card figcaption {
+    padding: 14px 12px 16px;
+    font-family: var(--font-display);
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+/* ---------- Payment: file input + success dialog ---------- */
+.payment-method input[type="file"] {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 12px;
+    border: 1px dashed var(--border-strong);
+    background: rgba(8, 11, 22, 0.55);
+    color: var(--text-soft);
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+.payment-method input[type="file"]::file-selector-button {
+    margin-right: 12px;
+    padding: 7px 14px;
+    border: 1px solid var(--border-strong);
+    border-radius: 999px;
+    background: var(--surface-2);
+    color: var(--text);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.payment-method input[type="file"]::file-selector-button:hover {
+    background: rgba(255, 255, 255, 0.14);
+}
+
+.payment-method label { margin-top: 14px; }
+
+.overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 260;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: rgba(3, 5, 12, 0.84);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+}
+
+.pay-modal {
+    width: min(470px, 100%);
+    padding: 34px 28px 30px;
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--border-strong);
+    background: var(--bg-elevated);
+    box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.95);
+    text-align: center;
+}
+
+#modal-title {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--mint);
+    margin-bottom: 10px;
+}
+
+#modal-desc {
+    margin: 0 0 24px;
+    color: var(--text-soft);
+    font-size: 0.94rem;
+    line-height: 1.65;
+}
+
+.pay-modal #close-modal {
+    padding: 13px 26px;
+    border: none;
+    border-radius: 999px;
+    background: var(--gradient-accent);
+    color: #15120b;
+    font-weight: 700;
+    font-size: 0.95rem;
+    box-shadow: var(--shadow-glow);
+    transition: transform 0.2s var(--ease);
+}
+
+.pay-modal #close-modal:hover { transform: translateY(-2px); }
+
+/* ---------- About: image carousel ---------- */
+.about-carousel {
+    position: relative;
+    margin-top: 26px;
+}
+
+.carousel-scroll {
+    display: flex;
+    gap: 18px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 6px;
+    scrollbar-width: none;
+}
+
+.carousel-scroll::-webkit-scrollbar { display: none; }
+
+.carousel-scroll img {
+    flex: 0 0 min(360px, 82vw);
+    width: min(360px, 82vw);
+    height: 220px;
+    object-fit: cover;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    background: #0a0e1c;
+    scroll-snap-align: center;
+}
+
+.carousel-dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.carousel-dots button {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border: none;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.26);
+    transition: width 0.3s var(--ease), background 0.3s ease;
+}
+
+.carousel-dots button.active {
+    width: 26px;
+    background: var(--accent);
+}
+
+/* ---------- Contact: participating cinemas ---------- */
+.venue-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.02));
+    transition: transform 0.3s var(--ease), border-color 0.3s ease;
+}
+
+.venue-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--border-strong);
+}
+
+.venue-card .hall-card {
+    border: none;
+    border-radius: 0;
+    aspect-ratio: 16 / 9;
+}
+
+.venue-card:hover .hall-card img { transform: scale(1.06); }
+
+.venue-body { padding: 18px 20px 22px; }
+.venue-body h3 { font-size: 1.02rem; margin-bottom: 8px; }
+.venue-body p { margin: 0 0 6px; font-size: 0.87rem; color: var(--text-soft); }
+.venue-body p:last-child { margin-bottom: 0; color: var(--muted); }
+
+/* ---------- My bookings ---------- */
+.bookings-head {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    min-width: 0;
+}
+
+.booking-poster {
+    width: 56px;
+    height: 82px;
+    flex-shrink: 0;
+    object-fit: cover;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: #0a0e1c;
+}
+
+.bookings-head .booking-title { display: block; }
+
+.bookings-head .booking-id {
+    display: inline-block;
+    margin: 6px 0 0;
+}

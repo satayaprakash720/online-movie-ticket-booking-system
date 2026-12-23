@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#070912">
+    <title>My bookings — Cinema</title>
+    <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/pages.css">
+    <link rel="stylesheet" href="assets/css/booking.css">
+    <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header" id="siteHeader">
+    <div class="header-inner">
+        <a class="brand" href="index.html" aria-label="Cinema home">
+            <span class="brand-mark" aria-hidden="true">C</span>
+            <span class="brand-text">CINEMA<span class="brand-dot">.</span></span>
+        </a>
+
+        <nav class="site-nav" id="siteNav" aria-label="Primary navigation">
+                <a href="index.html">Home</a>
+                <a href="Movies.html">Movies</a>
+                <a href="About.html">About us</a>
+                <a href="Contact.html">Contact</a>
+                <a href="my-bookings.html" class="active" data-auth="user" hidden>My bookings</a>
+        </nav>
+
+        <div class="header-actions">
+            <span class="auth-guest" data-auth="guest">
+                <a href="login.html" class="btn btn-ghost btn-sm">Log in</a>
+                <a href="register.html" class="btn btn-primary btn-sm">Sign up</a>
+            </span>
+
+            <div class="user-menu" id="userMenu" data-auth="user" hidden>
+                <button type="button" class="avatar-btn" id="userAvatarBtn" aria-haspopup="true" aria-expanded="false" aria-label="Account menu">
+                    <span class="avatar" id="userAvatar" aria-hidden="true">U</span>
+                    <span class="avatar-name" id="userName">User</span>
+                    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div class="user-dropdown" role="menu">
+                    <div class="user-dropdown-head">
+                        <strong id="userMenuName">User</strong>
+                        <span id="userMenuEmail"></span>
+                    </div>
+                    <a href="my-bookings.html" role="menuitem">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v1a2 2 0 0 0 0 4v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1a2 2 0 0 0 0-4z"/><path d="M13 7v10" stroke-dasharray="2 3"/></svg>
+                        My bookings
+                    </a>
+                    <div class="dropdown-form">
+                        <button type="button" id="logoutBtn" role="menuitem">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                            Log out
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="siteNav">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </div>
+</header>
+
+<main id="main">
+    <section class="page-hero">
+        <div class="container">
+            <span class="eyebrow">Your tickets</span>
+            <h1>My <span class="gradient-text">bookings</span></h1>
+            <p>Every confirmed booking saved in this browser, together with the Ticket ID you'll need on arrival. Bookings are stored locally on this device only.</p>
+        </div>
+    </section>
+
+    <div class="container" style="padding-bottom:72px;">
+        <div class="bookings-list" id="bookingsList" aria-live="polite">
+            <div class="card empty-state">
+                <div class="empty-icon" aria-hidden="true">&#127916;</div>
+                <h2>Loading bookings&hellip;</h2>
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer class="site-footer">
+    <div class="footer-inner">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a class="brand" href="index.html" aria-label="Cinema home">
+                    <span class="brand-mark" aria-hidden="true">C</span>
+                    <span class="brand-text">CINEMA<span class="brand-dot">.</span></span>
+                </a>
+                <p>Your ticket to great stories. Discover what's showing, pick your favourite seat and book in seconds &mdash; on any device.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Explore</h4>
+                <a href="index.html">Home</a>
+                <a href="Movies.html">Movies</a>
+                <a href="About.html">About us</a>
+                <a href="Contact.html">Contact</a>
+            </div>
+            <div class="footer-col">
+                <h4>Account</h4>
+                <span data-auth="guest">
+                    <a href="login.html">Log in</a>
+                    <a href="register.html">Create account</a>
+                </span>
+                <span data-auth="user" hidden>
+                    <a href="my-bookings.html">My bookings</a>
+                </span>
+                <a href="Movies.html">Book a ticket</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>&copy; 2026 Cinema. All rights reserved.</span>
+            <span>Developed by Satya Cinema Team</span>
+        </div>
+    </div>
+</footer>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/auth.js"></script>
+<script>
+    (function () {
+      const list = document.getElementById("bookingsList");
+      if (!list) return;
+
+      let user = null;
+      try { user = JSON.parse(sessionStorage.getItem("currentUser") || "null"); } catch { user = null; }
+      if (sessionStorage.getItem("isLoggedIn") !== "true" || !user || !user.email) {
+        window.location.replace("login.html");
+        return;
+      }
+
+      let orders = [];
+      try { orders = JSON.parse(localStorage.getItem("orders") || "[]"); } catch { orders = []; }
+      if (!Array.isArray(orders)) orders = [];
+
+      const email = String(user.email || "").trim().toLowerCase();
+      const mine = orders
+        .filter((order) => order && typeof order === "object" && String(order.email || "").trim().toLowerCase() === email)
+        .sort((a, b) => String(b.createdAt || "").localeCompare(String(a.createdAt || "")));
+
+      function el(tag, className, text) {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined) node.textContent = text;
+        return node;
+      }
+
+      function field(label, value, valueClass) {
+        const wrap = el("div", "field");
+        wrap.appendChild(el("small", "", label));
+        wrap.appendChild(el("span", valueClass || "", value));
+        return wrap;
+      }
+
+      function formatBookedOn(value) {
+        const date = new Date(value);
+        if (!value || isNaN(date.getTime())) return "—";
+        return date.toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
+      }
+
+      list.innerHTML = "";
+
+      if (!mine.length) {
+        const empty = el("div", "card empty-state");
+        const icon = el("div", "empty-icon", "🎟️");
+        icon.setAttribute("aria-hidden", "true");
+        empty.appendChild(icon);
+        empty.appendChild(el("h2", "", "No bookings yet"));
+        empty.appendChild(el("p", "", "Once you complete a payment, your ticket and Ticket ID will appear here."));
+        const link = el("a", "btn btn-primary btn-lg", "Browse movies");
+        link.href = "Movies.html";
+        empty.appendChild(link);
+        list.appendChild(empty);
+        return;
+      }
+
+      const summary = el("p", "muted", mine.length + (mine.length === 1 ? " booking found." : " bookings found."));
+      summary.style.marginBottom = "18px";
+      list.appendChild(summary);
+
+      mine.forEach((order) => {
+        const card = el("article", "card booking-card");
+
+        const top = el("div", "booking-top");
+        const head = el("div", "bookings-head");
+        if (order.poster) {
+          const img = document.createElement("img");
+          img.className = "booking-poster";
+          img.src = String(order.poster);
+          img.alt = String(order.movie || "Movie") + " poster";
+          img.loading = "lazy";
+          head.appendChild(img);
+        }
+        const titleWrap = el("div");
+        titleWrap.appendChild(el("span", "booking-title", String(order.movie || "Movie")));
+        titleWrap.appendChild(el("span", "booking-id", String(order.code || "—")));
+        head.appendChild(titleWrap);
+        top.appendChild(head);
+        top.appendChild(el("span", "status status-confirmed", "Confirmed"));
+        card.appendChild(top);
+
+        const grid = el("div", "booking-grid");
+        const seats = Array.isArray(order.seats) ? order.seats.join(", ") : String(order.seats || "—");
+        grid.appendChild(field("Date", String(order.date || "—")));
+        grid.appendChild(field("Time", String(order.time || "—")));
+        grid.appendChild(field("Theater", String(order.theater || "—")));
+        grid.appendChild(field("Seats", seats));
+        grid.appendChild(field("Amount", "Ks " + Number(order.price || 0).toLocaleString(), "price"));
+        grid.appendChild(field("Payment", String(order.method || "—")));
+        grid.appendChild(field("Booked on", formatBookedOn(order.createdAt)));
+        card.appendChild(grid);
+
+        list.appendChild(card);
+      });
+    })();
+</script>
+</body>
+</html>

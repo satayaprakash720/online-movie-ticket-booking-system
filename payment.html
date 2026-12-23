@@ -1,673 +1,234 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Payment - Cinema Myanmar</title>
-  <style>
-    @import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap");
-
-    /* Reset */
-    *,
-    *::before,
-    *::after {
-      box-sizing: border-box;
-    }
-
-    /* Top Navigation Bar */
-    header {
-      background-color: #0f1624;
-      border-bottom: 1px solid #1e2739;
-      position: sticky;
-      top: 0;
-      z-index: 999;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 2rem;
-      height: 60px;
-      width: 100%;
-      flex: 0 0 auto;
-      user-select: none;
-    }
-
-    .logo {
-      display: flex;
-      align-items: center;
-      font-weight: 700;
-      font-size: 1.5rem;
-      letter-spacing: 1.1px;
-      color: #ffda00;
-      font-family: "Arial Black", Arial, sans-serif;
-      user-select: text;
-    }
-
-    .logo span {
-      color: #02e296;
-      font-weight: 900;
-      margin-left: 0.15rem;
-      letter-spacing: 0;
-      font-family: "Arial Black", Arial, sans-serif;
-      font-size: 1.55rem;
-    }
-
-    nav ul {
-      list-style: none;
-      display: flex;
-      gap: 2rem;
-      align-items: center;
-      margin: 0;
-      padding: 0;
-    }
-
-    nav ul li {
-      font-weight: 600;
-      font-size: 1rem;
-      color: #dde4ee;
-      transition: color 0.25s ease;
-    }
-
-    nav ul li a {
-      color: inherit;
-      display: inline-block;
-      padding: 0.3rem 0.1rem;
-      user-select: text;
-      text-decoration: none;
-    }
-
-    nav ul li a.active,
-    nav ul li a:hover {
-      color: #ffda00;
-    }
-
-    /* Hamburger for small screen */
-    .hamburger {
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      width: 44px;
-      height: 44px;
-      margin-right: -10px;
-      cursor: pointer;
-      border-radius: 8px;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    .hamburger:active {
-      background-color: rgba(255, 255, 255, 0.08);
-    }
-
-    .hamburger div {
-      width: 22px;
-      height: 3px;
-      background-color: #dde4ee;
-      border-radius: 2px;
-      transition: all 0.3s ease;
-    }
-
-    @media (max-width: 900px) {
-      header {
-        padding: 0 1rem;
-      }
-
-      nav ul {
-        display: none;
-        position: fixed;
-        background-color: #0f1624;
-        top: 60px;
-        right: 0;
-        width: min(240px, 82vw);
-        height: calc(100vh - 60px);
-        height: calc(100dvh - 60px);
-        flex-direction: column;
-        align-items: stretch;
-        padding-top: 0.5rem;
-        overflow-y: auto;
-        box-shadow: -4px 0 10px rgb(0 0 0 / 0.8);
-        border-left: 1px solid #1e2739;
-        z-index: 998;
-      }
-
-      nav ul.show {
-        display: flex;
-      }
-
-      nav ul li {
-        padding: 0 1rem;
-      }
-
-      nav ul li a {
-        display: block;
-        padding: 0.7rem 0.5rem;
-      }
-
-      .hamburger {
-        display: flex;
-      }
-
-      .hamburger.active div:nth-child(1) {
-        transform: translateY(6px) rotate(45deg);
-      }
-
-      .hamburger.active div:nth-child(2) {
-        opacity: 0;
-      }
-
-      .hamburger.active div:nth-child(3) {
-        transform: translateY(-6px) rotate(-45deg);
-      }
-    }
-
-    body {
-      margin: 0;
-      padding: 0 0 2.5rem;
-      font-family: "Montserrat", sans-serif;
-      background: linear-gradient(135deg, #0a1f2f, #00111f);
-      color: #e0e6f0;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-start;
-      gap: 1.5rem;
-      overflow-x: hidden;
-    }
-
-    .payment-container {
-      background: #112233;
-      border-radius: 16px;
-      max-width: 600px;
-      width: calc(100% - 2rem);
-      box-shadow: 0 0 30px #02e296aa;
-      overflow: hidden;
-      padding: 2rem 2.5rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-    }
-
-    h1 {
-      font-weight: 700;
-      font-size: 2rem;
-      color: #02e296;
-      text-align: center;
-      text-shadow: 0 0 8px #02e296aa;
-      margin: 0;
-      user-select: none;
-    }
-
-    .summary {
-      background: #0d1a2a;
-      border-radius: 12px;
-      padding: 1.5rem;
-      box-shadow: inset 0 0 15px #02e296bb;
-      font-size: 1rem;
-      line-height: 1.5;
-      color: #c1d9d2;
-    }
-
-    .summary strong {
-      color: #f8cd00;
-    }
-
-    .summary-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 1rem;
-      margin: 0.4rem 0;
-      font-size: 1rem;
-    }
-
-    .summary-item span.label {
-      color: #02e296;
-      font-weight: 600;
-      flex: 0 0 auto;
-    }
-
-    .summary-item span.value {
-      font-weight: 700;
-      flex: 1 1 auto;
-      min-width: 0;
-      text-align: right;
-      overflow-wrap: anywhere;
-      word-break: break-word;
-    }
-
-    input[type="file"] {
-      max-width: 100%;
-    }
-
-    /* Tabs */
-    .tabs {
-      display: flex;
-      /* border-bottom: 2px solid #02e296; */
-      margin-bottom: 1.5rem;
-      user-select: none;
-    }
-
-    .tab {
-      flex: 1;
-      text-align: center;
-      padding: 0.75rem 0;
-      cursor: pointer;
-      /* font-weight: 600; */
-      color: #f8faf9;
-      /* border-bottom: 3px solid transparent; */
-      /* transition: all 0.3s ease; */
-      background-color: #06201a;
-    }
-
-    .tab.active {
-      color: #02e296;
-      /* border-bottom-color: #02e296; */
-      /* font-weight: 700; */
-      text-shadow: 0 0 6px #03ffabbb;
-      /* background-color: #06201a; */
-      background-color: #636b69;
-    }
-
-    .tab:hover:not(.active) {
-      color: #00f0c0;
-    }
-
-    /* Payment method content */
-    .payment-method-content {
-      display: none;
-      text-align: center;
-    }
-
-    .payment-method-content.active {
-      display: block;
-    }
-
-    .qr-code {
-      margin: 1rem auto 1.5rem;
-      width: 180px;
-      height: 180px;
-      background: #0d1a2a;
-      border-radius: 12px;
-      box-shadow: 0 0 15px #02e296bb inset;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-
-    .qr-code img {
-      max-width: 140px;
-      max-height: 140px;
-    }
-
-    label[for="phone"] {
-      display: block;
-      margin-bottom: 0.4rem;
-      font-weight: 600;
-      color: #02e296;
-      text-align: left;
-    }
-
-    input[type="tel"] {
-      width: 100%;
-      padding: 0.6rem 1rem;
-      font-size: 1rem;
-      border-radius: 8px;
-      border: 2px solid #02e296;
-      background: #142233;
-      color: #e0e6f0;
-      box-shadow: inset 0 0 6px #02e296bb;
-      outline: none;
-      transition: border-color 0.3s ease;
-    }
-
-    input[type="tel"]:focus {
-      border-color: #00f0c0;
-      box-shadow: 0 0 10px #00f0c0;
-    }
-
-    .error {
-      color: #ff4c4c;
-      font-weight: 700;
-      margin-top: 0.5rem;
-      text-align: center;
-      text-shadow: 0 0 3px #ff4c4cbb;
-    }
-
-    button.pay-btn {
-      margin-top: 2rem;
-      width: 100%;
-      background: linear-gradient(90deg, #02e296, #00f0c0);
-      border: none;
-      border-radius: 12px;
-      padding: 1rem;
-      font-weight: 700;
-      font-size: 1.2rem;
-      color: #0d111e;
-      cursor: pointer;
-      box-shadow: 0 0 20px #02e296cc;
-      transition: background 0.3s ease, transform 0.2s ease;
-      user-select: none;
-    }
-
-    button.pay-btn:hover {
-      background: linear-gradient(90deg, #00f0c0, #02e296);
-      transform: scale(1.05);
-    }
-
-    button.pay-btn:disabled {
-      background: #0a3a2f;
-      cursor: not-allowed;
-      box-shadow: none;
-      color: #555;
-    }
-
-    /* Modal */
-    .overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      padding: 1rem;
-      background: rgba(0, 0, 0, 0.85);
-      z-index: 1000;
-      justify-content: center;
-      align-items: center;
-    }
-
-    .modal {
-      background: #121b2a;
-      border-radius: 16px;
-      padding: 2rem;
-      max-width: 400px;
-      width: min(400px, 92vw);
-      max-height: calc(100vh - 2rem);
-      max-height: calc(100dvh - 2rem);
-      overflow-y: auto;
-      text-align: center;
-      box-shadow: 0 0 30px #02e296aa;
-      color: #02e296;
-      font-weight: 700;
-      font-size: 1.3rem;
-      overflow-wrap: anywhere;
-      user-select: none;
-    }
-
-    .modal button {
-      margin-top: 1.5rem;
-      background-color: #f8cd00;
-      color: #111;
-      font-weight: 700;
-      font-size: 1rem;
-      padding: 0.6rem 1.5rem;
-      border: none;
-      border-radius: 12px;
-      box-shadow: 0 0 15px #f8cd00aa;
-      cursor: pointer;
-      user-select: none;
-      transition: background-color 0.3s ease;
-    }
-
-    .modal button:hover {
-      background-color: #d4b300;
-    }
-
-    @media (max-width: 520px) {
-      body {
-        gap: 1rem;
-        padding-bottom: 1.75rem;
-      }
-
-      .payment-container {
-        width: calc(100% - 1.5rem);
-        padding: 1.25rem 1.1rem;
-        border-radius: 12px;
-      }
-
-      .summary {
-        padding: 1rem 0.9rem;
-        font-size: 0.92rem;
-        border-radius: 10px;
-      }
-
-      .summary-item {
-        gap: 0.65rem;
-        font-size: 0.92rem;
-      }
-
-      .tab {
-        padding: 0.7rem 0.35rem;
-        font-size: 0.9rem;
-      }
-
-      label,
-      input[type="tel"] {
-        font-size: 16px;
-      }
-
-      button.pay-btn {
-        margin-top: 1.4rem;
-        padding: 0.9rem;
-        font-size: 1rem;
-      }
-
-      .modal {
-        padding: 1.5rem 1.1rem;
-        font-size: 1.1rem;
-      }
-
-      .modal button {
-        margin-top: 1.1rem;
-        width: 100%;
-        padding: 0.7rem 1rem;
-      }
-    }
-
-    @media (max-width: 360px) {
-      .payment-container {
-        width: calc(100% - 1rem);
-        padding: 1rem 0.8rem;
-      }
-
-      .summary {
-        padding: 0.85rem 0.7rem;
-      }
-
-      .summary-item {
-        font-size: 0.86rem;
-        gap: 0.5rem;
-      }
-
-      .tab {
-        font-size: 0.82rem;
-      }
-    }
-
-    @media (hover: none) {
-      button.pay-btn:hover {
-        transform: none;
-      }
-    }
-
-    label {
-      font-weight: 600;
-      margin-top: 0.5rem;
-      display: block;
-    }
-
-    small {
-      display: block;
-      margin-bottom: 0.5rem;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#070912">
+    <title>Payment — Cinema</title>
+    <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/pages.css">
+    <link rel="stylesheet" href="assets/css/booking.css">
+    <link rel="stylesheet" href="assets/css/site.css">
 </head>
-
 <body>
-  <header>
-    <div class="logo" aria-label="Cinema logo, brand name">Cinema</div>
-    <nav aria-label="Primary navigation">
-      <ul id="nav-list">
-        <li>
-          <a href="index.html" aria-current="page">Home</a>
-        </li>
-        <li><a href="Movies.html">Movies</a></li>
-        <!-- <li><a href="#">Promotions</a></li> -->
-        <li><a href="About.html">About Us</a></li>
-        <li><a href="Contact.html">Contact</a></li>
-        <li><a href="register.html">Sign up</a></li>
-      </ul>
-    </nav>
-    <div class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false" role="button" tabindex="0">
-      <div></div>
-      <div></div>
-      <div></div>
-    </div>
-  </header>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header" id="siteHeader">
+    <div class="header-inner">
+        <a class="brand" href="index.html" aria-label="Cinema home">
+            <span class="brand-mark" aria-hidden="true">C</span>
+            <span class="brand-text">CINEMA<span class="brand-dot">.</span></span>
+        </a>
 
-  <div class="payment-container" role="main" aria-label="Payment page">
-    <!-- <h1>Complete Your Payment</h1> -->
-    <section class="summary" aria-labelledby="summary-title">
-      <h2 id="summary-title" style="
-            position: absolute;
-            left: -9999px;
-            height: 1px;
-            overflow: hidden;
-          ">
-        Booking Summary
-      </h2>
-      <div class="summary-item">
-        <span class="label">Movie:</span>
-        <span class="value" id="summary-movie">-</span>
-      </div>
-      <div class="summary-item">
-        <span class="label">Date:</span>
-        <span class="value" id="summary-date">-</span>
-      </div>
-      <div class="summary-item">
-        <span class="label">Time:</span>
-        <span class="value" id="summary-time">-</span>
-      </div>
-      <div class="summary-item">
-        <span class="label">Theater:</span>
-        <span class="value" id="summary-theater">-</span>
-      </div>
-      <div class="summary-item">
-        <span class="label">Seats:</span>
-        <span class="value" id="summary-seats">-</span>
-      </div>
-      <div class="summary-item">
-        <span class="label">Total Price:</span>
-        <span class="value">Ks <span id="summary-price">0</span></span>
-      </div>
-    </section>
+        <nav class="site-nav" id="siteNav" aria-label="Primary navigation">
+                <a href="index.html">Home</a>
+                <a href="Movies.html" class="active">Movies</a>
+                <a href="About.html">About us</a>
+                <a href="Contact.html">Contact</a>
+                <a href="my-bookings.html" data-auth="user" hidden>My bookings</a>
+        </nav>
 
-    <nav class="tabs" role="tablist" aria-label="Select payment method">
-      <button class="tab active" role="tab" aria-selected="true" aria-controls="kpay-panel" id="kpay-tab" tabindex="0">
-        KPay
-      </button>
-      <button class="tab" role="tab" aria-selected="false" aria-controls="wave-panel" id="wave-tab" tabindex="-1">
-        Wave Pay
-      </button>
-    </nav>
+        <div class="header-actions">
+            <span class="auth-guest" data-auth="guest">
+                <a href="login.html" class="btn btn-ghost btn-sm">Log in</a>
+                <a href="register.html" class="btn btn-primary btn-sm">Sign up</a>
+            </span>
 
-    <form id="payment-form" novalidate>
-      <section id="kpay-panel" class="payment-method-content active" role="tabpanel" aria-labelledby="kpay-tab">
-        <div class="qr-code" aria-label="KPay QR code">
-          <img src="poster/kpay.png" alt="KPay QR code placeholder" />
+            <div class="user-menu" id="userMenu" data-auth="user" hidden>
+                <button type="button" class="avatar-btn" id="userAvatarBtn" aria-haspopup="true" aria-expanded="false" aria-label="Account menu">
+                    <span class="avatar" id="userAvatar" aria-hidden="true">U</span>
+                    <span class="avatar-name" id="userName">User</span>
+                    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div class="user-dropdown" role="menu">
+                    <div class="user-dropdown-head">
+                        <strong id="userMenuName">User</strong>
+                        <span id="userMenuEmail"></span>
+                    </div>
+                    <a href="my-bookings.html" role="menuitem">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v1a2 2 0 0 0 0 4v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1a2 2 0 0 0 0-4z"/><path d="M13 7v10" stroke-dasharray="2 3"/></svg>
+                        My bookings
+                    </a>
+                    <div class="dropdown-form">
+                        <button type="button" id="logoutBtn" role="menuitem">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                            Log out
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="siteNav">
+                <span></span><span></span><span></span>
+            </button>
         </div>
-        <!-- 
-        <label for="phone-kpay">Transaction No.</label>
-
-        <input type="tel" id="phone-kpay" name="phone-kpay" placeholder="09xxxxxxxxx" pattern="09[0-9]{7,9}" required
-          aria-describedby="phone-kpay-help" />
-
-        <small id="phone-kpay-help" style="color: #02e296; font-size: 0.9rem">Enter your Myanmar phone number starting
-          with 09</small> -->
-
-        <label for="phone-kpay">Transaction No.</label>
-
-        <input type="tel" id="phone-kpay" name="phone-kpay" placeholder="Enter Transaction No." pattern="[0-9]{6,12}"
-          required aria-describedby="phone-kpay-help" />
-        <small id="phone-kpay-help" style="color: #02e296; font-size: 0.9rem">
-          Enter a valid transaction number (6–12 digits)
-        </small>
-
-
-        <!-- Transaction Picture -->
-        <label for="txn-pic">Transaction Picture</label>
-        <input type="file" id="txn-pic" name="txn-pic" accept="image/*" required aria-describedby="txn-pic-help" />
-        <small id="txn-pic-help" style="color: #02e296; font-size: 0.9rem">
-          Upload a screenshot/photo of the transaction (JPG/PNG)
-        </small>
-        <div class="error" id="error-kpay" aria-live="assertive"></div>
-      </section>
-
-      <section id="wave-panel" class="payment-method-content" role="tabpanel" aria-labelledby="wave-tab" hidden>
-        <div class="qr-code" aria-label="Wave Pay QR code">
-          <img src="poster/wave.png" alt="Wave Pay QR code placeholder" />
-        </div>
-        <label for="phone-wave">Transaction No.</label>
-        <input type="tel" id="phone-wave" name="phone-wave" placeholder="Enter Transaction No." pattern="[0-9]{6,12}"
-          required aria-describedby="phone-wave-help" />
-        <small id="phone-wave-help" style="color: #02e296; font-size: 0.9rem">
-          Enter a valid transaction number (6–12 digits)
-        </small>
-        <!-- Transaction Picture -->
-        <label for="txn-pic-wave">Transaction Picture</label>
-        <input type="file" id="txn-pic-wave" name="txn-pic-wave" accept="image/*" required
-          aria-describedby="txn-pic-wave-help" />
-        <small id="txn-pic-wave-help" style="color: #02e296; font-size: 0.9rem">
-          Upload a screenshot/photo of the transaction (JPG/PNG)
-        </small>
-        <div class="error" id="error-wave" aria-live="assertive"></div>
-      </section>
-
-      <button type="submit" class="pay-btn" aria-label="Pay now">
-        Pay Now
-      </button>
-      <button type="button" id="cancel-btn" class="pay-btn" style="background: #ff4c4c; margin-top: 1rem"
-        aria-label="Cancel payment">
-        Cancel
-      </button>
-    </form>
-  </div>
-
-  <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title"
-    aria-describedby="modal-desc">
-    <div class="modal">
-      <div id="modal-title"> Payment Successful! Thank you for your payment.
-      </div>
-      <div id="modal-desc" style="
-            margin-top: 1rem;
-            font-weight: 400;
-            font-size: 1rem;
-            color: #e0e6f0;
-          ">
-        Please wait — we will send your confirmation message shortly.
-      </div>
-      <button id="close-modal" aria-label="Back to home">
-        Back to Home
-      </button>
     </div>
-  </div>
-  <script>
-    (function () {
-      /* ---------- Mobile navigation ---------- */
-      const hamburger = document.getElementById("hamburger");
-      const navList = document.getElementById("nav-list");
-      hamburger?.addEventListener("click", () => {
-        const expanded = hamburger.getAttribute("aria-expanded") === "true";
-        hamburger.setAttribute("aria-expanded", String(!expanded));
-        hamburger.classList.toggle("active");
-        navList.classList.toggle("show");
-      });
-      hamburger?.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          hamburger.click();
-        }
-      });
+</header>
 
+<main id="main" class="container page-pad">
+    <div class="pay-wrap">
+        <div class="pay-head">
+            <span class="eyebrow">Secure checkout</span>
+            <h1>Complete your <span class="gradient-text">payment</span></h1>
+            <p class="muted">Scan the QR code with your preferred wallet, enter the transaction number and upload your payment screenshot to confirm your seats.</p>
+        </div>
+
+        <div class="pay-grid">
+            <section class="card pay-summary" aria-label="Booking summary">
+                <div class="profile-pill">
+                    <span class="avatar" id="profileAvatar" aria-hidden="true">U</span>
+                    <div>
+                        <strong id="profileName">User</strong>
+                        <span class="muted" id="profileEmail"></span>
+                    </div>
+                </div>
+
+                <div class="summary-list">
+                    <div class="summary-row">
+                        <span class="label">Movie</span>
+                        <span class="value" id="summary-movie">-</span>
+                    </div>
+                    <div class="summary-row">
+                        <span class="label">Show date</span>
+                        <span class="value" id="summary-date">-</span>
+                    </div>
+                    <div class="summary-row">
+                        <span class="label">Show time</span>
+                        <span class="value" id="summary-time">-</span>
+                    </div>
+                    <div class="summary-row">
+                        <span class="label">Theater</span>
+                        <span class="value" id="summary-theater">-</span>
+                    </div>
+                    <div class="summary-row">
+                        <span class="label">Selected seats</span>
+                        <span class="value" id="summary-seats">-</span>
+                    </div>
+                    <div class="summary-row total-row">
+                        <span class="label">Total amount</span>
+                        <span class="value">MMK <span id="summary-price">0</span></span>
+                    </div>
+                </div>
+                <p class="hint">Seat prices are recalculated from your selection. Your seats are reserved only after payment is confirmed.</p>
+            </section>
+
+            <section class="card pay-card" aria-label="Payment method">
+                <div class="pay-tabs" role="tablist" aria-label="Payment methods">
+                    <button type="button" class="pay-tab tab active" role="tab" aria-selected="true" aria-controls="kpay-panel" id="kpay-tab" tabindex="0">KPay</button>
+                    <button type="button" class="pay-tab tab" role="tab" aria-selected="false" aria-controls="wave-panel" id="wave-tab" tabindex="-1">Wave Pay</button>
+                    <button type="button" class="pay-tab tab" role="tab" aria-selected="false" aria-controls="cb-panel" id="cb-tab" tabindex="-1">CB Pay</button>
+                </div>
+
+                <form id="payment-form" novalidate>
+                <section id="kpay-panel" class="payment-method payment-method-content active" role="tabpanel" aria-labelledby="kpay-tab">
+                    <div class="qr-box">
+                        <img src="poster/kpay.png" alt="KPay QR code">
+                    </div>
+                    <div class="form-group">
+                        <label for="phone-kpay">KPay transaction No.</label>
+                        <input type="tel" id="phone-kpay" name="phone-kpay" placeholder="Enter transaction No." pattern="[0-9]{6,12}" inputmode="numeric" autocomplete="off" required aria-describedby="phone-kpay-help">
+                        <span class="form-hint" id="phone-kpay-help">Enter a valid transaction number (6&ndash;12 digits).</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="txn-pic">Transaction picture</label>
+                        <input type="file" id="txn-pic" name="txn-pic" accept="image/*" required aria-describedby="txn-pic-help">
+                        <span class="form-hint" id="txn-pic-help">Upload a screenshot or photo of the transaction (JPG/PNG).</span>
+                    </div>
+                    <div class="error" id="error-kpay" role="alert" aria-live="assertive"></div>
+                </section>
+                <section id="wave-panel" class="payment-method payment-method-content" role="tabpanel" aria-labelledby="wave-tab" hidden>
+                    <div class="qr-box">
+                        <img src="poster/wave.png" alt="Wave Pay QR code">
+                    </div>
+                    <div class="form-group">
+                        <label for="phone-wave">Wave Pay transaction No.</label>
+                        <input type="tel" id="phone-wave" name="phone-wave" placeholder="Enter transaction No." pattern="[0-9]{6,12}" inputmode="numeric" autocomplete="off" required aria-describedby="phone-wave-help">
+                        <span class="form-hint" id="phone-wave-help">Enter a valid transaction number (6&ndash;12 digits).</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="txn-pic-wave">Transaction picture</label>
+                        <input type="file" id="txn-pic-wave" name="txn-pic-wave" accept="image/*" required aria-describedby="txn-pic-wave-help">
+                        <span class="form-hint" id="txn-pic-wave-help">Upload a screenshot or photo of the transaction (JPG/PNG).</span>
+                    </div>
+                    <div class="error" id="error-wave" role="alert" aria-live="assertive"></div>
+                </section>
+                <section id="cb-panel" class="payment-method payment-method-content" role="tabpanel" aria-labelledby="cb-tab" hidden>
+                    <div class="qr-box">
+                        <img src="poster/cb.png" alt="CB Pay QR code">
+                    </div>
+                    <div class="form-group">
+                        <label for="phone-cb">CB Pay transaction No.</label>
+                        <input type="tel" id="phone-cb" name="phone-cb" placeholder="Enter transaction No." pattern="[0-9]{6,12}" inputmode="numeric" autocomplete="off" required aria-describedby="phone-cb-help">
+                        <span class="form-hint" id="phone-cb-help">Enter a valid transaction number (6&ndash;12 digits).</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="txn-pic-cb">Transaction picture</label>
+                        <input type="file" id="txn-pic-cb" name="txn-pic-cb" accept="image/*" required aria-describedby="txn-pic-cb-help">
+                        <span class="form-hint" id="txn-pic-cb-help">Upload a screenshot or photo of the transaction (JPG/PNG).</span>
+                    </div>
+                    <div class="error" id="error-cb" role="alert" aria-live="assertive"></div>
+                </section>
+
+                    <div class="pay-actions">
+                        <button type="submit" class="pay-btn" aria-label="Pay now">Pay Now</button>
+                        <button type="button" id="cancel-btn" class="cancel-btn" aria-label="Cancel payment">Cancel booking</button>
+                    </div>
+                </form>
+            </section>
+        </div>
+    </div>
+
+    <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-desc">
+        <div class="pay-modal">
+            <div id="modal-title">Payment Successful! Thank you for your payment.</div>
+            <div id="modal-desc">Please wait &mdash; we will send your confirmation message shortly.</div>
+            <button type="button" id="close-modal" aria-label="Back to home">Back to Home</button>
+        </div>
+    </div>
+</main>
+
+<footer class="site-footer">
+    <div class="footer-inner">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a class="brand" href="index.html" aria-label="Cinema home">
+                    <span class="brand-mark" aria-hidden="true">C</span>
+                    <span class="brand-text">CINEMA<span class="brand-dot">.</span></span>
+                </a>
+                <p>Your ticket to great stories. Discover what's showing, pick your favourite seat and book in seconds &mdash; on any device.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Explore</h4>
+                <a href="index.html">Home</a>
+                <a href="Movies.html">Movies</a>
+                <a href="About.html">About us</a>
+                <a href="Contact.html">Contact</a>
+            </div>
+            <div class="footer-col">
+                <h4>Account</h4>
+                <span data-auth="guest">
+                    <a href="login.html">Log in</a>
+                    <a href="register.html">Create account</a>
+                </span>
+                <span data-auth="user" hidden>
+                    <a href="my-bookings.html">My bookings</a>
+                </span>
+                <a href="Movies.html">Book a ticket</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>&copy; 2026 Cinema. All rights reserved.</span>
+            <span>Developed by Satya Cinema Team</span>
+        </div>
+    </div>
+</footer>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/auth.js"></script>
+<script>
+(function () {
       /* ---------- Seat pricing (must match book.html) ---------- */
       const seatPrices = { normal: 3000, standard: 4000, premium: 5000, couple: 15000 };
 
@@ -865,12 +426,15 @@
         }
         if (!code) code = `OID-${Date.now().toString(36).slice(-6).toUpperCase()}`;
 
+        const activeTabId = document.querySelector(".tab.active")?.id;
+        const paymentMethod = activeTabId === "wave-tab" ? "Wave Pay" : activeTabId === "cb-tab" ? "CB Pay" : "KPay";
+
         const order = {
           code,
           email: userEmail,
           ...fields,
           createdAt: new Date().toISOString(),
-          method: document.querySelector(".tab.active")?.id === "wave-tab" ? "Wave Pay" : "KPay",
+          method: paymentMethod,
         };
 
         booked[showKey] = [...new Set([...taken, ...fields.seats])];
@@ -915,7 +479,6 @@
         if (event.persisted && paid) goHome();
       });
     })();
-  </script>
+</script>
 </body>
-
 </html>

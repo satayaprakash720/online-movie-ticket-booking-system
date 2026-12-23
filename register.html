@@ -1,286 +1,228 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Register - Cinema Myanmar</title>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet" />
-  <style>
-    /* Reset */
-    *,
-    *::before,
-    *::after {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      padding: 0;
-      font-family: "Montserrat", sans-serif;
-      /* background: linear-gradient(135deg, #0a1f2f, #00111f); */
-      background-image: url('poster/main.jpg');
-      background-size: cover;
-      background-position: center;
-      color: #e0e6f0;
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 2rem;
-      box-sizing: border-box;
-    }
-
-    .register-container {
-      background: #112233;
-      border-radius: 16px;
-      max-width: 400px;
-      width: 100%;
-      box-shadow: 0 0 30px #02e296aa;
-      padding: 2.5rem 2rem;
-      display: flex;
-      flex-direction: column;
-      gap: 1.5rem;
-    }
-
-    h1 {
-      font-weight: 700;
-      font-size: 2rem;
-      color: #02e296;
-      text-align: center;
-      text-shadow: 0 0 8px #02e296aa;
-      margin: 0 0 1rem 0;
-      user-select: none;
-    }
-
-    label {
-      display: block;
-      margin-bottom: 0.4rem;
-      font-weight: 600;
-      color: #02e296;
-    }
-
-    input[type="text"],
-    input[type="email"],
-    input[type="password"] {
-      width: 100%;
-      padding: 0.6rem 1rem;
-      font-size: 1rem;
-      border-radius: 8px;
-      border: 2px solid #02e296;
-      background: #142233;
-      color: #e0e6f0;
-      box-shadow: inset 0 0 6px #02e296bb;
-      outline: none;
-      transition: border-color 0.3s ease;
-    }
-
-    input[type="text"]:focus,
-    input[type="email"]:focus,
-    input[type="password"]:focus {
-      border-color: #00f0c0;
-      box-shadow: 0 0 10px #00f0c0;
-    }
-
-    .error {
-      color: #ff4c4c;
-      font-weight: 700;
-      margin-top: 0.5rem;
-      text-align: center;
-      text-shadow: 0 0 3px #ff4c4cbb;
-    }
-
-    button.register-btn {
-      margin-top: 1rem;
-      width: 100%;
-      background: linear-gradient(90deg, #02e296, #00f0c0);
-      border: none;
-      border-radius: 12px;
-      padding: 1rem;
-      font-weight: 700;
-      font-size: 1.2rem;
-      color: #0d111e;
-      cursor: pointer;
-      box-shadow: 0 0 20px #02e296cc;
-      transition: background 0.3s ease, transform 0.2s ease;
-      user-select: none;
-    }
-
-    button.register-btn:hover {
-      background: linear-gradient(90deg, #00f0c0, #02e296);
-      transform: scale(1.05);
-    }
-
-    button.register-btn:disabled {
-      background: #0a3a2f;
-      cursor: not-allowed;
-      box-shadow: none;
-      color: #555;
-    }
-
-    .login-link {
-      text-align: center;
-      margin-top: 1rem;
-      font-size: 0.9rem;
-      color: #a0d9c8;
-    }
-
-    .login-link a {
-      color: #02e296;
-      font-weight: 600;
-      text-decoration: none;
-    }
-
-    .login-link a:hover {
-      text-decoration: underline;
-      color: #00f0c0;
-    }
-
-    @media (max-width: 480px) {
-      body {
-        padding: 1rem;
-      }
-
-      h1 {
-        font-size: 1.55rem;
-        margin-bottom: 0.5rem;
-      }
-
-      .register-container {
-        padding: 1.6rem 1.25rem;
-        gap: 0.9rem;
-      }
-
-      label {
-        margin-bottom: 0.25rem;
-      }
-
-      input[type="text"],
-      input[type="email"],
-      input[type="password"] {
-        padding: 0.55rem 0.85rem;
-        font-size: 16px;
-      }
-
-      .error {
-        margin-top: 0.25rem;
-      }
-
-      button.register-btn {
-        margin-top: 0.5rem;
-        font-size: 1rem;
-        padding: 0.9rem;
-      }
-    }
-
-    @media (max-width: 360px) {
-      body {
-        padding: 0.6rem;
-      }
-
-      h1 {
-        font-size: 1.3rem;
-      }
-
-      .register-container {
-        padding: 1.25rem 1rem;
-        gap: 0.75rem;
-        border-radius: 12px;
-      }
-
-      .login-link {
-        margin-top: 0.5rem;
-      }
-    }
-
-    @media (max-height: 720px) {
-      body {
-        align-items: flex-start;
-      }
-    }
-
-    @media (hover: none) {
-      button.register-btn:hover {
-        transform: none;
-      }
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#070912">
+    <title>Create account — Cinema</title>
+    <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/pages.css">
+    <link rel="stylesheet" href="assets/css/booking.css">
+    <link rel="stylesheet" href="assets/css/site.css">
 </head>
-
 <body>
-  <main class="register-container" role="main" aria-label="Registration form">
-    <h1>Create an Account</h1>
-    <form id="register-form" novalidate>
-      <label for="fullname">Full Name</label>
-      <input type="text" id="fullname" name="fullname" placeholder="Your full name" required
-        aria-describedby="fullname-error" autocomplete="name" />
-      <div class="error" id="fullname-error" aria-live="assertive"></div>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header" id="siteHeader">
+    <div class="header-inner">
+        <a class="brand" href="index.html" aria-label="Cinema home">
+            <span class="brand-mark" aria-hidden="true">C</span>
+            <span class="brand-text">CINEMA<span class="brand-dot">.</span></span>
+        </a>
 
-      <label for="email">Email Address</label>
-      <input type="email" id="email" name="email" placeholder="you@example.com" required aria-describedby="email-error"
-        autocomplete="email" />
-      <div class="error" id="email-error" aria-live="assertive"></div>
+        <nav class="site-nav" id="siteNav" aria-label="Primary navigation">
+                <a href="index.html">Home</a>
+                <a href="Movies.html">Movies</a>
+                <a href="About.html">About us</a>
+                <a href="Contact.html">Contact</a>
+                <a href="my-bookings.html" data-auth="user" hidden>My bookings</a>
+        </nav>
 
-      <label for="password">Password</label>
-      <input type="password" id="password" name="password" placeholder="Enter your password" required minlength="6"
-        aria-describedby="password-error" autocomplete="new-password" />
-      <div class="error" id="password-error" aria-live="assertive"></div>
+        <div class="header-actions">
+            <span class="auth-guest" data-auth="guest">
+                <a href="login.html" class="btn btn-ghost btn-sm">Log in</a>
+                <a href="register.html" class="btn btn-primary btn-sm">Sign up</a>
+            </span>
 
-      <label for="confirm-password">Confirm Password</label>
-      <input type="password" id="confirm-password" name="confirm-password" placeholder="Re-enter your password" required
-        minlength="6" aria-describedby="confirm-password-error" autocomplete="new-password" />
-      <div class="error" id="confirm-password-error" aria-live="assertive"></div>
+            <div class="user-menu" id="userMenu" data-auth="user" hidden>
+                <button type="button" class="avatar-btn" id="userAvatarBtn" aria-haspopup="true" aria-expanded="false" aria-label="Account menu">
+                    <span class="avatar" id="userAvatar" aria-hidden="true">U</span>
+                    <span class="avatar-name" id="userName">User</span>
+                    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div class="user-dropdown" role="menu">
+                    <div class="user-dropdown-head">
+                        <strong id="userMenuName">User</strong>
+                        <span id="userMenuEmail"></span>
+                    </div>
+                    <a href="my-bookings.html" role="menuitem">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v1a2 2 0 0 0 0 4v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1a2 2 0 0 0 0-4z"/><path d="M13 7v10" stroke-dasharray="2 3"/></svg>
+                        My bookings
+                    </a>
+                    <div class="dropdown-form">
+                        <button type="button" id="logoutBtn" role="menuitem">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                            Log out
+                        </button>
+                    </div>
+                </div>
+            </div>
 
-      <button type="submit" class="register-btn" aria-label="Register">
-        Register
-      </button>
-    </form>
-    <div class="login-link">
-      Already have an account?
-      <a href="login.html">Log in here</a>
+            <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="siteNav">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
     </div>
-  </main>
+</header>
 
- <script>
-  const registerForm = document.getElementById("register-form");
-  registerForm.addEventListener("submit", (event) => {
-    event.preventDefault();
-    const name = document.getElementById("fullname").value.trim();
-    const email = document.getElementById("email").value.trim().toLowerCase();
-    const password = document.getElementById("password").value;
-    const confirmPassword = document.getElementById("confirm-password").value;
-    if (!name || !email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return alert("Enter your name and a valid email address.");
-    if (password.length < 6) return alert("Password must be at least 6 characters.");
-    if (password !== confirmPassword) return alert("Passwords do not match.");
-    let users;
-    try { users = JSON.parse(localStorage.getItem("users") || "[]"); } catch { users = []; }
-    if (!Array.isArray(users)) users = [];
-    if (users.some((user) => user.email?.toLowerCase() === email)) return alert("This email is already registered. Please log in.");
-    const user = { name, email, password };
-    users.push(user);
-    localStorage.setItem("users", JSON.stringify(users));
-    sessionStorage.setItem("isLoggedIn", "true");
-    sessionStorage.setItem("currentUser", JSON.stringify({ name, email }));
+<main id="main">
+    <div class="auth-wrap">
+        <section class="auth-visual" aria-hidden="true">
+            <div class="auth-visual-bg" style="background-image:url('poster/main2.jpeg')"></div>
+            <div class="auth-visual-content">
+                <span class="hero-badge"><span class="pulse-dot"></span> Join Cinema</span>
+                <h2>Movie nights<br><span class="gradient-text">start here.</span></h2>
+                <p>Create a free account to reserve seats, pay with your favourite wallet and keep every booking and Ticket ID in one place.</p>
+                <ul class="auth-points">
+                    <li>Pick your exact seat from a live seat map</li>
+                    <li>Pay quickly with KPay, Wave Pay or CB Pay</li>
+                    <li>Find every Ticket ID on your My bookings page</li>
+                </ul>
+            </div>
+        </section>
 
-    const pendingRedirect = sessionStorage.getItem("pendingRedirect");
-    if (pendingRedirect && /^payment\.html(\?|$)/.test(pendingRedirect)) {
+        <section class="auth-card card">
+            <span class="eyebrow">Get started</span>
+            <h1>Create your account</h1>
+            <p class="auth-sub">It only takes a minute &mdash; and it's free.</p>
+
+            <form id="register-form" class="auth-form" novalidate>
+                <div class="form-group">
+                    <label for="fullname">Full name</label>
+                    <input type="text" id="fullname" name="fullname" placeholder="Your full name" required aria-describedby="fullname-error" autocomplete="name" maxlength="120">
+                    <div class="form-error" id="fullname-error" role="alert" aria-live="assertive"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email address</label>
+                    <input type="email" id="email" name="email" placeholder="you@example.com" required aria-describedby="email-error" autocomplete="email" maxlength="190">
+                    <div class="form-error" id="email-error" role="alert" aria-live="assertive"></div>
+                </div>
+
+                <div class="form-grid-2">
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <div class="pw-wrap">
+                            <input type="password" id="password" name="password" placeholder="At least 6 characters" required minlength="6" aria-describedby="password-error" autocomplete="new-password">
+                            <button type="button" class="pw-toggle" data-toggle-password="#password" aria-label="Show password">Show</button>
+                        </div>
+                        <div class="form-error" id="password-error" role="alert" aria-live="assertive"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="confirm-password">Confirm password</label>
+                        <div class="pw-wrap">
+                            <input type="password" id="confirm-password" name="confirm-password" placeholder="Re-enter your password" required minlength="6" aria-describedby="confirm-password-error" autocomplete="new-password">
+                            <button type="button" class="pw-toggle" data-toggle-password="#confirm-password" aria-label="Show password">Show</button>
+                        </div>
+                        <div class="form-error" id="confirm-password-error" role="alert" aria-live="assertive"></div>
+                    </div>
+                </div>
+                <span class="form-hint" id="pwMatchHint" aria-live="polite" style="margin: -8px 0 16px;">Use at least 6 characters.</span>
+
+                <button type="submit" class="btn btn-primary btn-lg btn-block">Create account <span aria-hidden="true">&rarr;</span></button>
+            </form>
+
+            <div class="auth-alt">
+                Already have an account? <a href="login.html">Sign in here</a>
+            </div>
+        </section>
+    </div>
+</main>
+
+<footer class="site-footer">
+    <div class="footer-inner">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a class="brand" href="index.html" aria-label="Cinema home">
+                    <span class="brand-mark" aria-hidden="true">C</span>
+                    <span class="brand-text">CINEMA<span class="brand-dot">.</span></span>
+                </a>
+                <p>Your ticket to great stories. Discover what's showing, pick your favourite seat and book in seconds &mdash; on any device.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Explore</h4>
+                <a href="index.html">Home</a>
+                <a href="Movies.html">Movies</a>
+                <a href="About.html">About us</a>
+                <a href="Contact.html">Contact</a>
+            </div>
+            <div class="footer-col">
+                <h4>Account</h4>
+                <span data-auth="guest">
+                    <a href="login.html">Log in</a>
+                    <a href="register.html">Create account</a>
+                </span>
+                <span data-auth="user" hidden>
+                    <a href="my-bookings.html">My bookings</a>
+                </span>
+                <a href="Movies.html">Book a ticket</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>&copy; 2026 Cinema. All rights reserved.</span>
+            <span>Developed by Satya Cinema Team</span>
+        </div>
+    </div>
+</footer>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/auth.js"></script>
+<script>
+    const registerForm = document.getElementById("register-form");
+    registerForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const name = document.getElementById("fullname").value.trim();
+      const email = document.getElementById("email").value.trim().toLowerCase();
+      const password = document.getElementById("password").value;
+      const confirmPassword = document.getElementById("confirm-password").value;
+      if (!name || !email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return alert("Enter your name and a valid email address.");
+      if (password.length < 6) return alert("Password must be at least 6 characters.");
+      if (password !== confirmPassword) return alert("Passwords do not match.");
+      let users;
+      try { users = JSON.parse(localStorage.getItem("users") || "[]"); } catch { users = []; }
+      if (!Array.isArray(users)) users = [];
+      if (users.some((user) => user.email?.toLowerCase() === email)) return alert("This email is already registered. Please log in.");
+      const user = { name, email, password };
+      users.push(user);
+      localStorage.setItem("users", JSON.stringify(users));
+      sessionStorage.setItem("isLoggedIn", "true");
+      sessionStorage.setItem("currentUser", JSON.stringify({ name, email }));
+
+      const pendingRedirect = sessionStorage.getItem("pendingRedirect");
+      if (pendingRedirect && /^payment\.html(\?|$)/.test(pendingRedirect)) {
+        sessionStorage.removeItem("pendingRedirect");
+        window.location.href = pendingRedirect;
+        return;
+      }
       sessionStorage.removeItem("pendingRedirect");
-      window.location.href = pendingRedirect;
-      return;
+
+      const pending = sessionStorage.getItem("pendingBooking");
+      sessionStorage.removeItem("pendingBooking");
+      try {
+        if (pending) { window.location.href = `book.html?${new URLSearchParams(JSON.parse(pending))}`; return; }
+      } catch { /* Continue to the home page if the saved intent is invalid. */ }
+      window.location.href = "index.html";
+    });
+
+    // Live password match hint
+    const pwInput = document.getElementById("password");
+    const confirmInput = document.getElementById("confirm-password");
+    const pwHint = document.getElementById("pwMatchHint");
+    function updatePwHint() {
+      if (!pwHint) return;
+      if (!confirmInput.value) {
+        pwHint.textContent = "Use at least 6 characters.";
+        pwHint.style.color = "";
+        return;
+      }
+      const match = pwInput.value === confirmInput.value;
+      pwHint.textContent = match ? "Passwords match." : "Passwords do not match yet.";
+      pwHint.style.color = match ? "var(--mint)" : "var(--rose)";
     }
-    sessionStorage.removeItem("pendingRedirect");
-
-    const pending = sessionStorage.getItem("pendingBooking");
-    sessionStorage.removeItem("pendingBooking");
-    try {
-      if (pending) { window.location.href = `book.html?${new URLSearchParams(JSON.parse(pending))}`; return; }
-    } catch { /* Continue to the home page if the saved intent is invalid. */ }
-    window.location.href = "index.html";
-  });
+    pwInput.addEventListener("input", updatePwHint);
+    confirmInput.addEventListener("input", updatePwHint);
 </script>
-
-
-
 </body>
-
 </html>

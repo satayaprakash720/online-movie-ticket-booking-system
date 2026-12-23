@@ -1,1349 +1,348 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Cinema - Experience the Magic of Movies</title>
-  <style>
-    @media print {
-
-      body,
-      header,
-      nav,
-      main,
-      footer,
-      .movie-card,
-      .hero,
-      .ticket-section {
-        background-color: white !important;
-        color: black !important;
-        box-shadow: none !important;
-        -webkit-print-color-adjust: exact;
-        /* For WebKit browsers to print background colors */
-        print-color-adjust: exact;
-        /* Standard property */
-      }
-
-      /* Remove background images for printing */
-      .slide {
-        background-image: none !important;
-      }
-
-      /* Links: show URLs in print */
-      a::after {
-        content: " (" attr(href) ")";
-        font-size: 0.85em;
-        color: #000;
-      }
-    }
-
-    /* Top Navigation Bar */
-    header {
-      background-color: #0f1624;
-      border-bottom: 1px solid #1e2739;
-      position: sticky;
-      top: 0;
-      z-index: 999;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 2rem;
-      height: 60px;
-      user-select: none;
-    }
-
-    .logo {
-      display: flex;
-      align-items: center;
-      font-weight: 700;
-      font-size: 1.5rem;
-      letter-spacing: 1.1px;
-      color: #ffda00;
-      font-family: "Arial Black", Arial, sans-serif;
-      user-select: text;
-    }
-
-    .logo span {
-      color: #02e296;
-      font-weight: 900;
-      margin-left: 0.15rem;
-      letter-spacing: 0;
-      font-family: "Arial Black", Arial, sans-serif;
-      font-size: 1.55rem;
-    }
-
-    nav ul {
-      list-style: none;
-      display: flex;
-      gap: 2rem;
-      align-items: center;
-      margin: 0;
-      padding: 0;
-    }
-
-    nav ul li {
-      font-weight: 600;
-      font-size: 1rem;
-      color: #dde4ee;
-      transition: color 0.25s ease;
-    }
-
-    nav ul li a {
-      color: inherit;
-      display: inline-block;
-      padding: 0.3rem 0.1rem;
-      user-select: text;
-      text-decoration: none;
-    }
-
-    nav ul li a.active,
-    nav ul li a:hover {
-      color: #ffda00;
-    }
-
-    /* Hamburger for small screen */
-    .hamburger {
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      width: 44px;
-      height: 44px;
-      margin-right: -10px;
-      cursor: pointer;
-      border-radius: 8px;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    .hamburger:active {
-      background-color: rgba(255, 255, 255, 0.08);
-    }
-
-    .hamburger div {
-      width: 22px;
-      height: 3px;
-      background-color: #dde4ee;
-      border-radius: 2px;
-      transition: all 0.3s ease;
-    }
-
-    /* Responsive menu open animation */
-    .hamburger.active div:nth-child(1) {
-      transform: translateY(6px) rotate(45deg);
-    }
-
-    .hamburger.active div:nth-child(2) {
-      opacity: 0;
-    }
-
-    .hamburger.active div:nth-child(3) {
-      transform: translateY(-6px) rotate(-45deg);
-    }
-
-    @media (max-width: 900px) {
-      nav ul {
-        display: none;
-        position: fixed;
-        background-color: #0f1624;
-        top: 60px;
-        right: 0;
-        width: min(240px, 82vw);
-        height: calc(100vh - 60px);
-        height: calc(100dvh - 60px);
-        flex-direction: column;
-        align-items: flex-start;
-        padding-top: 0.5rem;
-        overflow-y: auto;
-        box-shadow: -4px 0 10px rgb(0 0 0 / 0.8);
-        border-left: 1px solid #1e2739;
-        z-index: 998;
-      }
-
-      nav ul.show {
-        display: flex;
-      }
-
-      nav ul li {
-        padding: 0.15rem 1rem;
-        width: 100%;
-      }
-
-      nav ul li a {
-        display: block;
-        padding: 0.65rem 0.5rem;
-      }
-
-      .hamburger {
-        display: flex;
-      }
-    }
-
-
-
-    header {
-      background-color: #0d111e;
-      /* padding: 0.75rem 2rem; */
-      border-bottom: 1px solid #21262d;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .logo-text {
-      font-weight: 700;
-      font-size: 1.7rem;
-      color: #00f0c0;
-    }
-
-    .btn {
-      display: inline-block;
-      padding: 0.4rem 1rem;
-      border: none;
-      border-radius: 4px;
-      font-weight: 600;
-      font-size: 0.9rem;
-      cursor: pointer;
-      transition: background-color 0.3s ease;
-    }
-
-    .btn-book {
-      background-color: #f8cd00;
-      color: #111;
-    }
-
-    .btn-book:hover {
-      background-color: #dbc200;
-    }
-
-    .btn-details {
-      background-color: transparent;
-      color: #f8cd00;
-      border: 1.5px solid #f8cd00;
-      margin-left: 0;
-    }
-
-    .btn-details:hover {
-      background-color: #f8cd00;
-      color: #111;
-    }
-
-    footer {
-      background-color: #091218;
-      padding: 1rem 2rem;
-      font-size: 0.85rem;
-      color: #6a7880;
-      display: flex;
-      justify-content: space-between;
-      border-top: 1px solid #23303f;
-      margin-top: 3rem;
-    }
-
-    /* ///////////
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    
-    */
-    /* Reset & base */
-    *,
-    *::before,
-    *::after {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      font-family: "Arial Black", Arial, sans-serif;
-      background-color: rgb(104, 119, 97);
-      color: #dde4ee;
-      line-height: 1.4;
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-      user-select: none;
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
-
-    a {
-      text-decoration: none;
-      color: inherit;
-    }
-
-    a:hover,
-    button:hover {
-      cursor: pointer;
-    }
-
-    /* Top Navigation Bar */
-    header {
-      background-color: #0f1624;
-      border-bottom: 1px solid #1e2739;
-      position: sticky;
-      top: 0;
-      z-index: 999;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 2rem;
-      height: 60px;
-      user-select: none;
-    }
-
-    .logo {
-      display: flex;
-      align-items: center;
-      font-weight: 700;
-      font-size: 1.5rem;
-      letter-spacing: 1.1px;
-      color: #ffda00;
-      font-family: "Arial Black", Arial, sans-serif;
-      user-select: text;
-    }
-
-    .logo span {
-      color: #02e296;
-      font-weight: 900;
-      margin-left: 0.15rem;
-      letter-spacing: 0;
-      font-family: "Arial Black", Arial, sans-serif;
-      font-size: 1.55rem;
-    }
-
-    nav ul {
-      list-style: none;
-      display: flex;
-      gap: 2rem;
-      align-items: center;
-      margin: 0;
-      padding: 0;
-    }
-
-    nav ul li {
-      font-weight: 600;
-      font-size: 1rem;
-      color: #dde4ee;
-      transition: color 0.25s ease;
-    }
-
-    nav ul li a {
-      color: inherit;
-      display: inline-block;
-      padding: 0.3rem 0.1rem;
-      user-select: text;
-    }
-
-    nav ul li a.active,
-    nav ul li a:hover {
-      color: #ffda00;
-    }
-
-    /* Hamburger for small screen */
-    .hamburger {
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      width: 44px;
-      height: 44px;
-      margin-right: -10px;
-      cursor: pointer;
-      border-radius: 8px;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    .hamburger:active {
-      background-color: rgba(255, 255, 255, 0.08);
-    }
-
-    .hamburger div {
-      width: 22px;
-      height: 3px;
-      background-color: #dde4ee;
-      border-radius: 2px;
-      transition: all 0.3s ease;
-    }
-
-    /* Responsive menu open animation */
-    .hamburger.active div:nth-child(1) {
-      transform: translateY(6px) rotate(45deg);
-    }
-
-    .hamburger.active div:nth-child(2) {
-      opacity: 0;
-    }
-
-    .hamburger.active div:nth-child(3) {
-      transform: translateY(-6px) rotate(-45deg);
-    }
-
-    @media (max-width: 900px) {
-      nav ul {
-        display: none;
-        position: fixed;
-        background-color: #0f1624;
-        top: 60px;
-        right: 0;
-        width: min(240px, 82vw);
-        height: calc(100vh - 60px);
-        height: calc(100dvh - 60px);
-        flex-direction: column;
-        align-items: flex-start;
-        padding-top: 0.5rem;
-        overflow-y: auto;
-        box-shadow: -4px 0 10px rgb(0 0 0 / 0.8);
-        border-left: 1px solid #1e2739;
-        z-index: 998;
-      }
-
-      nav ul.show {
-        display: flex;
-      }
-
-      nav ul li {
-        padding: 0.15rem 1rem;
-        width: 100%;
-      }
-
-      nav ul li a {
-        display: block;
-        padding: 0.65rem 0.5rem;
-      }
-
-      .hamburger {
-        display: flex;
-      }
-    }
-
-    /* Hero Slider Section */
-    .hero {
-      position: relative;
-      background-color: #0f1624;
-      width: 100%;
-      aspect-ratio: 16 / 7;
-      overflow: hidden;
-      user-select: none;
-    }
-
-    /* .hero-overlay {
-        position: absolute;
-        inset: 0;
-        background: radial-gradient(
-            ellipse at center,
-            rgba(255 216 0 / 0.65) 0%,
-            transparent 70%
-          ),
-          linear-gradient(180deg, rgba(15, 22, 36, 0.9) 10%, transparent 60%);
-        mix-blend-mode: screen;
-        pointer-events: none;
-        z-index: 5;
-      } */
-    .hero-slider {
-      position: relative;
-      height: 100%;
-    }
-
-    .slide {
-      position: absolute;
-      width: 100%;
-      height: 100%;
-      top: 0;
-      left: 0;
-      background-position: center center;
-      background-size: cover;
-      background-repeat: no-repeat;
-      filter: brightness(0.7) saturate(1.2);
-      opacity: 0;
-      transition: opacity 1s ease-in-out;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      user-select: none;
-    }
-
-    .slide.active {
-      opacity: 1;
-      position: relative;
-      z-index: 2;
-    }
-
-    .slide::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(ellipse at center,
-          rgba(0, 0, 0, 0.3) 0%,
-          #0f1624 80%);
-      z-index: 1;
-    }
-
-    .hero-content {
-      position: absolute;
-      inset: 0;
-      z-index: 3;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 0 1rem;
-      pointer-events: none;
-    }
-
-    .hero-title {
-      font-family: "Arial Black", Arial, sans-serif;
-      font-weight: 900;
-      font-size: clamp(2rem, 6vw, 5rem);
-      line-height: 1.1;
-      color: #ffda00;
-      text-shadow: 4px 4px 0 #b28500, 8px 8px 12px rgba(0, 0, 0, 0.9);
-      margin: 0 0 0.4rem;
-      letter-spacing: 0.02em;
-      user-select: text;
-      pointer-events: auto;
-    }
-
-    .hero-subtitle {
-      font-weight: 600;
-      font-size: clamp(0.72rem, 1.8vw, 1.2rem);
-      color: #dde4eecc;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      user-select: text;
-      margin: 0;
-      pointer-events: auto;
-    }
-
-    .slider-arrows {
-      position: absolute;
-      top: 50%;
-      width: 100%;
-      display: flex;
-      justify-content: space-between;
-      transform: translateY(-50%);
-      z-index: 10;
-      padding: 0 1rem;
-    }
-
-    .arrow-btn {
-      background: rgba(0, 0, 0, 0.35);
-      border: none;
-      color: #ffda00;
-      font-size: 1.8rem;
-      border-radius: 50%;
-      width: 38px;
-      height: 38px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: background-color 0.25s ease;
-      user-select: none;
-    }
-
-    .arrow-btn:hover {
-      background: rgba(255, 218, 0, 0.85);
-      color: #0f1624;
-      cursor: pointer;
-    }
-
-    /* Find Ticket Section */
-    .ticket-section {
-      background-color: #121c2d;
-      max-width: 1024px;
-      margin: 2rem auto 3rem;
-      padding: 1.75rem 1.8rem;
-      border-radius: 12px;
-      box-shadow: 0 0 30px #229bff22;
-      user-select: none;
-    }
-
-    .ticket-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 1rem;
-      user-select: text;
-    }
-
-    .ticket-header h2 {
-      margin: 0;
-      font-weight: 800;
-      font-size: 1.3rem;
-      letter-spacing: 0.05em;
-      color: #dde4ee;
-    }
-
-    .ticket-guide {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      background-color: #16c79c;
-      color: #0f1624;
-      font-weight: 600;
-      font-size: 0.85rem;
-      padding: 0.38rem 0.7rem;
-      border-radius: 6px;
-      box-shadow: 0 2px 8px #13ab87cc;
-      text-decoration: none;
-      user-select: none;
-      transition: background-color 0.25s;
-    }
-
-    .ticket-guide:hover {
-      background-color: #11a578;
-      color: #e4e4e4;
-    }
-
-    .ticket-guide svg {
-      width: 18px;
-      height: 18px;
-      fill: currentColor;
-    }
-
-    .ticket-filters {
-      display: flex;
-      gap: 1rem;
-      flex-wrap: wrap;
-    }
-
-    .ticket-select {
-      flex: 1 1 30%;
-      position: relative;
-      color: #ffda00;
-      font-weight: 600;
-      font-size: 0.95rem;
-      border-radius: 8px;
-      background-color: #1a273d;
-      user-select: none;
-      overflow: hidden;
-    }
-
-    .ticket-select select {
-      -webkit-appearance: none;
-      -moz-appearance: none;
-      appearance: none;
-      width: 100%;
-      padding: 11px 10px 11px 38px;
-      background: transparent;
-      border: none;
-      color: #ffda00;
-      font-weight: 600;
-      font-size: 0.95rem;
-      cursor: pointer;
-      user-select: text;
-    }
-
-    .ticket-select select:focus {
-      outline: none;
-      color: #16c79c;
-    }
-
-    /* Icons inside selects */
-    .icon-location,
-    .icon-date,
-    .icon-movie {
-      position: absolute;
-      top: 50%;
-      left: 12px;
-      transform: translateY(-50%);
-      pointer-events: none;
-      fill: #ffda00;
-      width: 18px;
-      height: 18px;
-      user-select: none;
-    }
-
-
-
-    /* Movies Section */
-    main {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 0 1.4rem 3rem;
-    }
-
-    .movies-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1.6rem 1.3rem;
-      user-select: none;
-    }
-
-    .section-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      color: #16c79c;
-      font-weight: 700;
-      font-size: 1.1rem;
-      border-left: 3.5px solid #16c79c;
-      padding-left: 0.7rem;
-      user-select: text;
-      margin-bottom: 1rem;
-    }
-
-    .view-more {
-      color: #16c79c;
-      font-weight: 600;
-      font-size: 0.88rem;
-      letter-spacing: 0.04em;
-      display: flex;
-      align-items: center;
-      gap: 0.12rem;
-      user-select: none;
-    }
-
-    .view-more:hover {
-      text-decoration: underline;
-      cursor: pointer;
-    }
-
-    .view-more svg {
-      width: 14px;
-      height: 14px;
-      stroke: currentColor;
-      stroke-width: 3;
-      stroke-linejoin: round;
-      stroke-linecap: round;
-      fill: none;
-      user-select: none;
-    }
-
-    /* Movie Grid */
-    .movie-card {
-      background-color: #101c2d;
-      border-radius: 12px;
-      padding: 0.8rem;
-      display: flex;
-      flex-direction: column;
-      height: 100%;
-      min-width: 0;
-      overflow: hidden;
-      user-select: none;
-      transition: box-shadow 0.3s;
-      box-shadow: 0 0 5px #000000cc;
-    }
-
-    .movie-card:hover {
-      box-shadow: 0 0 7px #16c79ccc;
-      cursor: pointer;
-    }
-
-    .movie-card > img {
-      display: block;
-      width: 100%;
-      height: auto;
-      aspect-ratio: 2 / 3;
-      object-fit: cover;
-      object-position: center;
-      border-radius: 9px;
-      margin-bottom: 0.84rem;
-      background-color: #000812;
-      box-shadow: 0 0 10px rgba(22, 199, 156, 0.15);
-      user-select: none;
-      pointer-events: none;
-    }
-
-    .movie-info {
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-      padding: 0.15rem 0.1rem 0.1rem;
-    }
-
-    .movie-title {
-      font-size: 0.95rem;
-      font-weight: 700;
-      margin-bottom: 0.5rem;
-      line-height: 1.2em;
-      color: #dde4eecc;
-      min-height: 2.6em;
-      /* accommodate two lines for some titles */
-      user-select: text;
-      overflow-wrap: anywhere;
-      word-break: break-word;
-    }
-
-    .movie-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.25rem 0.75rem;
-      margin-bottom: 0.9rem;
-      font-size: 0.88rem;
-      color: #cbd5e1cc;
-      overflow-wrap: anywhere;
-    }
-
-    .movie-actions {
-      margin-top: auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-    }
-
-    .movie-actions .btn {
-      flex: 1 1 45%;
-      min-width: 0;
-      padding: 0.5rem 0.6rem;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      white-space: nowrap;
-    }
-
-    .btn-book {
-      background-color: #ffda00;
-      color: #0f1624;
-      border: none;
-      border-radius: 6px;
-      padding: 6px 12px;
-      font-weight: 700;
-      font-size: 0.9rem;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      box-shadow: 3px 3px 8px #b28b00cc;
-      transition: filter 0.25s ease;
-      user-select: none;
-    }
-
-    .btn-book:hover {
-      filter: brightness(1.15);
-      cursor: pointer;
-    }
-
-    .btn-book svg {
-      width: 20px;
-      height: 20px;
-      fill: #0f1624;
-    }
-
-    .rating {
-      color: #dde4eecc;
-      font-size: 0.85rem;
-      font-weight: 600;
-      display: flex;
-      align-items: center;
-      gap: 3px;
-      user-select: text;
-    }
-
-    .rating svg {
-      width: 16px;
-      height: 16px;
-      fill: #ffda00;
-      filter: drop-shadow(0 0 1px rgb(255 218 0 / 0.6));
-      user-select: none;
-    }
-
-    /* Footer */
-    footer {
-      background-color: #0f1624;
-      border-top: 1px solid #1e2739;
-      padding: 1rem 2rem;
-      color: #8494b4cc;
-      font-size: 0.8rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      user-select: text;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-
-    footer div {
-      user-select: text;
-    }
-
-    /* ---- Responsive polish ---- */
-    @media (max-width: 900px) {
-      header {
-        padding: 0 1rem;
-      }
-    }
-
-    @media (max-width: 740px) {
-      .movies-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    @media (max-width: 600px) {
-      .hero {
-        aspect-ratio: auto;
-        height: clamp(210px, 56vw, 420px);
-      }
-
-      .hero-title {
-        text-shadow: 2px 2px 0 #b28500, 5px 5px 9px rgba(0, 0, 0, 0.9);
-      }
-
-      .arrow-btn {
-        width: 34px;
-        height: 34px;
-        font-size: 1.4rem;
-      }
-
-      .ticket-section {
-        margin: 1.25rem 1rem 2rem;
-        padding: 1.25rem 1rem;
-      }
-
-      .ticket-header {
-        flex-wrap: wrap;
-        gap: 0.6rem;
-      }
-
-      .ticket-header h2 {
-        font-size: 1.1rem;
-      }
-
-      .ticket-select {
-        flex: 1 1 100%;
-      }
-
-      .ticket-select select {
-        font-size: 16px;
-        padding: 12px 10px 12px 38px;
-      }
-
-      main {
-        padding: 0 1rem 2rem;
-        margin-bottom: 0;
-      }
-
-      .section-header {
-        font-size: 1.05rem;
-      }
-
-      .movies-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 0.7rem 0.8rem;
-      }
-
-      .movie-card {
-        padding: 0.55rem;
-        border-radius: 10px;
-      }
-
-      .movie-card > img {
-        height: auto;
-        aspect-ratio: 2 / 3;
-        border-radius: 7px;
-        margin-bottom: 0.6rem;
-      }
-
-      .movie-info {
-        padding: 0.55rem 0.15rem 0.15rem;
-      }
-
-      .movie-title {
-        font-size: 0.82rem;
-        min-height: 2.5em;
-        margin-bottom: 0.3rem;
-      }
-
-      .movie-meta {
-        font-size: 0.72rem;
-        justify-content: flex-start;
-        margin-bottom: 0.55rem;
-      }
-
-      .movie-actions {
-        gap: 0.35rem;
-      }
-
-      .movie-actions .btn {
-        flex: 1 1 100%;
-        padding: 0.48rem 0.4rem;
-        font-size: 0.8rem;
-      }
-
-      .btn-book {
-        box-shadow: none;
-      }
-
-      .btn-book svg {
-        width: 15px;
-        height: 15px;
-      }
-
-      footer {
-        justify-content: center;
-        text-align: center;
-        padding: 1rem;
-        margin-top: 2rem;
-        gap: 0.35rem;
-      }
-    }
-
-    @media (max-width: 360px) {
-      .movies-grid {
-        gap: 0.55rem;
-      }
-
-      .movie-card {
-        padding: 0.45rem;
-      }
-
-      .movie-title {
-        font-size: 0.76rem;
-      }
-
-      .movie-actions .btn {
-        font-size: 0.74rem;
-        padding: 0.42rem 0.3rem;
-      }
-    }
-
-    @media (hover: none) {
-      .movie-card:hover {
-        box-shadow: 0 0 5px #000000cc;
-      }
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#070912">
+    <title>Cinema — Experience the Magic of Movies</title>
+    <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/pages.css">
+    <link rel="stylesheet" href="assets/css/booking.css">
+    <link rel="stylesheet" href="assets/css/site.css">
 </head>
-
 <body>
-  <header>
-    <div class="logo" aria-label="Cinema logo, brand name">Cinema</div>
-    <nav aria-label="Primary navigation">
-      <ul id="nav-list">
-        <li>
-          <a href="index.html" class="active" aria-current="page">Home</a>
-        </li>
-        <li><a href="Movies.html">Movies</a></li>
-        <!-- <li><a href="#">Promotions</a></li> -->
-        <li><a href="About.html">About Us</a></li>
-        <li><a href="Contact.html">Contact</a></li>
-        <li><a href="register.html">Sign up</a></li>
-      </ul>
-    </nav>
-    <div class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false" role="button" tabindex="0">
-      <div></div>
-      <div></div>
-      <div></div>
-    </div>
-  </header>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header" id="siteHeader">
+    <div class="header-inner">
+        <a class="brand" href="index.html" aria-label="Cinema home">
+            <span class="brand-mark" aria-hidden="true">C</span>
+            <span class="brand-text">CINEMA<span class="brand-dot">.</span></span>
+        </a>
 
-  <section class="hero" role="banner" aria-label="Featured movie promotions slideshow">
-    <div class="hero-overlay"></div>
-    <div class="hero-slider" id="hero-slider" aria-live="polite" aria-atomic="true">
-      <!-- Slide backgrounds will be via JS to maintain clarity -->
-      <div class="slide active" aria-hidden="false" style="background-image: url('poster/main1.jpeg')"></div>
-      <div class="slide" aria-hidden="true" style="background-image: url('poster/main2.jpeg')"></div>
-      <div class="slide" aria-hidden="true" style="background-image: url('poster/main.jpg')"></div>
-    </div>
-    <div class="hero-content" aria-label="Cinema Logo Text">
-      <h1 class="hero-title" tabindex="0" aria-label="Cinema brand name">
-        Cinema
-      </h1>
-      <p class="hero-subtitle" tabindex="0" aria-label="Experience the magic of movies tag line">
-        Experience the magic of movies
-      </p>
-    </div>
-    <div class="slider-arrows">
-      <button aria-label="Previous slide" class="arrow-btn" id="prev-slide">
-        ❮
-      </button>
-      <button aria-label="Next slide" class="arrow-btn" id="next-slide">
-        ❯
-      </button>
-    </div>
-  </section>
+        <nav class="site-nav" id="siteNav" aria-label="Primary navigation">
+                <a href="index.html" class="active">Home</a>
+                <a href="Movies.html">Movies</a>
+                <a href="About.html">About us</a>
+                <a href="Contact.html">Contact</a>
+                <a href="my-bookings.html" data-auth="user" hidden>My bookings</a>
+        </nav>
 
-  <!-- <section class="ticket-section" aria-labelledby="ticket-heading" role="region">
-    <div class="ticket-header">
-      <h2 id="ticket-heading">FIND TICKET NOW</h2>
-      <a href="#" class="ticket-guide" role="link" aria-label="Open ticket booking guide">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-          <path d="M10 17l5-5-5-5v10z" />
-        </svg>
-        Ticket Booking Guide
-      </a>
-    </div>
-    <form id="ticket-form" aria-label="Ticket search form">
-      <div class="ticket-filters">
-        <label class="ticket-select" for="location-select" aria-label="Select Location">
-          <svg class="icon-location" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <path
-              d="M12 2C8.134 2 5 5.134 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.866-3.134-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5S10.62 6.5 12 6.5s2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
-          </svg>
-          <select id="location-select" name="location" aria-required="true">
-            <option value="" selected disabled>Location</option>
-            <option value="Yangon">Yangon</option>
-            <option value="Mandalay">Mandalay</option>
-            <option value="Naypyidaw">Naypyidaw</option>
-            <option value="Bagan">Bagan</option>
-          </select>
-        </label>
-        <label class="ticket-select" for="date-select" aria-label="Select Date">
-          <svg class="icon-date" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <path d="M7 11h5v5H7z" />
-            <path
-              d="M17 4h-1V2h-2v2H10V2H8v2H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 14H7V9h10z" />
-          </svg>
-          <select id="date-select" name="date" aria-required="true">
-            <option value="" selected disabled>Date</option>
-            <option value="2024-06-01">June 1, 2024</option>
-            <option value="2024-06-02">June 2, 2024</option>
-            <option value="2024-06-03">June 3, 2024</option>
-            <option value="2024-06-04">June 4, 2024</option>
-          </select>
-        </label>
-        <label class="ticket-select" for="movie-select" aria-label="Select Movie">
-          <svg class="icon-movie" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-            <path d="M18 4l2 4v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8l2-4h12zM9 14l4-3-4-3v6z" />
-          </svg>
-          <select id="movie-select" name="movie" aria-required="true">
-            <option value="" selected disabled>Movie</option>
-            <option value="Ancestral Home">Ancestral Home</option>
-            <option value="Demon Slayer: Kimetsu no Yaiba Infinity Castle">
-              Demon Slayer: Kimetsu no Yaiba Infinity Castle
-            </option>
-            <option value="Coolie">Coolie</option>
-            <option value="Haunted Mountains: The Yellow Taboo">
-              Haunted Mountains: The Yellow Taboo
-            </option>
-            <option value="Weapons">Weapons</option>
-            <option value="အကောက်တော်သား">အကောက်တော်သား</option>
-          </select>
-        </label>
-        <button type="submit" class="search-btn" aria-label="Search tickets">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path
-              d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0016 9.5 6.5 6.5 0 109.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zM9.5 14C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z" />
-          </svg>
-        </button>
-      </div>
-    </form>
-  </section> -->
+        <div class="header-actions">
+            <span class="auth-guest" data-auth="guest">
+                <a href="login.html" class="btn btn-ghost btn-sm">Log in</a>
+                <a href="register.html" class="btn btn-primary btn-sm">Sign up</a>
+            </span>
 
-  <main aria-label="Movie listings and bookings">
-    <div class="section-header">
-      <h3>Movies</h3>
-      <a href="Movies.html" class="view-more" tabindex="0" aria-label="View more movies">View More
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path d="M10 17l5-5-5-5" />
-        </svg></a>
-    </div>
+            <div class="user-menu" id="userMenu" data-auth="user" hidden>
+                <button type="button" class="avatar-btn" id="userAvatarBtn" aria-haspopup="true" aria-expanded="false" aria-label="Account menu">
+                    <span class="avatar" id="userAvatar" aria-hidden="true">U</span>
+                    <span class="avatar-name" id="userName">User</span>
+                    <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div class="user-dropdown" role="menu">
+                    <div class="user-dropdown-head">
+                        <strong id="userMenuName">User</strong>
+                        <span id="userMenuEmail"></span>
+                    </div>
+                    <a href="my-bookings.html" role="menuitem">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v1a2 2 0 0 0 0 4v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1a2 2 0 0 0 0-4z"/><path d="M13 7v10" stroke-dasharray="2 3"/></svg>
+                        My bookings
+                    </a>
+                    <div class="dropdown-form">
+                        <button type="button" id="logoutBtn" role="menuitem">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                            Log out
+                        </button>
+                    </div>
+                </div>
+            </div>
 
-    <div class="movies-grid">
-      <!-- Movie 1 -->
-      <div class="movie-card">
-        <img src="poster/1.png" alt="Ancestral Home" />
-        <div class="movie-info">
-          <div class="movie-title">Ancestral Home</div>
-          <div class="movie-meta">
-            <span>Horror, Comedy</span>
-            <!-- <span>7/10</span> -->
-          </div>
-          <div class="movie-actions">
-            <button type="button" class="btn btn-book" data-movie="Ancestral Home" data-poster="poster/1.png">
-              Book
+            <button type="button" class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="siteNav">
+                <span></span><span></span><span></span>
             </button>
-            <a href="movie1.html" class="btn btn-details">Details</a>
-          </div>
         </div>
-      </div>
-
-      <!-- Movie 2 -->
-      <div class="movie-card">
-        <img src="poster/2.jpg" alt="Movie 2" />
-        <div class="movie-info">
-          <div class="movie-title">Demon Slayer</div>
-          <div class="movie-meta">
-            <span>Anime,Action</span>
-            <!-- <span>9/10</span> -->
-          </div>
-          <div class="movie-actions">
-            <button type="button" class="btn btn-book" data-movie="Demon Slayer" data-poster="poster/2.jpg">
-              Book
-            </button>
-            <a href="movie2.html" class="btn btn-details">Details</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Movie 3 -->
-      <!-- <div class="movie-card">
-  <img src="poster/3.jpeg" alt="Movie 3"/>
-  <div class="movie-info">
-    <div class="movie-title">
-ပွဲ</div>
-    <div class="movie-meta">
-      <span>Drama</span>
-      <span>9/10</span>
     </div>
-    <button class="btn btn-book" data-link="book3.html">Book</button>
-    <a href="movie3.html" class="btn btn-details">Details</a>
-  </div>
-</div> -->
+</header>
 
-      <!-- Movie 4 -->
-      <div class="movie-card">
-        <img src="poster/4.webp" alt="Ancestral Home" />
-        <div class="movie-info">
-          <div class="movie-title">Coolie</div>
-          <div class="movie-meta">
-            <span>Action</span>
-            <!-- <span>6/10</span> -->
-          </div>
-          <div class="movie-actions">
-            <button type="button" class="btn btn-book" data-movie="Coolie" data-poster="poster/4.webp">
-              Book
-            </button>
-            <a href="movie4.html" class="btn btn-details">Details</a>
-          </div>
+<main id="main">
+    <section class="hero" data-hero aria-label="Featured">
+        <div class="hero-slider" aria-hidden="true">
+            <div class="hero-slide active" style="background-image:url('poster/main1.jpeg')"></div>
+            <div class="hero-slide" style="background-image:url('poster/main.jpg')"></div>
+            <div class="hero-slide" style="background-image:url('poster/main2.jpeg')"></div>
         </div>
-      </div>
+        <div class="hero-overlay" aria-hidden="true"></div>
 
-      <!-- Movie 5 -->
-      <div class="movie-card">
-        <img src="poster/5.webp" alt="Ancestral Home" />
-        <div class="movie-info">
-          <div class="movie-title">Haunted Mountains</div>
-          <div class="movie-meta">
-            <span>Horror</span>
-            <!-- <span>6/10</span> -->
-          </div>
-          <div class="movie-actions">
-            <button type="button" class="btn btn-book" data-movie="Haunted Mountains" data-poster="poster/5.webp">
-              Book
-            </button>
-            <a href="movie5.html" class="btn btn-details">Details</a>
-          </div>
+        <div class="hero-inner">
+            <span class="hero-badge"><span class="pulse-dot"></span> Now showing in cinemas</span>
+            <h1 class="hero-title">Big screen.<br><span class="gradient-text">Bigger moments.</span></h1>
+            <p class="hero-sub">Discover the latest blockbusters, pick your perfect seat and book your tickets in seconds &mdash; all in one place.</p>
+            <div class="hero-actions">
+                <a href="Movies.html" class="btn btn-primary btn-lg">Browse movies <span aria-hidden="true">&rarr;</span></a>
+                <a href="#now-showing" class="btn btn-secondary btn-lg">See what's on</a>
+            </div>
+            <div class="hero-meta">
+                <div><strong>8</strong><span>Movies playing</span></div>
+                <div><strong>3</strong><span>Cinema halls</span></div>
+                <div><strong>24/7</strong><span>Online booking</span></div>
+            </div>
         </div>
-      </div>
 
-      <!-- Movie 6-->
-      <!-- <div class="movie-card">
-  <img src="poster/6.jpeg" alt="Ancestral Home"/>
-  <div class="movie-info">
-    <div class="movie-title">
-ညမင်္ဂလာ</div>
-    <div class="movie-meta">
-      <span>Horror, Comedy</span>
-      <span>7/10</span>
+        <div class="slider-arrows">
+            <button type="button" class="arrow-btn" data-hero-prev aria-label="Previous slide">&#8249;</button>
+            <button type="button" class="arrow-btn" data-hero-next aria-label="Next slide">&#8250;</button>
+        </div>
+        <div class="hero-dots" data-hero-dots></div>
+    </section>
+
+    <section class="section" id="now-showing">
+        <div class="container">
+            <div class="section-head">
+                <div>
+                    <span class="eyebrow">Featured</span>
+                    <h2 class="section-title">Top rated right now</h2>
+                    <p class="section-sub">Hand-picked films our audience loves &mdash; from horror and comedy to action and anime.</p>
+                </div>
+                <a href="Movies.html" class="link-more">View all movies &rarr;</a>
+            </div>
+
+            <div class="movie-grid">
+<article class="movie-card reveal" onclick="location.href='movie1.html'"
+         data-title="ancestral home"
+         data-genre="Horror, Comedy"
+         data-rating="7">
+    <a class="movie-poster" href="movie1.html" tabindex="-1" aria-hidden="true">
+        <img src="poster/1.png" alt="Ancestral Home" loading="lazy">
+        <span class="movie-rating-badge">&#9733; 7.0</span>
+    </a>
+    <div class="movie-card-body">
+        <h3 class="movie-title">Ancestral Home</h3>
+        <p class="movie-meta">Horror, Comedy &middot; 7.0/10</p>
+        <div class="movie-actions">
+            <button type="button" class="btn btn-primary btn-sm btn-book" data-movie="Ancestral Home" data-poster="poster/1.png" onclick="event.stopPropagation();">Book ticket</button>
+            <a href="movie1.html" class="link-details" onclick="event.stopPropagation();">Details</a>
+        </div>
     </div>
-    <button class="btn btn-book" data-link="book1.html">Book</button>
-    <a href="movie6.html" class="btn btn-details">Details</a>
-  </div>
-</div> -->
+</article>
 
-      <!-- Movie 7-->
-      <div class="movie-card">
-        <img src="poster/7.jpg" alt="Ancestral Home" />
-        <div class="movie-info">
-          <div class="movie-title">Weapons</div>
-          <div class="movie-meta">
-            <span> Psychological Horror</span>
-            <!-- <span>6/10</span> -->
-          </div>
-          <div class="movie-actions">
-            <button type="button" class="btn btn-book" data-movie="Weapons" data-poster="poster/7.jpg">
-              Book
-            </button>
-            <a href="movie7.html" class="btn btn-details">Details</a>
-          </div>
+<article class="movie-card reveal" onclick="location.href='movie2.html'"
+         data-title="demon slayer: kimetsu no yaiba infinity castle"
+         data-genre="Anime, Action"
+         data-rating="9">
+    <a class="movie-poster" href="movie2.html" tabindex="-1" aria-hidden="true">
+        <img src="poster/2.jpg" alt="Demon Slayer: Kimetsu no Yaiba Infinity Castle" loading="lazy">
+        <span class="movie-rating-badge">&#9733; 9.0</span>
+    </a>
+    <div class="movie-card-body">
+        <h3 class="movie-title">Demon Slayer: Kimetsu no Yaiba Infinity Castle</h3>
+        <p class="movie-meta">Anime, Action &middot; 9.0/10</p>
+        <div class="movie-actions">
+            <button type="button" class="btn btn-primary btn-sm btn-book" data-movie="Demon Slayer: Kimetsu no Yaiba Infinity Castle" data-poster="poster/2.jpg" onclick="event.stopPropagation();">Book ticket</button>
+            <a href="movie2.html" class="link-details" onclick="event.stopPropagation();">Details</a>
         </div>
-      </div>
-
-      <!-- Movie 8-->
-      <div class="movie-card">
-        <img src="poster/8.jpg" alt="Ancestral Home" />
-        <div class="movie-info">
-          <div class="movie-title">အထာတော့ထား</div>
-          <div class="movie-meta">
-            <span>Horror, Comedy</span>
-            <!-- <span>7/10</span> -->
-          </div>
-          <div class="movie-actions">
-            <button type="button" class="btn btn-book" data-movie="အထာတော့ထား" data-poster="poster/8.jpg">
-              Book
-            </button>
-            <a href="movie8.html" class="btn btn-details">Details</a>
-          </div>
-        </div>
-      </div>
-
-      <!-- Add movie3 → movie8 here following same structure -->
     </div>
-  </main>
+</article>
 
-  <footer>
-    <div>© 2025 Cinema. All rights reserved.</div>
-    <div>Developed By : Cinema Team</div>
-  </footer>
+<article class="movie-card reveal" onclick="location.href='movie3.html'"
+         data-title="ပွဲ"
+         data-genre="Comedy"
+         data-rating="6">
+    <a class="movie-poster" href="movie3.html" tabindex="-1" aria-hidden="true">
+        <img src="poster/3.jpeg" alt="ပွဲ" loading="lazy">
+        <span class="movie-rating-badge">&#9733; 6.0</span>
+    </a>
+    <div class="movie-card-body">
+        <h3 class="movie-title">ပွဲ</h3>
+        <p class="movie-meta">Comedy &middot; 6.0/10</p>
+        <div class="movie-actions">
+            <button type="button" class="btn btn-primary btn-sm btn-book" data-movie="ပွဲ" data-poster="poster/3.jpeg" onclick="event.stopPropagation();">Book ticket</button>
+            <a href="movie3.html" class="link-details" onclick="event.stopPropagation();">Details</a>
+        </div>
+    </div>
+</article>
 
-  <script>
-    // Responsive nav toggle
-    const hamburger = document.getElementById("hamburger");
-    const navList = document.getElementById("nav-list");
-    hamburger.addEventListener("click", () => {
-      const expanded = hamburger.getAttribute("aria-expanded") === "true";
-      hamburger.setAttribute("aria-expanded", String(!expanded));
-      hamburger.classList.toggle("active");
-      navList.classList.toggle("show");
-    });
-    hamburger.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") {
-        e.preventDefault();
-        hamburger.click();
-      }
-    });
+<article class="movie-card reveal" onclick="location.href='movie4.html'"
+         data-title="coolie"
+         data-genre="Action"
+         data-rating="6">
+    <a class="movie-poster" href="movie4.html" tabindex="-1" aria-hidden="true">
+        <img src="poster/4.webp" alt="Coolie" loading="lazy">
+        <span class="movie-rating-badge">&#9733; 6.0</span>
+    </a>
+    <div class="movie-card-body">
+        <h3 class="movie-title">Coolie</h3>
+        <p class="movie-meta">Action &middot; 6.0/10</p>
+        <div class="movie-actions">
+            <button type="button" class="btn btn-primary btn-sm btn-book" data-movie="Coolie" data-poster="poster/4.webp" onclick="event.stopPropagation();">Book ticket</button>
+            <a href="movie4.html" class="link-details" onclick="event.stopPropagation();">Details</a>
+        </div>
+    </div>
+</article>
 
-    // Hero slider
-    const slides = document.querySelectorAll(".slide");
-    let currentSlide = 0;
-    const totalSlides = slides.length;
+<article class="movie-card reveal" onclick="location.href='movie5.html'"
+         data-title="haunted mountains: the yellow taboo"
+         data-genre="Horror"
+         data-rating="6">
+    <a class="movie-poster" href="movie5.html" tabindex="-1" aria-hidden="true">
+        <img src="poster/5.webp" alt="Haunted Mountains: The Yellow Taboo" loading="lazy">
+        <span class="movie-rating-badge">&#9733; 6.0</span>
+    </a>
+    <div class="movie-card-body">
+        <h3 class="movie-title">Haunted Mountains: The Yellow Taboo</h3>
+        <p class="movie-meta">Horror &middot; 6.0/10</p>
+        <div class="movie-actions">
+            <button type="button" class="btn btn-primary btn-sm btn-book" data-movie="Haunted Mountains: The Yellow Taboo" data-poster="poster/5.webp" onclick="event.stopPropagation();">Book ticket</button>
+            <a href="movie5.html" class="link-details" onclick="event.stopPropagation();">Details</a>
+        </div>
+    </div>
+</article>
 
-    const prevBtn = document.getElementById("prev-slide");
-    const nextBtn = document.getElementById("next-slide");
+<article class="movie-card reveal" onclick="location.href='movie6.html'"
+         data-title="ညမင်္ဂလာ"
+         data-genre="Horror, Drama"
+         data-rating="7">
+    <a class="movie-poster" href="movie6.html" tabindex="-1" aria-hidden="true">
+        <img src="poster/6.jpeg" alt="ညမင်္ဂလာ" loading="lazy">
+        <span class="movie-rating-badge">&#9733; 7.0</span>
+    </a>
+    <div class="movie-card-body">
+        <h3 class="movie-title">ညမင်္ဂလာ</h3>
+        <p class="movie-meta">Horror, Drama &middot; 7.0/10</p>
+        <div class="movie-actions">
+            <button type="button" class="btn btn-primary btn-sm btn-book" data-movie="ညမင်္ဂလာ" data-poster="poster/6.jpeg" onclick="event.stopPropagation();">Book ticket</button>
+            <a href="movie6.html" class="link-details" onclick="event.stopPropagation();">Details</a>
+        </div>
+    </div>
+</article>
 
-    function updateSlides(newIndex) {
-      if (!totalSlides) return;
-      slides.forEach((slide, i) => {
-        const active = i === newIndex;
-        slide.classList.toggle("active", active);
-        slide.setAttribute("aria-hidden", !active);
-      });
-      currentSlide = newIndex;
-    }
+<article class="movie-card reveal" onclick="location.href='movie7.html'"
+         data-title="weapons"
+         data-genre="Psychological Horror"
+         data-rating="6">
+    <a class="movie-poster" href="movie7.html" tabindex="-1" aria-hidden="true">
+        <img src="poster/7.jpg" alt="Weapons" loading="lazy">
+        <span class="movie-rating-badge">&#9733; 6.0</span>
+    </a>
+    <div class="movie-card-body">
+        <h3 class="movie-title">Weapons</h3>
+        <p class="movie-meta">Psychological Horror &middot; 6.0/10</p>
+        <div class="movie-actions">
+            <button type="button" class="btn btn-primary btn-sm btn-book" data-movie="Weapons" data-poster="poster/7.jpg" onclick="event.stopPropagation();">Book ticket</button>
+            <a href="movie7.html" class="link-details" onclick="event.stopPropagation();">Details</a>
+        </div>
+    </div>
+</article>
 
-    prevBtn?.addEventListener("click", () => {
-      let idx = currentSlide - 1;
-      if (idx < 0) idx = totalSlides - 1;
-      updateSlides(idx);
-    });
-    nextBtn?.addEventListener("click", () => {
-      let idx = currentSlide + 1;
-      if (idx >= totalSlides) idx = 0;
-      updateSlides(idx);
-    });
+<article class="movie-card reveal" onclick="location.href='movie8.html'"
+         data-title="အထာတော့ထား"
+         data-genre="Comedy"
+         data-rating="6">
+    <a class="movie-poster" href="movie8.html" tabindex="-1" aria-hidden="true">
+        <img src="poster/8.jpg" alt="အထာတော့ထား" loading="lazy">
+        <span class="movie-rating-badge">&#9733; 6.0</span>
+    </a>
+    <div class="movie-card-body">
+        <h3 class="movie-title">အထာတော့ထား</h3>
+        <p class="movie-meta">Comedy &middot; 6.0/10</p>
+        <div class="movie-actions">
+            <button type="button" class="btn btn-primary btn-sm btn-book" data-movie="အထာတော့ထား" data-poster="poster/8.jpg" onclick="event.stopPropagation();">Book ticket</button>
+            <a href="movie8.html" class="link-details" onclick="event.stopPropagation();">Details</a>
+        </div>
+    </div>
+</article>
+            </div>
+        </div>
+    </section>
 
-    // Auto slide every 4 seconds
-    setInterval(() => {
-      let idx = currentSlide + 1;
-      if (idx >= totalSlides) idx = 0;
-      updateSlides(idx);
-    }, 4000);
+    <section class="section perks-section">
+        <div class="container">
+            <div class="section-head">
+                <div>
+                    <span class="eyebrow">Why Cinema</span>
+                    <h2 class="section-title">A better way to watch</h2>
+                </div>
+            </div>
+            <div class="perks">
+                <div class="perk reveal">
+                    <div class="perk-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="14" rx="3"/><path d="M8 21h8M12 18v3"/><path d="m10 8 4 2.5L10 13z"/></svg>
+                    </div>
+                    <h3>Live seat selection</h3>
+                    <p>See exactly which seats are free for every show and pick the perfect view before you pay.</p>
+                </div>
+                <div class="perk reveal">
+                    <div class="perk-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>
+                    </div>
+                    <h3>Instant confirmation</h3>
+                    <p>Pay with KPay, Wave Pay or CB Pay and get your Ticket ID on the spot.</p>
+                </div>
+                <div class="perk reveal">
+                    <div class="perk-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                    </div>
+                    <h3>Safe &amp; simple</h3>
+                    <p>Prices are recalculated from your seats at checkout, and double-booking is blocked even across tabs.</p>
+                </div>
+            </div>
+        </div>
+    </section>
 
+    <section class="section" style="padding-top: 0;">
+        <div class="container">
+            <div class="cta-band reveal">
+                <div>
+                    <h2>Ready for your next movie night?</h2>
+                    <p>Browse what's showing and reserve your seats in under a minute.</p>
+                </div>
+                <a href="Movies.html" class="btn btn-primary btn-lg">Find your movie <span aria-hidden="true">&rarr;</span></a>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <div class="footer-inner">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a class="brand" href="index.html" aria-label="Cinema home">
+                    <span class="brand-mark" aria-hidden="true">C</span>
+                    <span class="brand-text">CINEMA<span class="brand-dot">.</span></span>
+                </a>
+                <p>Your ticket to great stories. Discover what's showing, pick your favourite seat and book in seconds &mdash; on any device.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Explore</h4>
+                <a href="index.html">Home</a>
+                <a href="Movies.html">Movies</a>
+                <a href="About.html">About us</a>
+                <a href="Contact.html">Contact</a>
+            </div>
+            <div class="footer-col">
+                <h4>Account</h4>
+                <span data-auth="guest">
+                    <a href="login.html">Log in</a>
+                    <a href="register.html">Create account</a>
+                </span>
+                <span data-auth="user" hidden>
+                    <a href="my-bookings.html">My bookings</a>
+                </span>
+                <a href="Movies.html">Book a ticket</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>&copy; 2026 Cinema. All rights reserved.</span>
+            <span>Developed by Satya Cinema Team</span>
+        </div>
+    </div>
+</footer>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/auth.js"></script>
+<script>
     // Route each card's Book button to the shared booking flow (login first if needed).
     document.querySelectorAll(".movie-card .btn-book").forEach((button) => {
       button.addEventListener("click", () => {
@@ -1360,7 +359,6 @@
         }
       });
     });
-  </script>
+</script>
 </body>
-
 </html>
