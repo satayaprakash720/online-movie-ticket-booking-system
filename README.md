@@ -1,6 +1,6 @@
 # 🎬 Online Movie Ticket Booking System
 
-A front-end-only movie ticket booking website built with **HTML, CSS, and Vanilla JavaScript**, redesigned with a shared dark-cinema UI (Sora + Inter typography, orange accents, consistent header/footer on every page).  
+A front-end-only movie ticket booking website built with **HTML, CSS, and Vanilla JavaScript**, redesigned with a shared **Holographic UI** (iridescent cyan-violet-pink glass, prismatic borders, chrome gradient headings, neon aurora background, Sora + Inter typography, consistent header/footer on every page).  
 Users can register/login, browse movies, pick a show (date, time, theater), select seats, and pay with a simulated KPay / Wave Pay / CB Pay form. After payment, a **Ticket ID** (booking reference) is shown in the confirmation dialog and saved to **My bookings**.
 
 Everything is stored in the browser using `localStorage` and `sessionStorage` — **no backend or database is required**.
@@ -26,7 +26,7 @@ Everything is stored in the browser using `localStorage` and `sessionStorage` �
 - 🎟️ **My bookings page** listing every confirmed booking (Ticket ID, show details, seats, amount and payment method) saved in this browser
 - 🔒 **Double-booking protection** — seats are re-checked when confirming and again when paying, with live cross-tab sync
 - 🧭 **Auth-aware shared header/footer** — guest shows *Log in / Sign up*, signed-in users get an account dropdown with *My bookings* and *Log out*
-- 🎨 **Redesigned UI on every page** — hero slider, movie cards, details gallery with trailer modal, seat map, checkout, auth screens, About and Contact all use the same design system
+- 🎨 **Holographic UI on every page** — iridescent glass cards with prismatic borders, chrome-gradient headings, neon glow buttons, an aurora-grid backdrop and animated foil sheen on movie cards, shared by the hero slider, movie details, seat map, checkout, auth screens, About and Contact
 - 📱 **Responsive layout** with mobile navigation and animated reveal sections on every page
 - 🛡️ **Tamper resistance** — prices are recalculated from seats, and show details are validated
 
@@ -58,7 +58,8 @@ Online-Movie-Ticket-Booking-System/
 │   │   ├── base.css    # Design tokens, header/footer, buttons, forms, utilities
 │   │   ├── pages.css   # Home, Movies, movie details, auth, About, Contact
 │   │   ├── booking.css # Booking, payment and my-bookings pages
-│   │   └── site.css    # Static-site add-ons (auth blocks, modals, seat map extras)
+│   │   ├── site.css    # Static-site add-ons (auth blocks, modals, seat map extras)
+│   │   └── holo.css    # Holographic UI theme layer (tokens, glass, prismatic borders, glow)
 │   ├── js/
 │   │   ├── app.js      # Shared UI behaviour (nav, dropdown, slider, reveal, password toggle)
 │   │   └── auth.js     # Auth-aware header/footer + logout
