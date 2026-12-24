@@ -178,7 +178,7 @@ sessionStorage.clear();
 - CSS3 (custom properties, Flexbox, Grid, media queries)
 - Vanilla JavaScript (ES6+)
 - Browser Web Storage API (`localStorage`, `sessionStorage`)
-- Google Fonts (Fredoka + Nunito), inline SVG icons
+- Google Fonts (Space Grotesk + JetBrains Mono), inline SVG icons
 - YouTube iframe embeds for trailers
 
 No frameworks, no bundler, no npm dependencies.
