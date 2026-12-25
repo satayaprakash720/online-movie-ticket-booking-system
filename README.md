@@ -27,7 +27,7 @@ Everything is stored in the browser using `localStorage` and `sessionStorage` �
 - 🔒 **Double-booking protection** — seats are re-checked when confirming and again when paying, with live cross-tab sync
 - 🧭 **Auth-aware shared header/footer** — guest shows *Log in / Sign up*, signed-in users get an account dropdown with *My bookings* and *Log out*
 - 🎨 **Generative Design UI on every page** — a deterministic procedural flow-field canvas backdrop, dark hairline plotter panels with registration marks, signal-lime / cyan / ultraviolet / coral accents and gradient headings, monospace metadata, and shared styling across the hero slider, movie details, seat map, checkout, auth screens, About and Contact
-- 📱 **Responsive layout** with mobile navigation and animated reveal sections on every page
+- 📱 **Responsive layout** — fluid breakpoints for 17-inch desktop monitors, laptops, tablets and phones, with a compact mobile seat map, a two-column movie grid on phones, mobile navigation and animated reveal sections on every page
 - 🛡️ **Tamper resistance** — prices are recalculated from seats, and show details are validated
 
 ---

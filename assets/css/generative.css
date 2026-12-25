@@ -2250,3 +2250,232 @@ label,
         opacity: 0.9;
     }
 }
+
+/* ==========================================================================
+   Responsive refinements
+   Keeps the 1440px+ desktop composition, adds fluid behaviour for 17-inch
+   desktop displays (1024-1366 CSS px), tablets, phones and short viewports.
+   ========================================================================== */
+
+/* The seat map should never force a scrollbar just because of its old min-width. */
+.seat-rows {
+    min-width: 0;
+}
+
+/* ---------- Compact laptop / 17-inch desktop range ---------- */
+@media (max-width: 1220px) {
+    .movie-grid {
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+        gap: 18px;
+    }
+
+    .section { padding: 48px 0; }
+    .page-pad { padding-top: 30px; padding-bottom: 60px; }
+
+    .hero-inner { padding: 64px 24px 88px; }
+    .hero-title { font-size: clamp(2.45rem, 6vw, 4.2rem); }
+
+    .perks { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+    .halls-grid { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+    .why-grid { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+
+    .footer-inner { padding: 42px 24px 26px; }
+    .cta-band { margin-top: 44px; padding: 30px; }
+}
+
+/* Desktop header: tighten spacing before the mobile nav breakpoint. */
+@media (min-width: 901px) and (max-width: 1080px) {
+    .header-inner { gap: 12px; padding: 0 18px; }
+    .site-nav { gap: 2px; }
+    .site-nav a { padding: 8px 10px; font-size: 0.82rem; }
+    .avatar-btn { gap: 8px; padding: 4px 8px 4px 4px; }
+    .avatar-name { max-width: 108px; font-size: 0.82rem; }
+    .brand { font-size: 1.08rem; }
+}
+
+/* Short laptop displays: stop the hero from filling the whole viewport. */
+@media (min-width: 901px) and (max-height: 850px) {
+    .hero { min-height: min(620px, calc(100vh - 96px)); }
+    .hero-inner { padding-top: 44px; padding-bottom: 80px; }
+    .hero-badge { margin-bottom: 14px; }
+    .hero-title { margin-bottom: 14px; font-size: clamp(2.35rem, 5.2vw, 3.9rem); }
+    .hero-sub { margin-bottom: 22px; }
+    .hero-actions { margin-bottom: 26px; }
+}
+
+/* ---------- Tablet & below ---------- */
+@media (max-width: 900px) {
+    .section { padding: 42px 0; }
+    .page-pad { padding-top: 26px; padding-bottom: 52px; }
+    .page-hero { padding: 34px 0 8px; }
+
+    .hero { min-height: clamp(480px, 74vh, 640px); }
+    .hero-inner { padding: 48px 24px 84px; }
+    .hero-title { font-size: clamp(2.2rem, 8.6vw, 3.9rem); }
+    .hero-sub { margin-bottom: 24px; }
+    .hero-actions { margin-bottom: 32px; }
+    .section-head { margin-bottom: 22px; }
+
+    .cta-band { margin-top: 40px; padding: 26px 22px; }
+    .footer-inner { padding: 38px 24px 24px; }
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 640px) {
+    .container,
+    .container-sm { padding: 0 20px; }
+
+    .header-inner { padding: 0 20px; gap: 10px; }
+    .site-nav { padding: 16px 20px 24px; }
+    .footer-inner { padding-left: 20px; padding-right: 20px; }
+
+    .section { padding: 36px 0; }
+    .page-pad { padding-top: 22px; padding-bottom: 44px; }
+    .page-hero { padding: 28px 0 6px; }
+    .page-hero h1 { font-size: clamp(1.85rem, 8.6vw, 2.6rem); }
+    .page-hero p { font-size: 0.95rem; }
+
+    /* Home hero */
+    .hero { min-height: clamp(460px, 76vh, 600px); }
+    .hero-inner { padding: 40px 20px 78px; }
+    .hero-title { font-size: clamp(2.1rem, 10.8vw, 3.2rem); margin-bottom: 14px; }
+    .hero-sub { font-size: 0.96rem; margin-bottom: 22px; }
+    .hero-actions { margin-bottom: 28px; gap: 10px; }
+    .hero-actions .btn { flex: 1 1 140px; padding-left: 16px; padding-right: 16px; }
+    .hero-meta { gap: 10px 0; }
+    .hero-meta div { padding: 0 9px; }
+    .hero-meta strong { font-size: 1.3rem; }
+    .hero-meta span { font-size: 0.68rem; }
+    .hero-dots { bottom: 26px; }
+
+    .perks { gap: 14px; }
+
+    /* Movie grid: two readable columns on phones instead of one giant poster. */
+    .movie-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 14px; }
+    .movie-card-body { padding: 12px 11px 13px; gap: 4px; }
+    .movie-title { font-size: 0.86rem; min-height: 2.55em; }
+    .movie-meta { font-size: 0.68rem; line-height: 1.5; }
+    .movie-actions { padding-top: 8px; gap: 6px; }
+    .movie-actions .btn-book { padding: 8px 8px; font-size: 0.74rem; }
+    .movie-actions .link-details { padding: 6px 5px; font-size: 0.6rem; }
+    .movie-rating-badge { top: 8px; left: 8px; padding: 4px 7px; font-size: 0.62rem; }
+
+    .toolbar { gap: 10px; padding: 12px; margin-bottom: 22px; border-radius: 16px; }
+    .search-box { flex-basis: 100%; }
+    .filter-options { gap: 8px; }
+    .filter-options select { font-size: 0.82rem; }
+    .filter-count { width: 100%; }
+
+    /* Booking */
+    .booking-banner { flex-wrap: nowrap; align-items: flex-start; gap: 14px; padding: 16px; margin-bottom: 18px; border-radius: 18px; }
+    .booking-banner > div { flex: 1 1 auto; min-width: 0; }
+    .booking-banner img { width: 82px; height: 120px; }
+    .booking-banner h1 { font-size: 1.45rem; margin-bottom: 6px; line-height: 1.18; }
+    .booking-banner .meta-chips { gap: 6px; margin-bottom: 8px; }
+    .booking-banner .chip { padding: 5px 9px; font-size: 0.7rem; }
+    .booking-banner p.muted { font-size: 0.84rem; line-height: 1.55; }
+
+    .step-card { padding: 20px 16px; border-radius: 18px; }
+    .step-head h2 { font-size: 1.05rem; }
+
+    /* Fluid seat map: all 10 seats (or 5 couples) fit the card on any phone. */
+    .seat-rows {
+        --seat-size: clamp(18px, calc((100vw - 94px) / 11.32), 38px);
+        --seat-gap: max(2px, calc(var(--seat-size) * 0.12));
+        width: 100%;
+        min-width: 0;
+        gap: 6px;
+    }
+    .seat-row { gap: var(--seat-gap); }
+    .row-label { width: 14px; font-size: 0.58rem; }
+    .seat {
+        width: var(--seat-size);
+        height: max(26px, calc(var(--seat-size) * 0.9));
+        border-radius: 6px 6px 3px 3px;
+        font-size: clamp(0.5rem, calc(var(--seat-size) * 0.28), 0.62rem);
+    }
+    .seat.couple { width: calc(var(--seat-size) * 2 + var(--seat-gap)); }
+    .legend { gap: 8px 14px; font-size: 0.7rem; }
+    .prices { gap: 6px; }
+    .price-chip { padding: 4px 9px; font-size: 0.62rem; }
+    .summary-bar { padding: 14px 16px; gap: 12px; }
+    .summary-bar .total { font-size: 1.25rem; }
+    .submit-btn { width: 100%; padding: 13px 18px; }
+
+    /* Payment & ticket */
+    .pay-summary,
+    .pay-card { padding: 20px 16px; }
+    .summary-row { font-size: 0.84rem; gap: 12px; padding: 10px 0; }
+    .summary-row.total-row .value { font-size: 1.25rem; }
+    .pay-tab { padding: 9px 6px; font-size: 0.7rem; }
+    .ticket-card { padding: 24px 16px 22px; }
+
+    /* Auth */
+    .auth-wrap { padding: 22px 20px 48px; gap: 16px; }
+    .auth-card { padding: 24px 18px; }
+    .auth-visual { min-height: 200px; }
+    .auth-visual-content { padding: 22px 20px; }
+    .auth-visual-content h2 { font-size: clamp(1.5rem, 7.4vw, 2rem); }
+    .auth-visual-content > p { font-size: 0.9rem; }
+    .auth-sub { margin-bottom: 18px; }
+
+    /* My bookings */
+    .booking-card { padding: 18px 16px; }
+    .booking-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px; }
+    .field span { font-size: 0.86rem; }
+    .booking-actions .btn { flex: 1 1 130px; }
+    .booking-poster { width: 48px; height: 70px; }
+
+    /* Contact / about */
+    .contact-form-card { padding: 22px 16px; }
+    .info-tile { padding: 16px; gap: 12px; }
+    .why-card { padding: 22px 18px; }
+    .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .team-card { padding: 20px 12px; }
+    .about-story { gap: 24px; margin-bottom: 38px; }
+    .about-stats { gap: 18px 26px; }
+    .carousel-scroll { gap: 12px; }
+    .carousel-scroll img { height: 190px; }
+    .cta-band { margin-top: 34px; padding: 22px 18px; }
+
+    .footer-grid { gap: 24px 18px; }
+    .footer-col a { padding: 7px 0; }
+    .footer-bottom { font-size: 0.74rem; }
+}
+
+/* ---------- Small phones ---------- */
+@media (max-width: 380px) {
+    .movie-grid { gap: 12px; }
+    .movie-card-body { padding: 11px 9px 12px; }
+    .movie-title { font-size: 0.8rem; }
+    .movie-actions { gap: 4px; }
+    .movie-actions .btn-book { padding: 7px 6px; font-size: 0.7rem; }
+    .movie-actions .link-details { padding: 6px 3px; font-size: 0.56rem; }
+
+    .booking-banner { gap: 12px; padding: 14px; }
+    .booking-banner img { width: 72px; height: 106px; }
+    .booking-banner h1 { font-size: 1.3rem; }
+
+    .team-grid { gap: 10px; }
+    .team-card { padding: 18px 10px; }
+    .team-avatar { width: 52px; height: 52px; font-size: 0.9rem; }
+
+    .modal { padding: 14px; }
+    .modal-content { padding: 16px; }
+    .overlay { padding: 14px; }
+    .pay-modal { padding: 26px 18px 22px; }
+}
+
+@media (max-width: 360px) {
+    .hero-meta div { padding: 0 6px; }
+    .hero-meta strong { font-size: 1.15rem; }
+    .hero-meta span { font-size: 0.58rem; letter-spacing: 0.02em; }
+
+    .movie-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .movie-card-body { padding: 10px 8px 11px; }
+    .movie-title { font-size: 0.74rem; }
+    .movie-meta { font-size: 0.62rem; }
+    .movie-actions { gap: 3px; }
+    .movie-actions .btn-book { padding: 7px 5px; font-size: 0.66rem; }
+    .movie-actions .link-details { padding: 5px 2px; font-size: 0.52rem; }
+}
