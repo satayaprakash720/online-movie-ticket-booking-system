@@ -195,9 +195,3 @@ No frameworks, no bundler, no npm dependencies.
 - An internet connection is needed for external resources (Google Fonts, YouTube trailers, and the About page carousel images). The site's own CSS, JS, icons, posters and QR images work offline.
 - Clearing browser storage removes all accounts, bookings, and orders.
 - **My bookings** lists the `orders` saved in this browser for the signed-in email — it is a local record only, not a server-side ticket lookup, so clearing site data (or switching devices) removes it.
-
----
-
-## 👥 Credits
-
-Developed by **Cinema Team** as an educational project.
